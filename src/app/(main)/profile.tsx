@@ -1,7 +1,5 @@
-import { Button } from "react-native";
+import { Button, View } from "react-native";
 import { supabase } from "@/lib/supabase";
-import { useEffect } from "react";
-import { View } from "react-native";
 
 const ProfilePage = () => {
   const handleSignOut = async () => {

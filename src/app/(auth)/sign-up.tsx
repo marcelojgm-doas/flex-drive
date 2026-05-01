@@ -25,12 +25,14 @@ const SignUpScreen = () => {
           contentContainerStyle={{ flexGrow: 1 }}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
+          bounces={false}
         >
           <View
             className="flex-col flex-1 gap-4 justify-around bg-neutral px-6"
             style={{
-              paddingTop: top + 10,
-              paddingBottom: bottom + 10,
+              paddingTop: top + 20,
+              paddingBottom: bottom + 20,
+              paddingHorizontal: 24,
               backgroundColor: "#00000099",
             }}
           >

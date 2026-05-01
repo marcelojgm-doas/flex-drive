@@ -8,8 +8,9 @@ const AuthLayout = () => {
       screenOptions={{
         headerShown: false,
         tabBarStyle: {
-          borderTopLeftRadius: 20,
-          borderTopRightRadius: 20,
+          borderTopWidth: 0,
+          borderTopLeftRadius: 24,
+          borderTopRightRadius: 24,
         },
         tabBarInactiveTintColor: "#C8C6C7",
         tabBarActiveTintColor: "#dfff00",

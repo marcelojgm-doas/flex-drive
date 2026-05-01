@@ -6,7 +6,8 @@ import { supabase } from "@/lib/supabase";
 
 const PassengerMapScreen = () => {
   const [drivers, setDrivers] = useState([]);
-  const [userLocation, setUserLocation] = useState(null);
+  const [userLocation, setUserLocation] =
+    useState<Location.LocationObject | null>(null);
 
   useEffect(() => {
     let presenceChannel = null;
@@ -15,11 +16,10 @@ const PassengerMapScreen = () => {
       // 1. Obtener ubicación del pasajero
       const { status } = await Location.requestForegroundPermissionsAsync();
       if (status === "granted") {
-        const location = await Location.getCurrentPositionAsync({});
-        setUserLocation({
-          latitude: location.coords.latitude,
-          longitude: location.coords.longitude,
+        const location = await Location.getCurrentPositionAsync({
+          accuracy: Location.Accuracy.High,
         });
+        setUserLocation(location);
       }
 
       // 2. Suscribirse al mismo canal que los conductores

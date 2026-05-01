@@ -20,6 +20,7 @@ const SignInScreen = () => {
     >
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : "height"}
+        keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 20}
         style={{ flex: 1 }}
       >
         <ScrollView
@@ -32,6 +33,7 @@ const SignInScreen = () => {
             style={{
               paddingTop: top + 10,
               paddingBottom: bottom + 10,
+              paddingHorizontal: 24,
               backgroundColor: "#00000099",
             }}
           >

@@ -4,6 +4,7 @@ import "../global.css";
 import { useEffect } from "react";
 import { useSessionStore } from "../lib/stores/session";
 import { ActivityIndicator, Text, View } from "react-native";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 
 const RootLayout = () => {
   const { isAuthenticated, isLoading, initialize } = useSessionStore();
@@ -23,15 +24,17 @@ const RootLayout = () => {
 
   return (
     <ThemeProvider value={DarkTheme}>
-      <Stack>
-        <Stack.Protected guard={isAuthenticated}>
-          <Stack.Screen name="(main)" options={{ headerShown: false }} />
-        </Stack.Protected>
+      <SafeAreaProvider>
+        <Stack>
+          <Stack.Protected guard={isAuthenticated}>
+            <Stack.Screen name="(main)" options={{ headerShown: false }} />
+          </Stack.Protected>
 
-        <Stack.Protected guard={!isAuthenticated}>
-          <Stack.Screen name="(auth)" options={{ headerShown: false }} />
-        </Stack.Protected>
-      </Stack>
+          <Stack.Protected guard={!isAuthenticated}>
+            <Stack.Screen name="(auth)" options={{ headerShown: false }} />
+          </Stack.Protected>
+        </Stack>
+      </SafeAreaProvider>
     </ThemeProvider>
   );
 };

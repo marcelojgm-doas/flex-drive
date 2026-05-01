@@ -3,16 +3,18 @@ import { email, object, string } from "zod";
 const BaseAuthSchema = object({
   fullname: string()
     .trim()
-    .min(6, "El nombre completo debe tener como mínimo 7 carácteres"),
+    .min(7, "El nombre completo debe tener como mínimo 7 carácteres"),
   email: email("Correo inválido").trim(),
-  phoneNumber: string().min(
-    12,
-    "El número de teléfono debe tener como mínimo 12 números",
-  ),
+  phoneNumber: string()
+    .trim()
+    .regex(
+      /^04\d{2}-\d{7}$/,
+      "El número de teléfono debe tener el formato 04XX-XXXXXXX (ejemplo: 0412-1234567)",
+    ),
   password: string()
     .trim()
-    .min(6, "La contraseña debe tener como mínimo 8 carácteres"),
-  confirmPassword: string().trim().min(1),
+    .min(8, "La contraseña debe tener como mínimo 8 carácteres"),
+  confirmPassword: string().trim(),
 });
 
 export const SignInSchema = BaseAuthSchema.omit({
@@ -24,7 +26,7 @@ export const SignInSchema = BaseAuthSchema.omit({
 export const SignUpSchema = BaseAuthSchema.refine(
   (data) => data.password === data.confirmPassword,
   {
-    error: "Passwords do not match",
+    error: "Las contraseñas deben ser iguales",
     path: ["confirmPassword"],
   },
 );

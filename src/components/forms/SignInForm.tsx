@@ -1,9 +1,14 @@
-import { Alert, Button, Text, View } from "react-native";
-import AuthForm, { AuthFormInput, AuthFormLabel } from "../layout/authForm";
+import { Alert, View } from "react-native";
+import AuthForm, {
+  AuthFormError,
+  AuthFormInput,
+  AuthFormLabel,
+} from "../layout/authForm";
 import { Icon } from "@/components/ui/icon";
 import { useForm } from "@tanstack/react-form";
 import { SignInSchema } from "@/lib/schemas/auth";
 import { supabase } from "@/lib/supabase";
+import { fieldValidator } from "@/lib/utils/auth";
 
 const SignInForm = () => {
   const form = useForm({
@@ -12,15 +17,7 @@ const SignInForm = () => {
       password: "",
     },
     onSubmit: async ({ value }) => {
-      console.log(value);
-      const result = SignInSchema.safeParse(value);
-
-      if (!result.success) {
-        console.log("ERROR");
-        return;
-      }
-
-      const { email, password } = result.data;
+      const { email, password } = value;
       const {
         data: { session },
         error,
@@ -28,15 +25,27 @@ const SignInForm = () => {
         email: email,
         password: password,
       });
-      if (error) Alert.alert(error.message);
-      if (!session)
-        Alert.alert("Please check your inbox for email verification!");
+      if (error) {
+        Alert.alert("Error", error.message);
+        return;
+      }
+
+      if (!session) {
+        Alert.alert(
+          "Verificación pendiente",
+          "Por favor verifica tu correo electrónico antes de iniciar sesión",
+        );
+        return;
+      }
     },
   });
 
   return (
-    <AuthForm>
-      <form.Field name="email">
+    <AuthForm onPress={form.handleSubmit} text="INICIAR SESIÓN">
+      <form.Field
+        name="email"
+        validators={fieldValidator(SignInSchema.shape.email)}
+      >
         {(field) => (
           <View className="gap-2">
             <AuthFormLabel
@@ -49,15 +58,16 @@ const SignInForm = () => {
               keyboardType="email-address"
               placeholder="nombre@dominio.com"
             />
-            {field.state.meta.errors.length > 0 && (
-              <Text style={{ color: "red" }}>
-                {field.state.meta.errors.join(", ")}
-              </Text>
-            )}
+            {field.state.meta.errors.map((err) => (
+              <AuthFormError key={err} err={err} />
+            ))}
           </View>
         )}
       </form.Field>
-      <form.Field name="password">
+      <form.Field
+        name="password"
+        validators={fieldValidator(SignInSchema.shape.password)}
+      >
         {(field) => (
           <View className="gap-2">
             <AuthFormLabel
@@ -71,15 +81,12 @@ const SignInForm = () => {
               placeholder="••••••••"
               secureTextEntry
             />
-            {field.state.meta.errors.length > 0 && (
-              <Text style={{ color: "red" }}>
-                {field.state.meta.errors.join(", ")}
-              </Text>
-            )}
+            {field.state.meta.errors.map((err) => (
+              <AuthFormError key={err} err={err} />
+            ))}
           </View>
         )}
       </form.Field>
-      <Button title="Iniciar Sesión" onPress={form.handleSubmit} />
     </AuthForm>
   );
 };

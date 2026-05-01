@@ -1,9 +1,14 @@
-import { Alert, Button, Text, View } from "react-native";
-import AuthForm, { AuthFormInput, AuthFormLabel } from "../layout/authForm";
+import { Alert, View } from "react-native";
+import AuthForm, {
+  AuthFormError,
+  AuthFormInput,
+  AuthFormLabel,
+} from "../layout/authForm";
 import { Icon } from "@/components/ui/icon";
 import { useForm } from "@tanstack/react-form";
 import { SignUpSchema } from "@/lib/schemas/auth";
 import { supabase } from "@/lib/supabase";
+import { fieldValidator } from "@/lib/utils/auth";
 
 const SignUpForm = () => {
   const form = useForm({
@@ -15,15 +20,7 @@ const SignUpForm = () => {
       confirmPassword: "",
     },
     onSubmit: async ({ value }) => {
-      console.log(value);
-      const result = SignUpSchema.safeParse(value);
-
-      if (!result.success) {
-        console.log("ERROR");
-        return;
-      }
-
-      const { email, password, fullname, phoneNumber } = result.data;
+      const { email, password, fullname, phoneNumber } = value;
       const {
         data: { session },
         error,
@@ -38,15 +35,27 @@ const SignUpForm = () => {
           },
         },
       });
-      if (error) Alert.alert(error.message);
-      if (!session)
-        Alert.alert("Please check your inbox for email verification!");
+      if (error) {
+        Alert.alert("Error", error.message);
+        return;
+      }
+
+      if (!session) {
+        Alert.alert(
+          "Verificación pendiente",
+          "Por favor verifica tu correo electrónico antes de iniciar sesión",
+        );
+        return;
+      }
     },
   });
 
   return (
-    <AuthForm>
-      <form.Field name="fullname">
+    <AuthForm text="REGISTRARSE" onPress={form.handleSubmit}>
+      <form.Field
+        name="fullname"
+        validators={fieldValidator(SignUpSchema.shape.fullname)}
+      >
         {(field) => (
           <View className="gap-2">
             <AuthFormLabel
@@ -59,15 +68,16 @@ const SignUpForm = () => {
               keyboardType="default"
               placeholder="Juan Pérez"
             />
-            {field.state.meta.errors.length > 0 && (
-              <Text style={{ color: "red" }}>
-                {field.state.meta.errors.join(", ")}
-              </Text>
-            )}
+            {field.state.meta.errors.map((err) => (
+              <AuthFormError key={err} err={err} />
+            ))}
           </View>
         )}
       </form.Field>
-      <form.Field name="email">
+      <form.Field
+        name="email"
+        validators={fieldValidator(SignUpSchema.shape.email)}
+      >
         {(field) => (
           <View className="gap-2">
             <AuthFormLabel
@@ -80,19 +90,20 @@ const SignUpForm = () => {
               keyboardType="email-address"
               placeholder="nombre@dominio.com"
             />
-            {field.state.meta.errors.length > 0 && (
-              <Text style={{ color: "red" }}>
-                {field.state.meta.errors.join(", ")}
-              </Text>
-            )}
+            {field.state.meta.errors.map((err) => (
+              <AuthFormError key={err} err={err} />
+            ))}
           </View>
         )}
       </form.Field>
-      <form.Field name="phoneNumber">
+      <form.Field
+        name="phoneNumber"
+        validators={fieldValidator(SignUpSchema.shape.phoneNumber)}
+      >
         {(field) => (
           <View className="gap-2">
             <AuthFormLabel
-              text="NÚMERO DE TELEFÓNO"
+              text="NÚMERO DE TELÉFONO"
               icon={
                 <Icon name="phone-portrait-outline" size={16} color="#99999a" />
               }
@@ -100,18 +111,19 @@ const SignUpForm = () => {
             <AuthFormInput
               value={field.state.value}
               onChangeText={field.handleChange}
-              keyboardType="phone-pad"
-              placeholder="04XX-XXXXXXX"
+              keyboardType="numeric"
+              placeholder="0412-1234567"
             />
-            {field.state.meta.errors.length > 0 && (
-              <Text style={{ color: "red" }}>
-                {field.state.meta.errors.join(", ")}
-              </Text>
-            )}
+            {field.state.meta.errors.map((err) => (
+              <AuthFormError key={err} err={err} />
+            ))}
           </View>
         )}
       </form.Field>
-      <form.Field name="password">
+      <form.Field
+        name="password"
+        validators={fieldValidator(SignUpSchema.shape.password)}
+      >
         {(field) => (
           <View className="gap-2">
             <AuthFormLabel
@@ -125,15 +137,16 @@ const SignUpForm = () => {
               placeholder="••••••••"
               secureTextEntry
             />
-            {field.state.meta.errors.length > 0 && (
-              <Text style={{ color: "red" }}>
-                {field.state.meta.errors.join(", ")}
-              </Text>
-            )}
+            {field.state.meta.errors.map((err) => (
+              <AuthFormError key={err} err={err} />
+            ))}
           </View>
         )}
       </form.Field>
-      <form.Field name="confirmPassword">
+      <form.Field
+        name="confirmPassword"
+        validators={fieldValidator(SignUpSchema.shape.confirmPassword)}
+      >
         {(field) => (
           <View className="gap-2">
             <AuthFormLabel
@@ -147,15 +160,12 @@ const SignUpForm = () => {
               placeholder="••••••••"
               secureTextEntry
             />
-            {field.state.meta.errors.length > 0 && (
-              <Text style={{ color: "red" }}>
-                {field.state.meta.errors.join(", ")}
-              </Text>
-            )}
+            {field.state.meta.errors.map((err) => (
+              <AuthFormError key={err} err={err} />
+            ))}
           </View>
         )}
       </form.Field>
-      <Button title="Registrarse" onPress={form.handleSubmit} />
     </AuthForm>
   );
 };
