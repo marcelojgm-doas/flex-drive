@@ -24,9 +24,36 @@ export const SignInSchema = BaseAuthSchema.omit({
 });
 
 export const SignUpSchema = BaseAuthSchema.refine(
-  (data) => data.password === data.confirmPassword,
+  (data) => data.password === data.confirmedPassword,
   {
     error: "Las contraseñas deben ser iguales",
-    path: ["confirmPassword"],
+    path: ["confirmedPassword"],
   },
 );
+
+export const DriverSchema = object({
+  fullname: string()
+    .trim()
+    .min(7, "El nombre completo debe tener como mínimo 7 carácteres"),
+  licenseNumber: string()
+    .trim()
+    .min(7, "El número de licencia debe tener como mínimo 7 carácteres"),
+  licenseExpiry: string()
+    .trim()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "La fecha debe tener formato YYYY-MM-DD"),
+  plate: string()
+    .trim()
+    .min(6, "La placa debe tener como mínimo 6 carácteres"),
+  brand: string()
+    .trim()
+    .min(2, "La marca debe tener como mínimo 2 carácteres"),
+  model: string()
+    .trim()
+    .min(2, "El modelo debe tener como mínimo 2 carácteres"),
+  color: string()
+    .trim()
+    .min(2, "El color debe tener como mínimo 2 carácteres"),
+  licenseImage: string()
+    .trim()
+    .min(1, "La imagen de la licencia es requerida"),
+});

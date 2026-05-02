@@ -1,5 +1,5 @@
-import { Icon } from "@/components/ui/icon";
 import { Tabs } from "expo-router";
+import { Icon } from "@/components/ui/icon";
 
 const MainLayout = () => {
   return (
@@ -8,6 +8,7 @@ const MainLayout = () => {
         headerShown: false,
         tabBarInactiveTintColor: "#C8C6C7",
         tabBarActiveTintColor: "#dfff00",
+        animation: "shift",
       }}
     >
       <Tabs.Screen
