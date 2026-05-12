@@ -37,6 +37,15 @@ const ProfilePage = () => {
       path: "/be-a-driver",
     });
   }
+
+  if (role === "ADMIN") {
+    menuItems.push({
+      label: "Solicitudes para ser conductor",
+      icon: "car-sport",
+      arrow: "chevron-forward-outline",
+      path: "/driver-requests",
+    });
+  }
   const router = useRouter();
   const { top, right, bottom, left } = useSafeAreaInsets();
 

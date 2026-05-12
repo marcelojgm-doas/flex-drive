@@ -11,7 +11,7 @@ interface Profile {
 
 interface UserStore {
   user: Profile | null;
-  role: "PASSENGER" | "DRIVER" | null;
+  role: "ADMIN" | "PASSENGER" | "DRIVER" | null;
   isLoading: boolean;
   initialize: () => Promise<void>;
   signOut: () => Promise<void>;

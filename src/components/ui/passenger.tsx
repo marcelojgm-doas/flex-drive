@@ -80,7 +80,7 @@ const PassengerMapScreen = () => {
       >
         {drivers.map((driver, index) => (
           <Marker
-            key={driver.user_id || index}
+            key={driver.user_id}
             coordinate={{
               latitude: driver.lat,
               longitude: driver.lng,

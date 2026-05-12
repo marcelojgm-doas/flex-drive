@@ -6,6 +6,7 @@ import PassengerMapScreen from "@/components/ui/passenger";
 
 const MainPage = () => {
   const { user, role, isLoading, initialize } = useUserStore();
+  console.log(role);
 
   useEffect(() => {
     initialize();
@@ -19,7 +20,7 @@ const MainPage = () => {
     );
   }
 
-  if (role === "DRIVER") {
+  if (role === "DRIVER" || role === "ADMIN") {
     return <DriverMapScreen user={user} />;
   }
 

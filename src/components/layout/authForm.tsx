@@ -56,18 +56,19 @@ export const AuthFormError = ({ err }: { err?: string }) => {
   );
 };
 
-type AuthFormProps = Pick<ComponentProps<typeof TouchableOpacity>, "onPress">;
+type AuthFormProps = Pick<ComponentProps<typeof TouchableOpacity>, "onPress" | "disabled">;
 
 const AuthForm = ({
   text,
   children,
   onPress,
+  disabled,
 }: { text: string; children: ReactNode } & AuthFormProps) => {
   return (
     <View className="gap-6">
       {children}
       <LinearGradient
-        colors={["#f2ffb3", "#dfff00"]} // El más brillante → el principal
+        colors={["#f2ffb3", "#dfff00"]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 0 }}
         className="rounded-xl"
@@ -79,7 +80,8 @@ const AuthForm = ({
         <TouchableOpacity
           className="p-4 items-center"
           onPress={onPress}
-          activeOpacity={0.85}
+          disabled={disabled}
+          activeOpacity={disabled ? 1 : 0.85}
         >
           <Text className="text-lg font-semibold" style={{ color: "#1a2b00" }}>
             {text}
