@@ -1,5 +1,4 @@
 import { Tabs } from "expo-router";
-import React from "react";
 import { Icon } from "@/components/ui/icon";
 
 const AuthLayout = () => {

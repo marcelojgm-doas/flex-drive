@@ -1,14 +1,15 @@
+import { useForm } from "@tanstack/react-form";
 import { Alert, View } from "react-native";
-import AuthForm, {
+import { SignInSchema } from "@/lib/schemas/auth";
+import { supabase } from "@/lib/supabase";
+import { fieldValidator } from "@/lib/utils/auth";
+import {
+  AuthForm,
   AuthFormError,
   AuthFormInput,
   AuthFormLabel,
 } from "../layout/authForm";
-import { Icon } from "@/components/ui/icon";
-import { useForm } from "@tanstack/react-form";
-import { SignInSchema } from "@/lib/schemas/auth";
-import { supabase } from "@/lib/supabase";
-import { fieldValidator } from "@/lib/utils/auth";
+import { Icon } from "../ui/icon";
 
 const SignInForm = () => {
   const form = useForm({

@@ -3,48 +3,48 @@ import { useEffect, useState } from "react";
 import * as Location from "expo-location";
 
 export const useLocation = () => {
-  const [latitude, setLatitude] = useState<number | null>(null); // ← cambiar a null
-  const [longitude, setLongitude] = useState<number | null>(null); // ← cambiar a null
-  const [isLoading, setIsLoading] = useState(true); // ← nuevo estado
-  const [error, setError] = useState("");
+	const [latitude, setLatitude] = useState<number | null>(null); // ← cambiar a null
+	const [longitude, setLongitude] = useState<number | null>(null); // ← cambiar a null
+	const [isLoading, setIsLoading] = useState(true); // ← nuevo estado
+	const [error, setError] = useState("");
 
-  useEffect(() => {
-    const getUserLocation = async () => {
-      setIsLoading(true);
+	useEffect(() => {
+		const getUserLocation = async () => {
+			setIsLoading(true);
 
-      const { status } = await Location.requestForegroundPermissionsAsync();
+			const { status } = await Location.requestForegroundPermissionsAsync();
 
-      if (status !== "granted") {
-        setError("No diste permiso");
-        setIsLoading(false);
-        return;
-      }
+			if (status !== "granted") {
+				setError("No diste permiso");
+				setIsLoading(false);
+				return;
+			}
 
-      const { coords } = await Location.getCurrentPositionAsync();
+			const { coords } = await Location.getCurrentPositionAsync();
 
-      if (coords) {
-        const { latitude, longitude } = coords;
-        setLatitude(latitude);
-        setLongitude(longitude);
+			if (coords) {
+				const { latitude, longitude } = coords;
+				setLatitude(latitude);
+				setLongitude(longitude);
 
-        const response = await Location.reverseGeocodeAsync({
-          latitude,
-          longitude,
-        });
+				const response = await Location.reverseGeocodeAsync({
+					latitude,
+					longitude,
+				});
 
-        console.log("Tu estás en: ", response);
-      }
+				console.log("Tu estás en: ", response);
+			}
 
-      setIsLoading(false);
-    };
+			setIsLoading(false);
+		};
 
-    getUserLocation();
-  }, []);
+		getUserLocation();
+	}, []);
 
-  return {
-    latitude,
-    longitude,
-    isLoading, // ← nuevo
-    error,
-  };
+	return {
+		latitude,
+		longitude,
+		isLoading, // ← nuevo
+		error,
+	};
 };

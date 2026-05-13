@@ -1,6 +1,16 @@
 import { LinearGradient } from "expo-linear-gradient";
 import type { ComponentProps, JSX, ReactNode } from "react";
-import { Text, TextInput, TouchableOpacity, View } from "react-native";
+import {
+  ImageBackground,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon } from "@/components/ui/icon";
 
 export const AuthFormLabel = ({
@@ -56,9 +66,12 @@ export const AuthFormError = ({ err }: { err?: string }) => {
   );
 };
 
-type AuthFormProps = Pick<ComponentProps<typeof TouchableOpacity>, "onPress" | "disabled">;
+type AuthFormProps = Pick<
+  ComponentProps<typeof TouchableOpacity>,
+  "onPress" | "disabled"
+>;
 
-const AuthForm = ({
+export const AuthForm = ({
   text,
   children,
   onPress,
@@ -92,4 +105,53 @@ const AuthForm = ({
   );
 };
 
-export default AuthForm;
+const AuthFormContainer = ({
+  title,
+  subtitle,
+  children,
+}: {
+  title: string;
+  subtitle: string;
+  children: ReactNode;
+}) => {
+  const { top, bottom } = useSafeAreaInsets();
+  return (
+    <ImageBackground
+      source={require("@/assets/images/auth-bg.webp")}
+      style={{ flex: 1 }}
+      imageStyle={{ resizeMode: "cover" }}
+    >
+      <KeyboardAvoidingView
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        style={{ flex: 1 }}
+      >
+        <ScrollView
+          contentContainerStyle={{ flexGrow: 1 }}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+          bounces={false}
+        >
+          <View
+            className="flex-col flex-1 gap-4 justify-around bg-neutral px-6"
+            style={{
+              paddingTop: top + 20,
+              paddingBottom: bottom + 20,
+              paddingHorizontal: 24,
+              backgroundColor: "#00000099",
+            }}
+          >
+            <View>
+              <Text className="text-neutral-50 font-bold text-3xl">
+                {title}
+              </Text>
+              <Text className="text-neutral-200 text-2xl">{subtitle}</Text>
+            </View>
+            {children}
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </ImageBackground>
+  );
+};
+
+export default AuthFormContainer;
