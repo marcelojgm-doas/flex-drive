@@ -27,7 +27,10 @@ const RootLayout = () => {
       <SafeAreaProvider>
         <Stack>
           <Stack.Protected guard={isAuthenticated}>
-            <Stack.Screen name="(main)" options={{ headerShown: false }} />
+            <Stack.Screen
+              name="(main)/(tabs)"
+              options={{ headerShown: false }}
+            />
           </Stack.Protected>
 
           <Stack.Protected guard={!isAuthenticated}>
