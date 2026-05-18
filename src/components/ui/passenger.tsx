@@ -8,7 +8,9 @@ import {
   ActivityIndicator,
 } from "react-native";
 import MapView, { Marker } from "react-native-maps";
+import { useRouter } from "expo-router";
 import { usePassengerLocation } from "@/lib/hooks/usePassengerLocation";
+import { useChat } from "@/lib/hooks/useChat";
 import { supabase } from "@/lib/supabase";
 import { Icon } from "./icon";
 
@@ -29,7 +31,9 @@ interface DriverRequest {
 }
 
 const PassengerMapScreen = () => {
+  const router = useRouter();
   const { drivers, userLocation } = usePassengerLocation();
+  const { createOrGetConversation } = useChat();
   const [isView, setIsView] = useState(false);
   const [selectedDriver, setSelectedDriver] = useState<{
     user_id: string;
@@ -37,6 +41,7 @@ const PassengerMapScreen = () => {
   } | null>(null);
   const [driverInfo, setDriverInfo] = useState<DriverRequest | null>(null);
   const [isLoadingInfo, setIsLoadingInfo] = useState(false);
+  const [isStartingChat, setIsStartingChat] = useState(false);
 
   const onMarkerPress = async (driver: {
     user_id: string;
@@ -62,6 +67,21 @@ const PassengerMapScreen = () => {
     setIsView(false);
     setSelectedDriver(null);
     setDriverInfo(null);
+  };
+
+  const handleChatPress = async () => {
+    console.log("PRESIONADO");
+    if (!selectedDriver) return;
+    console.log(selectedDriver.user_id);
+    setIsStartingChat(true);
+    const conversationId = await createOrGetConversation(
+      selectedDriver.user_id,
+    );
+    console.log(conversationId);
+    setIsStartingChat(false);
+    if (conversationId) {
+      router.push(`/chats/${conversationId}`);
+    }
   };
   return (
     <View style={styles.container}>
@@ -116,6 +136,24 @@ const PassengerMapScreen = () => {
                   <Text style={styles.carInfo}>🎨 {driverInfo.color}</Text>
                   <Text style={styles.carInfo}>🔢 {driverInfo.plate}</Text>
                 </View>
+                <TouchableOpacity
+                  style={styles.chatButton}
+                  onPress={handleChatPress}
+                  disabled={isStartingChat}
+                >
+                  {isStartingChat ? (
+                    <ActivityIndicator size="small" color="#0f0f10" />
+                  ) : (
+                    <>
+                      <Icon
+                        name="chatbubble-outline"
+                        size={20}
+                        color="#0f0f10"
+                      />
+                      <Text style={styles.chatButtonText}>Ir al chat</Text>
+                    </>
+                  )}
+                </TouchableOpacity>
               </>
             ) : (
               <Text style={styles.noInfoText}>
@@ -178,6 +216,22 @@ const styles = StyleSheet.create({
   carInfo: {
     fontSize: 14,
     color: "#333",
+  },
+  chatButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#dfff00",
+    borderRadius: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    marginTop: 16,
+    gap: 8,
+  },
+  chatButtonText: {
+    fontWeight: "bold",
+    fontSize: 16,
+    color: "#0f0f10",
   },
   noInfoText: {
     textAlign: "center",
