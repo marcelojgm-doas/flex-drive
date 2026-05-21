@@ -4,9 +4,10 @@
     "slug": "flex-drive",
     "version": "1.0.0",
     "orientation": "portrait",
-    "scheme": "hecar",
+    "scheme": "flexdrive",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
+    "icon": "./src/assets/images/icon.png",
     "ios": {
       "supportsTablet": true
     },

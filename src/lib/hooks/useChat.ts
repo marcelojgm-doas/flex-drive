@@ -43,8 +43,6 @@ export const useChat = () => {
       .select("conversation_id")
       .eq("user_id", user.id);
 
-    console.log(data);
-
     if (error || !data) {
       setIsLoadingConversations(false);
       return;
@@ -58,18 +56,17 @@ export const useChat = () => {
       return;
     }
 
-    console.log(conversationIds);
-
     const { data: convData, error: convError } = await supabase
       .from("conversations")
-      .select("*, conversation_participants(*)")
+      .select("*, conversation_participants(*, profiles(*))")
       .in("id", conversationIds);
-    console.log(convData);
 
     if (convError || !convData) {
       setIsLoadingConversations(false);
       return;
     }
+
+    console.log(convData);
 
     const formatted: Conversation[] = convData.map((conv) => {
       const other = conv.conversation_participants.find(
@@ -149,8 +146,6 @@ export const useChat = () => {
       { conversation_id: newConv.id, user_id: user.id },
       { conversation_id: newConv.id, user_id: otherUserId },
     ]);
-
-    console.log(newConv.id);
 
     return newConv.id;
   }, []);

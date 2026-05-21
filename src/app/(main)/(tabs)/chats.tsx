@@ -1,15 +1,10 @@
-import { useEffect } from "react";
-import {
-  View,
-  Text,
-  FlatList,
-  TouchableOpacity,
-  ActivityIndicator,
-} from "react-native";
+import { FlashList } from "@shopify/flash-list";
 import { useRouter } from "expo-router";
+import { useEffect } from "react";
+import { ActivityIndicator, Text, TouchableOpacity, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useChat, type Conversation } from "@/lib/hooks/useChat";
 import { Icon } from "@/components/ui/icon";
+import { type Conversation, useChat } from "@/lib/hooks/useChat";
 
 const ChatsPage = () => {
   const router = useRouter();
@@ -91,7 +86,7 @@ const ChatsPage = () => {
           </Text>
         </View>
       ) : (
-        <FlatList
+        <FlashList
           data={conversations}
           renderItem={renderConversation}
           keyExtractor={(item) => item.id}

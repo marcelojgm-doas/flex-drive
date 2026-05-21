@@ -1,19 +1,19 @@
-import { useState, useEffect, useRef } from "react";
+import { FlashList, type FlashListRef } from "@shopify/flash-list";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { useEffect, useRef, useState } from "react";
 import {
-  View,
+  KeyboardAvoidingView,
+  Platform,
   Text,
   TextInput,
   TouchableOpacity,
-  FlatList,
-  KeyboardAvoidingView,
-  Platform,
+  View,
 } from "react-native";
-import { useLocalSearchParams, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useMessages, type Message } from "@/lib/hooks/useChat";
 import { Icon } from "@/components/ui/icon";
-import { supabase } from "@/lib/supabase";
+import { type Message, useMessages } from "@/lib/hooks/useChat";
 import { useUserStore } from "@/lib/stores/user";
+import { supabase } from "@/lib/supabase";
 
 const ChatScreen = () => {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -21,8 +21,9 @@ const ChatScreen = () => {
   const insets = useSafeAreaInsets();
   const { messages, sendMessage } = useMessages(id);
   const [inputText, setInputText] = useState("");
-  const flatListRef = useRef<FlatList>(null);
+  const flashListRef = useRef<FlashListRef<Message> | null>(null);
   const [otherUserName, setOtherUserName] = useState("Chat");
+  const { user } = useUserStore();
 
   useEffect(() => {
     const fetchOtherUser = async () => {
@@ -30,7 +31,7 @@ const ChatScreen = () => {
         .from("conversation_participants")
         .select("profiles!inner(display_name)")
         .eq("conversation_id", id)
-        .neq("user_id", (await supabase.auth.getUser()).data.user?.id)
+        .neq("user_id", user?.id)
         .single();
 
       if (data?.profiles?.display_name) {
@@ -38,12 +39,12 @@ const ChatScreen = () => {
       }
     };
     fetchOtherUser();
-  }, [id]);
+  }, [id, user?.id]);
 
   useEffect(() => {
     if (messages.length > 0) {
       setTimeout(() => {
-        flatListRef.current?.scrollToEnd({ animated: true });
+        flashListRef.current?.scrollToEnd({ animated: true });
       }, 100);
     }
   }, [messages]);
@@ -54,8 +55,6 @@ const ChatScreen = () => {
       setInputText("");
     }
   };
-
-  const { user } = useUserStore();
   const renderMessage = ({ item }: { item: Message }) => {
     const isOwn = item.sender_id === user?.id;
 
@@ -83,35 +82,34 @@ const ChatScreen = () => {
   };
 
   return (
-    <KeyboardAvoidingView
-      className="flex-1 bg-neutral-900"
-      behavior={Platform.OS === "ios" ? "padding" : undefined}
-      keyboardVerticalOffset={90}
-    >
-      <View className="flex-1" style={{ paddingTop: insets.top }}>
-        <View className="flex-row items-center px-4 py-3 border-b border-neutral-800">
-          <TouchableOpacity onPress={() => router.back()} className="mr-3">
-            <Icon name="chevron-back" size={24} color="#e6e6e6" />
-          </TouchableOpacity>
-          <View className="w-8 h-8 rounded-full bg-neutral-700 justify-center items-center mr-2">
-            <Icon name="person" size={18} color="#e6e6e6" />
-          </View>
-          <Text className="text-lg font-semibold text-neutral-50">
-            {otherUserName}
-          </Text>
+    <View className="flex-1 bg-neutral-900" style={{ paddingTop: insets.top }}>
+      <View className="flex-row items-center px-4 py-3 border-b border-neutral-800">
+        <TouchableOpacity onPress={() => router.back()} className="mr-3">
+          <Icon name="chevron-back" size={24} color="#e6e6e6" />
+        </TouchableOpacity>
+        <View className="w-8 h-8 rounded-full bg-neutral-700 justify-center items-center mr-2">
+          <Icon name="person" size={18} color="#e6e6e6" />
         </View>
+        <Text className="text-lg font-semibold text-neutral-50">
+          {otherUserName}
+        </Text>
+      </View>
 
-        <FlatList
-          ref={flatListRef}
-          data={messages}
-          renderItem={renderMessage}
-          keyExtractor={(item) => item.id}
-          contentContainerStyle={{ padding: 16, flexGrow: 1 }}
-          onContentSizeChange={() =>
-            flatListRef.current?.scrollToEnd({ animated: false })
-          }
-        />
+      <FlashList
+        ref={flashListRef}
+        data={messages}
+        renderItem={renderMessage}
+        keyExtractor={(item) => item.id}
+        contentContainerStyle={{ padding: 16 }}
+        onContentSizeChange={() =>
+          flashListRef.current?.scrollToEnd({ animated: false })
+        }
+      />
 
+      <KeyboardAvoidingView
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        keyboardVerticalOffset={Platform.OS === "ios" ? 90 : 0}
+      >
         <View
           className="flex-row items-center px-4 py-3 border-t border-neutral-800"
           style={{ paddingBottom: insets.bottom + 12 }}
@@ -132,8 +130,8 @@ const ChatScreen = () => {
             <Icon name="send" size={20} color="#0f0f10" />
           </TouchableOpacity>
         </View>
-      </View>
-    </KeyboardAvoidingView>
+      </KeyboardAvoidingView>
+    </View>
   );
 };
 
