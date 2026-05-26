@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   StyleSheet,
   Text,
@@ -10,9 +10,13 @@ import {
 import MapView, { Marker } from "react-native-maps";
 import { useRouter } from "expo-router";
 import { usePassengerLocation } from "@/lib/hooks/usePassengerLocation";
+import { useRideTracking } from "@/lib/hooks/useRideTracking";
+import { useUserStore } from "@/lib/stores/user";
 import { useChat } from "@/lib/hooks/useChat";
 import { supabase } from "@/lib/supabase";
 import { Icon } from "./icon";
+import { ActiveTripOverlay } from "./active-trip-overlay";
+import { RatingModal } from "./rating-modal";
 
 interface DriverRequest {
   id: string;
@@ -32,7 +36,13 @@ interface DriverRequest {
 
 const PassengerMapScreen = () => {
   const router = useRouter();
+  const { user } = useUserStore();
   const { drivers, userLocation } = usePassengerLocation();
+  const {
+    currentRide,
+    requestRide,
+    rateRide,
+  } = useRideTracking();
   const { createOrGetConversation } = useChat();
   const [isView, setIsView] = useState(false);
   const [selectedDriver, setSelectedDriver] = useState<{
@@ -42,6 +52,14 @@ const PassengerMapScreen = () => {
   const [driverInfo, setDriverInfo] = useState<DriverRequest | null>(null);
   const [isLoadingInfo, setIsLoadingInfo] = useState(false);
   const [isStartingChat, setIsStartingChat] = useState(false);
+  const [isRequesting, setIsRequesting] = useState(false);
+  const [showRating, setShowRating] = useState(false);
+
+  useEffect(() => {
+    if (currentRide?.status === "completed") {
+      setShowRating(true);
+    }
+  }, [currentRide?.status]);
 
   const onMarkerPress = async (driver: {
     user_id: string;
@@ -70,19 +88,67 @@ const PassengerMapScreen = () => {
   };
 
   const handleChatPress = async () => {
-    console.log("PRESIONADO");
     if (!selectedDriver) return;
-    console.log(selectedDriver.user_id);
     setIsStartingChat(true);
     const conversationId = await createOrGetConversation(
       selectedDriver.user_id,
     );
-    console.log(conversationId);
     setIsStartingChat(false);
     if (conversationId) {
       router.push(`/chats/${conversationId}`);
     }
   };
+
+  const handleRequestRide = async () => {
+    if (!selectedDriver || !user || !userLocation) return;
+    setIsRequesting(true);
+    const ride = await requestRide(
+      selectedDriver.user_id,
+      user.id,
+      userLocation.coords.latitude,
+      userLocation.coords.longitude,
+    );
+    setIsRequesting(false);
+    if (ride) {
+      closeDriverInfo();
+    }
+  };
+
+  const handleRatingSubmit = async (rating: number) => {
+    if (!currentRide) return;
+    await rateRide(currentRide.id, currentRide.driver_id, rating);
+  };
+
+  if (currentRide && currentRide.status !== "completed" && currentRide.status !== "cancelled") {
+    return (
+      <View style={styles.container}>
+        <MapView
+          style={styles.map}
+          showsUserLocation={true}
+          initialRegion={{
+            latitude: userLocation?.coords.latitude || 11.4594173,
+            longitude: userLocation?.coords.longitude || -69.5441441,
+            latitudeDelta: 0.02,
+            longitudeDelta: 0.02,
+          }}
+        >
+          {currentRide.status === "accepted" && drivers
+            .filter((d) => d.user_id === currentRide.driver_id)
+            .map((driver) => (
+              <Marker
+                key={driver.user_id}
+                coordinate={{ latitude: driver.lat, longitude: driver.lng }}
+                pinColor="#22c55e"
+              />
+            ))}
+        </MapView>
+        <View style={styles.overlay}>
+          <ActiveTripOverlay ride={currentRide} role="PASSENGER" />
+        </View>
+      </View>
+    );
+  }
+
   return (
     <View style={styles.container}>
       <MapView
@@ -107,6 +173,7 @@ const PassengerMapScreen = () => {
           />
         ))}
       </MapView>
+
       {isView && (
         <View style={styles.overlay}>
           <View style={styles.driverInfoCard}>
@@ -136,24 +203,34 @@ const PassengerMapScreen = () => {
                   <Text style={styles.carInfo}>🎨 {driverInfo.color}</Text>
                   <Text style={styles.carInfo}>🔢 {driverInfo.plate}</Text>
                 </View>
-                <TouchableOpacity
-                  style={styles.chatButton}
-                  onPress={handleChatPress}
-                  disabled={isStartingChat}
-                >
-                  {isStartingChat ? (
-                    <ActivityIndicator size="small" color="#0f0f10" />
-                  ) : (
-                    <>
-                      <Icon
-                        name="chatbubble-outline"
-                        size={20}
-                        color="#0f0f10"
-                      />
-                      <Text style={styles.chatButtonText}>Ir al chat</Text>
-                    </>
-                  )}
-                </TouchableOpacity>
+                <View className="flex-row gap-3 mt-4">
+                  <TouchableOpacity
+                    onPress={handleChatPress}
+                    disabled={isStartingChat}
+                    className="flex-1 bg-neutral-200 rounded-xl py-3 items-center flex-row justify-center gap-2"
+                  >
+                    <Icon name="chatbubble-outline" size={20} color="#333" />
+                    <Text className="text-neutral-800 font-semibold text-sm">
+                      Chat
+                    </Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    onPress={handleRequestRide}
+                    disabled={isRequesting}
+                    className="flex-1 bg-[#dfff00] rounded-xl py-3 items-center flex-row justify-center gap-2"
+                  >
+                    {isRequesting ? (
+                      <ActivityIndicator size="small" color="#0f0f10" />
+                    ) : (
+                      <>
+                        <Icon name="car-outline" size={20} color="#0f0f10" />
+                        <Text className="text-[#0f0f10] font-bold text-sm">
+                          Solicitar viaje
+                        </Text>
+                      </>
+                    )}
+                  </TouchableOpacity>
+                </View>
               </>
             ) : (
               <Text style={styles.noInfoText}>
@@ -163,11 +240,18 @@ const PassengerMapScreen = () => {
           </View>
         </View>
       )}
+
       <View style={styles.infoPanel}>
         <Text style={styles.infoTitle}>
           🚖 Conductores cerca: {drivers.length}
         </Text>
       </View>
+
+      <RatingModal
+        visible={showRating}
+        onClose={() => setShowRating(false)}
+        onSubmit={handleRatingSubmit}
+      />
     </View>
   );
 };
@@ -217,30 +301,11 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: "#333",
   },
-  chatButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#dfff00",
-    borderRadius: 12,
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-    marginTop: 16,
-    gap: 8,
-  },
-  chatButtonText: {
-    fontWeight: "bold",
-    fontSize: 16,
-    color: "#0f0f10",
-  },
   noInfoText: {
     textAlign: "center",
     color: "#666",
     padding: 20,
   },
-  callout: { padding: 10, minWidth: 120 },
-  driverStatus: { fontSize: 12, color: "#4CAF50", marginTop: 4 },
-  updateTime: { fontSize: 10, color: "#666", marginTop: 4 },
   infoPanel: {
     position: "absolute",
     top: 20,

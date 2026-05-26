@@ -1,10 +1,11 @@
 import { useForm } from "@tanstack/react-form";
-import { Alert, View } from "react-native";
+import { Alert } from "react-native";
 import { SignInSchema } from "@/lib/schemas/auth";
 import { supabase } from "@/lib/supabase";
 import { fieldValidator } from "@/lib/utils/auth";
 import {
   AuthForm,
+  AuthFormDivider,
   AuthFormError,
   AuthFormInput,
   AuthFormLabel,
@@ -48,21 +49,21 @@ const SignInForm = () => {
         validators={fieldValidator(SignInSchema.shape.email)}
       >
         {(field) => (
-          <View className="gap-2">
+          <AuthFormDivider>
             <AuthFormLabel
               text="CORREO ELECTRÓNICO"
-              icon={<Icon name="mail-outline" size={16} color="#99999a" />}
+              icon={<Icon name="mail-outline" size={16} color="#a1a1aa" />}
             />
             <AuthFormInput
               value={field.state.value}
               onChangeText={field.handleChange}
               keyboardType="email-address"
-              placeholder="nombre@dominio.com"
+              placeholder="nombre@gmail.com"
             />
             {field.state.meta.errors.map((err) => (
               <AuthFormError key={err} err={err} />
             ))}
-          </View>
+          </AuthFormDivider>
         )}
       </form.Field>
       <form.Field
@@ -70,10 +71,10 @@ const SignInForm = () => {
         validators={fieldValidator(SignInSchema.shape.password)}
       >
         {(field) => (
-          <View className="gap-2">
+          <AuthFormDivider>
             <AuthFormLabel
               text="CONTRASEÑA"
-              icon={<Icon name="key-outline" size={16} color="#99999a" />}
+              icon={<Icon name="key-outline" size={16} color="#a1a1aa" />}
             />
             <AuthFormInput
               value={field.state.value}
@@ -85,7 +86,7 @@ const SignInForm = () => {
             {field.state.meta.errors.map((err) => (
               <AuthFormError key={err} err={err} />
             ))}
-          </View>
+          </AuthFormDivider>
         )}
       </form.Field>
     </AuthForm>

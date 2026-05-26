@@ -1,8 +1,12 @@
-import { Text, TouchableOpacity, View } from "react-native";
-import MapView, { MapMarker } from "react-native-maps";
+import { useCallback, useEffect, useState } from "react";
+import { ActivityIndicator, Alert, Text, TouchableOpacity, View } from "react-native";
+import MapView, { Marker } from "react-native-maps";
 import { useDriverLocation } from "@/lib/hooks/useDriverLocation";
 import { useLocation } from "@/lib/hooks/useLocation";
+import { useRideTracking } from "@/lib/hooks/useRideTracking";
 import type { Profile } from "@/types/user";
+import { RideRequestCard } from "./ride-request-card";
+import { ActiveTripOverlay } from "./active-trip-overlay";
 
 const DriverMapScreen = ({ user }: { user: Profile | null }) => {
   const {
@@ -11,6 +15,54 @@ const DriverMapScreen = ({ user }: { user: Profile | null }) => {
     isLoading: isLocationLoading,
   } = useLocation();
   const { location, isOnline, toggleOnline } = useDriverLocation({ user });
+  const {
+    currentRide,
+    pendingRequests,
+    respondToRide,
+    arrivedAtPickup,
+    startTrip,
+    completeTrip,
+  } = useRideTracking();
+  const [isResponding, setIsResponding] = useState(false);
+  const [isUpdating, setIsUpdating] = useState(false);
+
+  const latestRequest = pendingRequests.length > 0 ? pendingRequests[0] : null;
+
+  const handleAccept = useCallback(async () => {
+    if (!latestRequest) return;
+    setIsResponding(true);
+    await respondToRide(latestRequest.id, "accepted");
+    setIsResponding(false);
+  }, [latestRequest, respondToRide]);
+
+  const handleReject = useCallback(async () => {
+    if (!latestRequest) return;
+    setIsResponding(true);
+    await respondToRide(latestRequest.id, "cancelled");
+    setIsResponding(false);
+  }, [latestRequest, respondToRide]);
+
+  const handleArrived = useCallback(async () => {
+    if (!currentRide) return;
+    setIsUpdating(true);
+    await arrivedAtPickup(currentRide.id);
+    setIsUpdating(false);
+  }, [currentRide, arrivedAtPickup]);
+
+  const handleStartTrip = useCallback(async () => {
+    if (!currentRide) return;
+    setIsUpdating(true);
+    await startTrip(currentRide.id);
+    setIsUpdating(false);
+  }, [currentRide, startTrip]);
+
+  const handleCompleteTrip = useCallback(async () => {
+    if (!currentRide) return;
+    setIsUpdating(true);
+    await completeTrip(currentRide.id);
+    setIsUpdating(false);
+    Alert.alert("Viaje completado", "El viaje ha sido marcado como completado.");
+  }, [currentRide, completeTrip]);
 
   const DEFAULT_LOCATION = {
     lat: 11.4594173,
@@ -21,6 +73,10 @@ const DriverMapScreen = ({ user }: { user: Profile | null }) => {
     location?.coords.latitude ?? userLat ?? DEFAULT_LOCATION.lat;
   const mapLongitude =
     location?.coords.longitude ?? userLng ?? DEFAULT_LOCATION.lng;
+
+  const hasActiveRide =
+    currentRide &&
+    ["accepted", "arrived", "in_progress"].includes(currentRide.status);
 
   if (isLocationLoading && !location) {
     return (
@@ -42,7 +98,7 @@ const DriverMapScreen = ({ user }: { user: Profile | null }) => {
         }}
       >
         {location && (
-          <MapMarker
+          <Marker
             coordinate={{
               latitude: mapLatitude,
               longitude: mapLongitude,
@@ -52,25 +108,100 @@ const DriverMapScreen = ({ user }: { user: Profile | null }) => {
             pinColor="#4CAF50"
           />
         )}
+        {currentRide && (
+          <Marker
+            coordinate={{
+              latitude: currentRide.pickup_latitude,
+              longitude: currentRide.pickup_longitude,
+            }}
+            title="Punto de pickup"
+            description="Ubicación del pasajero"
+            pinColor="#3b82f6"
+          />
+        )}
       </MapView>
 
-      <TouchableOpacity
-        onPress={toggleOnline}
-        style={{
-          position: "absolute",
-          bottom: 30,
-          alignSelf: "center",
-          backgroundColor: isOnline ? "#FF6B6B" : "#4CAF50",
-          padding: 15,
-          borderRadius: 30,
-          width: 200,
-          alignItems: "center",
-        }}
-      >
-        <Text style={{ color: "white", fontWeight: "bold" }}>
-          {isOnline ? "🟢 Estoy en línea" : "⚫ Desconectado"}
-        </Text>
-      </TouchableOpacity>
+      {hasActiveRide && currentRide && (
+        <View
+          style={{
+            position: "absolute",
+            bottom: 100,
+            left: 0,
+            right: 0,
+          }}
+        >
+          <ActiveTripOverlay
+            ride={currentRide}
+            role="DRIVER"
+            onArrived={handleArrived}
+            onStartTrip={handleStartTrip}
+            onCompleteTrip={handleCompleteTrip}
+            isLoading={isUpdating}
+          />
+        </View>
+      )}
+
+      {latestRequest && !hasActiveRide && (
+        <View
+          style={{
+            position: "absolute",
+            top: 60,
+            left: 0,
+            right: 0,
+          }}
+        >
+          <RideRequestCard
+            ride={latestRequest}
+            onAccept={handleAccept}
+            onReject={handleReject}
+            isLoading={isResponding}
+          />
+        </View>
+      )}
+
+      {!isOnline && !hasActiveRide ? (
+        <TouchableOpacity
+          onPress={toggleOnline}
+          style={{
+            position: "absolute",
+            bottom: 30,
+            alignSelf: "center",
+            backgroundColor: "#4CAF50",
+            padding: 15,
+            borderRadius: 30,
+            width: 200,
+            alignItems: "center",
+          }}
+        >
+          <Text style={{ color: "white", fontWeight: "bold" }}>
+            ⚫ Desconectado
+          </Text>
+        </TouchableOpacity>
+      ) : (
+        <TouchableOpacity
+          onPress={toggleOnline}
+          disabled={!!hasActiveRide}
+          style={{
+            position: "absolute",
+            bottom: 30,
+            alignSelf: "center",
+            backgroundColor: isOnline ? "#FF6B6B" : "#4CAF50",
+            padding: 15,
+            borderRadius: 30,
+            width: 200,
+            alignItems: "center",
+            opacity: hasActiveRide ? 0.5 : 1,
+          }}
+        >
+          <Text style={{ color: "white", fontWeight: "bold" }}>
+            {hasActiveRide
+              ? "🔵 En viaje"
+              : isOnline
+                ? "🟢 Estoy en línea"
+                : "⚫ Desconectado"}
+          </Text>
+        </TouchableOpacity>
+      )}
     </View>
   );
 };

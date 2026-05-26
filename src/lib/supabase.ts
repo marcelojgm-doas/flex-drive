@@ -4,17 +4,24 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createClient, processLock } from "@supabase/supabase-js";
 import "expo-sqlite/localStorage/install";
 
-const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL!;
-const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY!;
+type SupabaseEnv = {
+  EXPO_PUBLIC_SUPABASE_URL: string;
+  EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: string;
+};
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
-	auth: {
-		...(Platform.OS !== "web" ? { storage: AsyncStorage } : {}),
-		autoRefreshToken: true,
-		persistSession: true,
-		detectSessionInUrl: false,
-		lock: processLock,
-	},
+const supabaseUrl = (process.env as unknown as SupabaseEnv)
+  .EXPO_PUBLIC_SUPABASE_URL;
+const supabasePublishableKey = (process.env as unknown as SupabaseEnv)
+  .EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+
+export const supabase = createClient(supabaseUrl, supabasePublishableKey, {
+  auth: {
+    ...(Platform.OS !== "web" ? { storage: AsyncStorage } : {}),
+    autoRefreshToken: true,
+    persistSession: true,
+    detectSessionInUrl: false,
+    lock: processLock,
+  },
 });
 
 // Tells Supabase Auth to continuously refresh the session automatically
@@ -23,11 +30,11 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
 // `SIGNED_OUT` event if the user's session is terminated. This should
 // only be registered once.
 if (Platform.OS !== "web") {
-	AppState.addEventListener("change", (state) => {
-		if (state === "active") {
-			supabase.auth.startAutoRefresh();
-		} else {
-			supabase.auth.stopAutoRefresh();
-		}
-	});
+  AppState.addEventListener("change", (state) => {
+    if (state === "active") {
+      supabase.auth.startAutoRefresh();
+    } else {
+      supabase.auth.stopAutoRefresh();
+    }
+  });
 }

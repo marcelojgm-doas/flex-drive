@@ -1,10 +1,12 @@
 import { useForm } from "@tanstack/react-form";
-import { Alert, View } from "react-native";
+import { useRouter } from "expo-router";
+import { Alert } from "react-native";
 import { SignUpSchema } from "@/lib/schemas/auth";
 import { supabase } from "@/lib/supabase";
 import { fieldValidator } from "@/lib/utils/auth";
 import {
   AuthForm,
+  AuthFormDivider,
   AuthFormError,
   AuthFormInput,
   AuthFormLabel,
@@ -12,6 +14,7 @@ import {
 import { Icon } from "../ui/icon";
 
 const SignUpForm = () => {
+  const { navigate } = useRouter();
   const form = useForm({
     defaultValues: {
       fullname: "",
@@ -32,7 +35,6 @@ const SignUpForm = () => {
           data: {
             display_name: fullname,
             phone: phoneNumber,
-            role: "PASSENGER",
           },
         },
       });
@@ -45,6 +47,12 @@ const SignUpForm = () => {
         Alert.alert(
           "Verificación pendiente",
           "Por favor verifica tu correo electrónico antes de iniciar sesión",
+          [
+            {
+              text: "OK",
+              onPress: () => navigate("/sign-in"),
+            },
+          ],
         );
         return;
       }
@@ -58,10 +66,10 @@ const SignUpForm = () => {
         validators={fieldValidator(SignUpSchema.shape.fullname)}
       >
         {(field) => (
-          <View className="gap-2">
+          <AuthFormDivider>
             <AuthFormLabel
               text="NOMBRE COMPLETO"
-              icon={<Icon name="person-outline" size={16} color="#99999a" />}
+              icon={<Icon name="person-outline" size={16} color="#a1a1aa" />}
             />
             <AuthFormInput
               value={field.state.value}
@@ -72,7 +80,7 @@ const SignUpForm = () => {
             {field.state.meta.errors.map((err) => (
               <AuthFormError key={err} err={err} />
             ))}
-          </View>
+          </AuthFormDivider>
         )}
       </form.Field>
       <form.Field
@@ -80,21 +88,21 @@ const SignUpForm = () => {
         validators={fieldValidator(SignUpSchema.shape.email)}
       >
         {(field) => (
-          <View className="gap-2">
+          <AuthFormDivider>
             <AuthFormLabel
               text="CORREO ELECTRÓNICO"
-              icon={<Icon name="mail-outline" size={16} color="#99999a" />}
+              icon={<Icon name="mail-outline" size={16} color="#a1a1aa" />}
             />
             <AuthFormInput
               value={field.state.value}
               onChangeText={field.handleChange}
               keyboardType="email-address"
-              placeholder="nombre@dominio.com"
+              placeholder="nombre@gmail.com"
             />
             {field.state.meta.errors.map((err) => (
               <AuthFormError key={err} err={err} />
             ))}
-          </View>
+          </AuthFormDivider>
         )}
       </form.Field>
       <form.Field
@@ -102,11 +110,11 @@ const SignUpForm = () => {
         validators={fieldValidator(SignUpSchema.shape.phoneNumber)}
       >
         {(field) => (
-          <View className="gap-2">
+          <AuthFormDivider>
             <AuthFormLabel
               text="NÚMERO DE TELÉFONO"
               icon={
-                <Icon name="phone-portrait-outline" size={16} color="#99999a" />
+                <Icon name="phone-portrait-outline" size={16} color="#a1a1aa" />
               }
             />
             <AuthFormInput
@@ -118,7 +126,7 @@ const SignUpForm = () => {
             {field.state.meta.errors.map((err) => (
               <AuthFormError key={err} err={err} />
             ))}
-          </View>
+          </AuthFormDivider>
         )}
       </form.Field>
       <form.Field
@@ -126,10 +134,10 @@ const SignUpForm = () => {
         validators={fieldValidator(SignUpSchema.shape.password)}
       >
         {(field) => (
-          <View className="gap-2">
+          <AuthFormDivider>
             <AuthFormLabel
               text="CONTRASEÑA"
-              icon={<Icon name="key-outline" size={16} color="#99999a" />}
+              icon={<Icon name="key-outline" size={16} color="#a1a1aa" />}
             />
             <AuthFormInput
               value={field.state.value}
@@ -141,7 +149,7 @@ const SignUpForm = () => {
             {field.state.meta.errors.map((err) => (
               <AuthFormError key={err} err={err} />
             ))}
-          </View>
+          </AuthFormDivider>
         )}
       </form.Field>
       <form.Field
@@ -149,10 +157,10 @@ const SignUpForm = () => {
         validators={fieldValidator(SignUpSchema.shape.confirmPassword)}
       >
         {(field) => (
-          <View className="gap-2">
+          <AuthFormDivider>
             <AuthFormLabel
               text="CONFIRMAR CONTRASEÑA"
-              icon={<Icon name="key-outline" size={16} color="#99999a" />}
+              icon={<Icon name="key-outline" size={16} color="#a1a1aa" />}
             />
             <AuthFormInput
               value={field.state.value}
@@ -164,7 +172,7 @@ const SignUpForm = () => {
             {field.state.meta.errors.map((err) => (
               <AuthFormError key={err} err={err} />
             ))}
-          </View>
+          </AuthFormDivider>
         )}
       </form.Field>
     </AuthForm>

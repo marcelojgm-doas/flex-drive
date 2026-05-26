@@ -1,7 +1,6 @@
 import { LinearGradient } from "expo-linear-gradient";
 import type { ComponentProps, JSX, ReactNode } from "react";
 import {
-  ImageBackground,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -13,6 +12,10 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon } from "@/components/ui/icon";
 
+export const AuthFormDivider = ({ children }: { children: ReactNode }) => {
+  return <View className="gap-2">{children}</View>;
+};
+
 export const AuthFormLabel = ({
   icon,
   text,
@@ -21,9 +24,12 @@ export const AuthFormLabel = ({
   text: string;
 }) => {
   return (
-    <View className="flex-row items-center gap-1">
+    <View className="flex-row items-center gap-2">
       {icon}
-      <Text className="text-neutral-200 text-xs font-semibold tracking-wider">
+      <Text
+        style={{ fontFamily: "Inter-Medium" }}
+        className="text-neutral-400 text-xs uppercase tracking-wider"
+      >
         {text}
       </Text>
     </View>
@@ -33,7 +39,9 @@ export const AuthFormLabel = ({
 type AuthFormInputProps = Pick<
   ComponentProps<typeof TextInput>,
   "keyboardType" | "placeholder" | "secureTextEntry" | "value" | "onChangeText"
->;
+> & {
+  error?: boolean;
+};
 
 export const AuthFormInput = ({
   keyboardType,
@@ -41,17 +49,26 @@ export const AuthFormInput = ({
   secureTextEntry,
   value,
   onChangeText,
+  error,
 }: AuthFormInputProps) => {
   return (
-    <TextInput
-      className="w-full bg-[#1C1B1C]/85 text-neutral-50 p-4 rounded-xl border border-neutral-400 focus:border-primary"
-      keyboardType={keyboardType}
-      placeholder={placeholder}
-      placeholderTextColor="#666667"
-      secureTextEntry={secureTextEntry}
-      value={value}
-      onChangeText={onChangeText}
-    />
+    <View>
+      <TextInput
+        className={`w-full bg-neutral-800 text-neutral-50 p-4 rounded-2xl border ${
+          error ? "border-red-500" : "border-neutral-700"
+        } focus:border-primary transition-all duration-200`}
+        keyboardType={keyboardType}
+        placeholder={placeholder}
+        placeholderTextColor="#71717a"
+        secureTextEntry={secureTextEntry}
+        value={value}
+        onChangeText={onChangeText}
+        style={{
+          fontSize: 16,
+          fontFamily: "Inter-Regular",
+        }}
+      />
+    </View>
   );
 };
 
@@ -59,9 +76,14 @@ export const AuthFormError = ({ err }: { err?: string }) => {
   if (!err) return null;
 
   return (
-    <View className="flex-row items-center gap-1 mt-1">
-      <Icon name="alert-circle-outline" size={14} color="#b91c1c" />
-      <Text className="text-red-700 text-xs font-medium">{err}</Text>
+    <View className="flex-row items-center gap-1.5">
+      <Icon name="alert-circle-outline" size={14} color="#ef4444" />
+      <Text
+        style={{ fontFamily: "Inter-Medium" }}
+        className="text-error text-xs"
+      >
+        {err}
+      </Text>
     </View>
   );
 };
@@ -80,27 +102,31 @@ export const AuthForm = ({
   return (
     <View className="gap-6">
       {children}
-      <LinearGradient
-        colors={["#f2ffb3", "#dfff00"]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 0 }}
-        className="rounded-xl"
-        style={{
-          borderRadius: 12,
-          overflow: "hidden",
-        }}
+      <TouchableOpacity
+        onPress={onPress}
+        disabled={disabled}
+        activeOpacity={0.85}
+        className="rounded-2xl overflow-hidden shadow-lg shadow-primary/20"
       >
-        <TouchableOpacity
-          className="p-4 items-center"
-          onPress={onPress}
-          disabled={disabled}
-          activeOpacity={disabled ? 1 : 0.85}
+        <LinearGradient
+          colors={["#FFF48B", "#E1FF2A"]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+          className="py-4 items-center"
+          style={{
+            opacity: disabled ? 0.7 : 1,
+          }}
         >
-          <Text className="text-lg font-semibold" style={{ color: "#1a2b00" }}>
+          <Text
+            className="text-base tracking-wide"
+            style={{ color: "#0f0f10", fontFamily: "SpaceGrotesk-SemiBold" }}
+          >
             {text}
+
+            <Icon name="arrow-forward" color="#0f0f10" size={16} />
           </Text>
-        </TouchableOpacity>
-      </LinearGradient>
+        </LinearGradient>
+      </TouchableOpacity>
     </View>
   );
 };
@@ -115,12 +141,9 @@ const AuthFormContainer = ({
   children: ReactNode;
 }) => {
   const { top, bottom } = useSafeAreaInsets();
+
   return (
-    <ImageBackground
-      source={require("@/assets/images/auth-bg.webp")}
-      style={{ flex: 1 }}
-      imageStyle={{ resizeMode: "cover" }}
-    >
+    <View className="flex-1 bg-neutral">
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         style={{ flex: 1 }}
@@ -132,25 +155,39 @@ const AuthFormContainer = ({
           bounces={false}
         >
           <View
-            className="flex-col flex-1 gap-4 justify-around bg-neutral px-6"
             style={{
-              paddingTop: top + 20,
-              paddingBottom: bottom + 20,
-              paddingHorizontal: 24,
-              backgroundColor: "#00000099",
+              paddingTop: top + 40,
+              paddingBottom: bottom + 40,
+              paddingHorizontal: 28,
+              flex: 1,
+              justifyContent: "center",
             }}
           >
-            <View>
-              <Text className="text-neutral-50 font-bold text-3xl">
+            <View className="mb-12">
+              <View className="w-12 h-1 bg-primary rounded-full mb-4" />
+              <Text
+                style={{ fontFamily: "SpaceGrotesk-Bold" }}
+                className="text-neutral-50 text-4xl tracking-tight"
+              >
                 {title}
               </Text>
-              <Text className="text-neutral-200 text-2xl">{subtitle}</Text>
+              <Text
+                style={{ fontFamily: "Inter-Light" }}
+                className="text-neutral-300 text-xl mt-2 font-light"
+              >
+                {subtitle}
+              </Text>
             </View>
-            {children}
+
+            <View className="gap-8">{children}</View>
+
+            <View className="mt-12 items-center">
+              <View className="w-20 h-px bg-neutral-700" />
+            </View>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
-    </ImageBackground>
+    </View>
   );
 };
 

@@ -1,10 +1,9 @@
+/* global.css o app.css */
 @import "tailwindcss";
 @import "uniwind";
 
-@import "tailwindcss";
-
 @theme {
-  /* Primary */
+  /* ===== PRIMARY - Verde Lima ===== */
   --color-primary: #dfff00;
   --color-primary-50: #f2ffb3;
   --color-primary-100: #ebff99;
@@ -18,7 +17,7 @@
   --color-primary-900: #6e9900;
   --color-primary-950: #527f00;
 
-  /* Secondary */
+  /* ===== SECONDARY - Amarillo oliva ===== */
   --color-secondary: #b2a604;
   --color-secondary-50: #f5f0b3;
   --color-secondary-100: #f0e999;
@@ -32,7 +31,7 @@
   --color-secondary-900: #625a02;
   --color-secondary-950: #4e4702;
 
-  /* Tertiary */
+  /* ===== TERTIARY - Amarillo dorado ===== */
   --color-tertiary: #ceab00;
   --color-tertiary-50: #f5efb3;
   --color-tertiary-100: #f0e899;
@@ -46,17 +45,91 @@
   --color-tertiary-900: #796700;
   --color-tertiary-950: #645600;
 
-  /* Neutral */
-  --color-neutral: #0f0f10;
-  --color-neutral-50: #e6e6e6;
-  --color-neutral-100: #cccccd;
-  --color-neutral-200: #99999a;
-  --color-neutral-300: #666667;
-  --color-neutral-400: #333334;
-  --color-neutral-500: #0f0f10;
-  --color-neutral-600: #0d0d0e;
-  --color-neutral-700: #0b0b0c;
-  --color-neutral-800: #09090a;
-  --color-neutral-900: #070708;
-  --color-neutral-950: #050506;
+  /* ===== NEUTRAL - Escala de grises moderna ===== */
+  --color-neutral: #1c1c1e; /* Fondo principal (cambiado de #0f0f10) */
+  --color-neutral-50: #ffffff; /* Blanco puro */
+  --color-neutral-100: #f5f5f7; /* Blanco grisáceo */
+  --color-neutral-200: #e5e5ea; /* Gris muy claro */
+  --color-neutral-300: #d4d4d8; /* Gris claro */
+  --color-neutral-400: #a1a1aa; /* Gris medio */
+  --color-neutral-500: #71717a; /* Gris medio-oscuro */
+  --color-neutral-600: #52525b; /* Gris oscuro */
+  --color-neutral-700: #3f3f46; /* Gris más oscuro */
+  --color-neutral-800: #2a2a2e; /* Fondo de inputs y cards */
+  --color-neutral-900: #1c1c1e; /* Fondo principal */
+  --color-neutral-950: #0f0f10; /* Fondo más oscuro */
+
+  /* ===== FEEDBACK & ESTADOS ===== */
+  --color-success: #10b981; /* Verde éxito */
+  --color-success-50: #d1fae5;
+  --color-success-100: #a7f3d0;
+  --color-success-200: #6ee7b7;
+  --color-success-300: #34d399;
+  --color-success-400: #10b981;
+  --color-success-500: #059669;
+  --color-success-600: #047857;
+  --color-success-700: #065f46;
+  --color-success-800: #064e3b;
+  --color-success-900: #022c22;
+  --color-success-950: #01130e;
+
+  --color-warning: #f59e0b; /* Naranja warning */
+  --color-warning-50: #fef3c7;
+  --color-warning-100: #fde68a;
+  --color-warning-200: #fcd34d;
+  --color-warning-300: #fbbf24;
+  --color-warning-400: #f59e0b;
+  --color-warning-500: #d97706;
+  --color-warning-600: #b45309;
+  --color-warning-700: #92400e;
+  --color-warning-800: #78350f;
+  --color-warning-900: #451a03;
+  --color-warning-950: #220c01;
+
+  --color-error: #ef4444; /* Rojo error */
+  --color-error-50: #fef2f2;
+  --color-error-100: #fee2e2;
+  --color-error-200: #fecaca;
+  --color-error-300: #fca5a5;
+  --color-error-400: #f87171;
+  --color-error-500: #ef4444;
+  --color-error-600: #dc2626;
+  --color-error-700: #b91c1c;
+  --color-error-800: #991b1b;
+  --color-error-900: #7f1d1d;
+  --color-error-950: #450a0a;
+
+  --color-info: #3b82f6; /* Azul info */
+  --color-info-50: #eff6ff;
+  --color-info-100: #dbeafe;
+  --color-info-200: #bfdbfe;
+  --color-info-300: #93c5fd;
+  --color-info-400: #60a5fa;
+  --color-info-500: #3b82f6;
+  --color-info-600: #2563eb;
+  --color-info-700: #1d4ed8;
+  --color-info-800: #1e40af;
+  --color-info-900: #1e3a8a;
+  --color-info-950: #172554;
+
+  /* ===== ALIAS PARA FACILIDAD ===== */
+  --color-background: var(--color-neutral-900); /* #1c1c1e */
+  --color-background-subtle: var(--color-neutral-800); /* #2a2a2e */
+  --color-background-elevated: var(--color-neutral-700); /* #3f3f46 */
+
+  --color-text-primary: var(--color-neutral-50); /* #ffffff */
+  --color-text-secondary: var(--color-neutral-400); /* #a1a1aa */
+  --color-text-tertiary: var(--color-neutral-500); /* #71717a */
+  --color-text-disabled: var(--color-neutral-600); /* #52525b */
+
+  --color-border: var(--color-neutral-700); /* #3f3f46 */
+  --color-border-light: var(--color-neutral-800); /* #2a2a2e */
+  --color-border-focus: var(--color-primary); /* #dfff00 */
+
+  --color-input-background: var(--color-neutral-800); /* #2a2a2e */
+  --color-input-placeholder: var(--color-neutral-500); /* #71717a */
+
+  --color-tab-active: var(--color-primary); /* #dfff00 */
+  --color-tab-inactive: var(--color-neutral-500); /* #71717a */
+  --color-tab-background: var(--color-neutral-900); /* #1c1c1e */
 }

@@ -1,16 +1,14 @@
-import type { ComponentProps } from "react";
 import Ionicons from "@expo/vector-icons/Ionicons";
-
-type IconName = ComponentProps<typeof Ionicons>["name"];
+import type { IconName } from "@/types/icon";
 
 export const Icon = ({
-	name,
-	size,
-	color,
+  name,
+  size,
+  color,
 }: {
-	name: IconName;
-	size: number;
-	color?: string;
+  name: IconName;
+  size: number;
+  color?: string;
 }) => {
-	return <Ionicons name={name} size={size} color={color} />;
+  return <Ionicons name={name} size={size} color={color} />;
 };

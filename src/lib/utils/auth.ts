@@ -1,9 +1,12 @@
 import { treeifyError, type ZodType } from "zod";
 
 export const fieldValidator = (schema: ZodType) => ({
-	onSubmit: ({ value }: { value: string }) => {
-		const result = schema.safeParse(value);
+  onSubmit: ({ value }: { value: string }) => {
+    const result = schema.safeParse(value);
 
-		return !result.success ? treeifyError(result.error).errors : undefined;
-	},
+    if (!result.success) {
+      console.log("Validation error:", treeifyError(result.error).errors);
+    }
+    return !result.success ? treeifyError(result.error).errors : undefined;
+  },
 });
