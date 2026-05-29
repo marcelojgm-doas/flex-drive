@@ -8,21 +8,21 @@ import { useCustomFonts } from "@/fonts";
 import { useSessionStore } from "../lib/stores/session";
 
 const RootLayout = () => {
-  const { loaded } = useCustomFonts();
+  const { loaded, error } = useCustomFonts();
   const { isAuthenticated, isLoading, initialize } = useSessionStore();
 
   useEffect(() => {
     initialize();
   }, [initialize]);
 
-  if (isLoading || !loaded) {
+  if (isLoading) {
     return (
       <View className="flex-1 gap-2 justify-center items-center bg-neutral">
         <Text
           style={{ fontFamily: "SpaceGrotesk-Bold" }}
           className="text-4xl text-neutral-50 tracking-widest"
         >
-          FlexDrive
+          Flex Drive
         </Text>
         <ActivityIndicator color="#dfff00" size={64} />
       </View>
@@ -37,9 +37,13 @@ const RootLayout = () => {
     { name: "(main)/be-a-driver", options: { headerShown: false } },
     { name: "(main)/driver-requests", options: { headerShown: false } },
     { name: "(main)/settings", options: { headerShown: false } },
+    { name: "(main)/personal-info", options: { headerShown: false } },
   ];
 
-  const publicRoutes = [{ name: "(auth)", options: { headerShown: false } }];
+  const publicRoutes = [
+    { name: "(auth)/sign-in", options: { headerShown: false } },
+    { name: "(auth)/sign-up", options: { headerShown: false } },
+  ];
 
   return (
     <ThemeProvider value={DarkTheme}>

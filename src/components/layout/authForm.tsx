@@ -1,6 +1,8 @@
 import { LinearGradient } from "expo-linear-gradient";
+import { type Href, Link } from "expo-router";
 import type { ComponentProps, JSX, ReactNode } from "react";
 import {
+  ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -91,20 +93,23 @@ export const AuthFormError = ({ err }: { err?: string }) => {
 type AuthFormProps = Pick<
   ComponentProps<typeof TouchableOpacity>,
   "onPress" | "disabled"
->;
+> & {
+  isLoading?: boolean;
+};
 
 export const AuthForm = ({
   text,
   children,
   onPress,
   disabled,
+  isLoading,
 }: { text: string; children: ReactNode } & AuthFormProps) => {
   return (
     <View className="gap-6">
       {children}
       <TouchableOpacity
         onPress={onPress}
-        disabled={disabled}
+        disabled={disabled || isLoading}
         activeOpacity={0.85}
         className="rounded-2xl overflow-hidden shadow-lg shadow-primary/20"
       >
@@ -114,17 +119,20 @@ export const AuthForm = ({
           end={{ x: 1, y: 0 }}
           className="py-4 items-center"
           style={{
-            opacity: disabled ? 0.7 : 1,
+            opacity: disabled || isLoading ? 0.7 : 1,
           }}
         >
-          <Text
-            className="text-base tracking-wide"
-            style={{ color: "#0f0f10", fontFamily: "SpaceGrotesk-SemiBold" }}
-          >
-            {text}
-
-            <Icon name="arrow-forward" color="#0f0f10" size={16} />
-          </Text>
+          {isLoading ? (
+            <ActivityIndicator size="small" color="#0f0f10" />
+          ) : (
+            <Text
+              className="text-base tracking-wide"
+              style={{ color: "#0f0f10", fontFamily: "SpaceGrotesk-SemiBold" }}
+            >
+              {text}
+              <Icon name="arrow-forward" color="#0f0f10" size={16} />
+            </Text>
+          )}
         </LinearGradient>
       </TouchableOpacity>
     </View>
@@ -135,10 +143,16 @@ const AuthFormContainer = ({
   title,
   subtitle,
   children,
+  linkHref,
+  alternativeText,
+  linkText,
 }: {
   title: string;
   subtitle: string;
   children: ReactNode;
+  linkHref: Href;
+  alternativeText: string;
+  linkText: string;
 }) => {
   const { top, bottom } = useSafeAreaInsets();
 
@@ -161,28 +175,58 @@ const AuthFormContainer = ({
               paddingHorizontal: 28,
               flex: 1,
               justifyContent: "center",
+              gap: 32,
             }}
           >
-            <View className="mb-12">
+            <View>
               <View className="w-12 h-1 bg-primary rounded-full mb-4" />
-              <Text
-                style={{ fontFamily: "SpaceGrotesk-Bold" }}
-                className="text-neutral-50 text-4xl tracking-tight"
-              >
-                {title}
-              </Text>
-              <Text
-                style={{ fontFamily: "Inter-Light" }}
-                className="text-neutral-300 text-xl mt-2 font-light"
-              >
-                {subtitle}
-              </Text>
+              <View className="gap-2">
+                <Text
+                  style={{ fontFamily: "SpaceGrotesk-Bold" }}
+                  className="text-neutral-50 text-4xl tracking-tight"
+                >
+                  {title}
+                </Text>
+                <Text
+                  style={{ fontFamily: "Inter-Light" }}
+                  className="text-neutral-300 text-xl font-light"
+                >
+                  {subtitle}
+                </Text>
+              </View>
             </View>
 
             <View className="gap-8">{children}</View>
 
-            <View className="mt-12 items-center">
+            <View className="items-center">
               <View className="w-20 h-px bg-neutral-700" />
+            </View>
+
+            <View className="items-center gap-6">
+              <Link href={linkHref} asChild>
+                <TouchableOpacity
+                  activeOpacity={0.8}
+                  className="flex-row items-center gap-2 py-2 px-4 rounded-full bg-neutral-800/50"
+                >
+                  <Text
+                    style={{ fontFamily: "Inter-Medium" }}
+                    className="text-neutral-400 text-sm"
+                  >
+                    {alternativeText}
+                  </Text>
+                  <Text
+                    style={{ fontFamily: "Inter-SemiBold" }}
+                    className="text-primary text-sm"
+                  >
+                    {linkText}
+                  </Text>
+                  <Icon
+                    name="arrow-forward-outline"
+                    size={16}
+                    color="#dfff00"
+                  />
+                </TouchableOpacity>
+              </Link>
             </View>
           </View>
         </ScrollView>

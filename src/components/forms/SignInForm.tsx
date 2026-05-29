@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useForm } from "@tanstack/react-form";
 import { Alert } from "react-native";
 import { SignInSchema } from "@/lib/schemas/auth";
@@ -13,37 +14,48 @@ import {
 import { Icon } from "../ui/icon";
 
 const SignInForm = () => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const form = useForm({
     defaultValues: {
       email: "",
       password: "",
     },
     onSubmit: async ({ value }) => {
-      const { email, password } = value;
-      const {
-        data: { session },
-        error,
-      } = await supabase.auth.signInWithPassword({
-        email: email,
-        password: password,
-      });
-      if (error) {
-        Alert.alert("Error", error.message);
-        return;
-      }
+      setIsSubmitting(true);
+      try {
+        const { email, password } = value;
+        const {
+          data: { session },
+          error,
+        } = await supabase.auth.signInWithPassword({
+          email: email,
+          password: password,
+        });
+        if (error) {
+          Alert.alert("Error", error.message);
+          return;
+        }
 
-      if (!session) {
-        Alert.alert(
-          "Verificación pendiente",
-          "Por favor verifica tu correo electrónico antes de iniciar sesión",
-        );
-        return;
+        if (!session) {
+          Alert.alert(
+            "Verificación pendiente",
+            "Por favor verifica tu correo electrónico antes de iniciar sesión",
+          );
+          return;
+        }
+      } finally {
+        setIsSubmitting(false);
       }
     },
   });
 
   return (
-    <AuthForm onPress={form.handleSubmit} text="INICIAR SESIÓN">
+    <AuthForm
+      onPress={form.handleSubmit}
+      text="INICIAR SESIÓN"
+      isLoading={isSubmitting}
+      disabled={isSubmitting}
+    >
       <form.Field
         name="email"
         validators={fieldValidator(SignInSchema.shape.email)}

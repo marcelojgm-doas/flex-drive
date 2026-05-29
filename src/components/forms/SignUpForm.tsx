@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useForm } from "@tanstack/react-form";
 import { useRouter } from "expo-router";
 import { Alert } from "react-native";
@@ -14,6 +15,7 @@ import {
 import { Icon } from "../ui/icon";
 
 const SignUpForm = () => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const { navigate } = useRouter();
   const form = useForm({
     defaultValues: {
@@ -24,43 +26,54 @@ const SignUpForm = () => {
       confirmPassword: "",
     },
     onSubmit: async ({ value }) => {
-      const { email, password, fullname, phoneNumber } = value;
-      const {
-        data: { session },
-        error,
-      } = await supabase.auth.signUp({
-        email: email,
-        password: password,
-        options: {
-          data: {
-            display_name: fullname,
-            phone: phoneNumber,
-          },
-        },
-      });
-      if (error) {
-        Alert.alert("Error", error.message);
-        return;
-      }
-
-      if (!session) {
-        Alert.alert(
-          "Verificación pendiente",
-          "Por favor verifica tu correo electrónico antes de iniciar sesión",
-          [
-            {
-              text: "OK",
-              onPress: () => navigate("/sign-in"),
+      setIsSubmitting(true);
+      try {
+        const { email, password, fullname, phoneNumber } = value;
+        const {
+          data: { session },
+          error,
+        } = await supabase.auth.signUp({
+          email: email,
+          password: password,
+          options: {
+            data: {
+              display_name: fullname,
+              phone_number: phoneNumber,
             },
-          ],
-        );
-        return;
+          },
+        });
+        if (error) {
+          Alert.alert("Error", error.message);
+          return;
+        }
+
+        if (!session) {
+          form.reset();
+          Alert.alert(
+            "Verificación pendiente",
+            "Por favor verifica tu correo electrónico antes de iniciar sesión",
+            [
+              {
+                text: "OK",
+                onPress: () => navigate("/sign-in"),
+              },
+            ],
+          );
+          return;
+        }
+      } finally {
+        setIsSubmitting(false);
       }
     },
   });
 
   return (
-    <AuthForm text="REGISTRARSE" onPress={form.handleSubmit}>
+    <AuthForm
+      text="REGISTRARSE"
+      onPress={form.handleSubmit}
+      isLoading={isSubmitting}
+      disabled={isSubmitting}
+    >
       <form.Field
         name="fullname"
         validators={fieldValidator(SignUpSchema.shape.fullname)}

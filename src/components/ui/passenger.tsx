@@ -38,11 +38,7 @@ const PassengerMapScreen = () => {
   const router = useRouter();
   const { user } = useUserStore();
   const { drivers, userLocation } = usePassengerLocation();
-  const {
-    currentRide,
-    requestRide,
-    rateRide,
-  } = useRideTracking();
+  const { currentRide, requestRide, rateRide } = useRideTracking();
   const { createOrGetConversation } = useChat();
   const [isView, setIsView] = useState(false);
   const [selectedDriver, setSelectedDriver] = useState<{
@@ -119,10 +115,15 @@ const PassengerMapScreen = () => {
     await rateRide(currentRide.id, currentRide.driver_id, rating);
   };
 
-  if (currentRide && currentRide.status !== "completed" && currentRide.status !== "cancelled") {
+  if (
+    currentRide &&
+    currentRide.status !== "completed" &&
+    currentRide.status !== "cancelled"
+  ) {
     return (
       <View style={styles.container}>
         <MapView
+          userInterfaceStyle="dark"
           style={styles.map}
           showsUserLocation={true}
           initialRegion={{
@@ -132,15 +133,16 @@ const PassengerMapScreen = () => {
             longitudeDelta: 0.02,
           }}
         >
-          {currentRide.status === "accepted" && drivers
-            .filter((d) => d.user_id === currentRide.driver_id)
-            .map((driver) => (
-              <Marker
-                key={driver.user_id}
-                coordinate={{ latitude: driver.lat, longitude: driver.lng }}
-                pinColor="#22c55e"
-              />
-            ))}
+          {currentRide.status === "accepted" &&
+            drivers
+              .filter((d) => d.user_id === currentRide.driver_id)
+              .map((driver) => (
+                <Marker
+                  key={driver.user_id}
+                  coordinate={{ latitude: driver.lat, longitude: driver.lng }}
+                  pinColor="#22c55e"
+                />
+              ))}
         </MapView>
         <View style={styles.overlay}>
           <ActiveTripOverlay ride={currentRide} role="PASSENGER" />
@@ -153,6 +155,7 @@ const PassengerMapScreen = () => {
     <View style={styles.container}>
       <MapView
         style={styles.map}
+        userInterfaceStyle="dark"
         showsUserLocation={true}
         initialRegion={{
           latitude: userLocation?.coords.latitude || 11.4594173,
