@@ -1,6 +1,6 @@
-import { type Href, Link } from "expo-router";
-import { Image, Text, TouchableOpacity, View } from "react-native";
+import { Image, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { BackButton } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { useUserStore } from "@/lib/stores/user";
 
@@ -43,20 +43,7 @@ const PersonalInfoPage = () => {
       className="flex-1 bg-neutral"
     >
       <View className="mb-10">
-        <Link href={"/(tabs)/profile" as Href} asChild>
-          <TouchableOpacity
-            activeOpacity={0.8}
-            className="flex-row items-center gap-2 mb-6 self-start"
-          >
-            <Icon name="chevron-back-outline" size={20} color="#a1a1aa" />
-            <Text
-              style={{ fontFamily: "Inter-Medium" }}
-              className="text-neutral-400 text-xl"
-            >
-              Volver
-            </Text>
-          </TouchableOpacity>
-        </Link>
+        <BackButton />
         <View className="w-12 h-1 bg-primary rounded-full mb-4" />
         <Text
           style={{ fontFamily: "SpaceGrotesk-Bold" }}

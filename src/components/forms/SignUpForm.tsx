@@ -1,6 +1,6 @@
-import { useState } from "react";
 import { useForm } from "@tanstack/react-form";
 import { useRouter } from "expo-router";
+import { useState } from "react";
 import { Alert } from "react-native";
 import { SignUpSchema } from "@/lib/schemas/auth";
 import { supabase } from "@/lib/supabase";

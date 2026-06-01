@@ -17,4 +17,7 @@ export const DriverSchema = object({
 		.min(2, "El modelo debe tener como mínimo 2 carácteres"),
 	color: string().trim().min(2, "El color debe tener como mínimo 2 carácteres"),
 	licenseImage: string().trim().min(1, "La imagen de la licencia es requerida"),
+	carPhoto: string().trim().min(1, "La foto del coche es requerida"),
+	carDocuments: string().trim().min(1, "Los documentos del coche son requeridos"),
+	driverSelfie: string().trim().min(1, "La selfie del conductor es requerida"),
 });

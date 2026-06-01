@@ -12,6 +12,9 @@ interface DriverRequest {
   model: string;
   color: string;
   license_image_url: string;
+  car_photo_url: string | null;
+  car_documents_url: string | null;
+  driver_selfie_url: string | null;
   status: "pending" | "approved" | "rejected";
   admin_notes: string | null;
   created_at: string;
