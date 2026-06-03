@@ -2,9 +2,9 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
+  Pressable,
   ScrollView,
   Text,
-  TouchableOpacity,
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -142,12 +142,13 @@ const ViajeDetailScreen = () => {
         <Text className="text-neutral-50 text-xl mt-4">
           Viaje no encontrado
         </Text>
-        <TouchableOpacity
+        <Pressable
           onPress={() => router.back()}
           className="mt-6 bg-neutral-800 rounded-2xl py-3 px-8"
+          style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
         >
           <Text className="text-neutral-50 font-semibold">Volver</Text>
-        </TouchableOpacity>
+        </Pressable>
       </View>
     );
   }
@@ -155,9 +156,9 @@ const ViajeDetailScreen = () => {
   return (
     <View className="flex-1" style={{ paddingTop: insets.top }}>
       <View className="flex-row items-center px-6 py-3">
-        <TouchableOpacity onPress={() => router.back()} className="mr-3">
+        <Pressable onPress={() => router.back()} className="mr-3">
           <Icon name="chevron-back" size={24} color="#e6e6e6" />
-        </TouchableOpacity>
+        </Pressable>
         <Text className="text-neutral-50 text-lg font-semibold">
           Detalle del viaje
         </Text>

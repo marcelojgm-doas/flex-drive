@@ -10,8 +10,6 @@ export const useLocation = () => {
 
 	useEffect(() => {
 		const getUserLocation = async () => {
-			setIsLoading(true);
-
 			const { status } = await Location.requestForegroundPermissionsAsync();
 
 			if (status !== "granted") {

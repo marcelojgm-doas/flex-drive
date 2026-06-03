@@ -3,11 +3,11 @@ import { useRouter } from "expo-router";
 import { useEffect } from "react";
 import {
   ActivityIndicator,
-  Image,
+  Pressable,
   Text,
-  TouchableOpacity,
   View,
 } from "react-native";
+import { Image } from "expo-image";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon } from "@/components/ui/icon";
 import { useDriverRequestsStore } from "@/lib/stores/driverRequests";
@@ -79,14 +79,15 @@ const DriverRequests = () => {
           keyExtractor={(item) => item.id}
           showsVerticalScrollIndicator={false}
           renderItem={({ item }) => (
-            <TouchableOpacity
+            <Pressable
               onPress={() => router.push(`/driver-requests/${item.id}`)}
               className="bg-neutral-800 rounded-2xl p-4 mb-3 flex-row items-center gap-4"
+              style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
             >
               <Image
                 source={{ uri: item.license_image_url }}
                 className="size-16 rounded-xl"
-                resizeMode="cover"
+                contentFit="cover"
               />
               <View className="flex-1">
                 <Text className="text-neutral-50 font-semibold text-base">
@@ -100,7 +101,7 @@ const DriverRequests = () => {
                 </Text>
               </View>
               <Icon name="chevron-forward-outline" size={20} />
-            </TouchableOpacity>
+            </Pressable>
           )}
         />
       )}

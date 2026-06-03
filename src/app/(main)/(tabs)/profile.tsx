@@ -1,4 +1,4 @@
-import { Text, TouchableOpacity, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon } from "@/components/ui/icon";
 import ProfileLinksSection from "@/components/ui/profile";
@@ -95,10 +95,10 @@ const ProfilePage = () => {
         )}
       </View>
 
-      <TouchableOpacity
+      <Pressable
         onPress={handleSignOut}
-        activeOpacity={0.8}
         className="flex-row items-center justify-center gap-2 border border-error/40 rounded-full py-4 mt-auto"
+        style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
       >
         <Icon name="log-out-outline" size={18} color="#ef4444" />
         <Text
@@ -107,7 +107,7 @@ const ProfilePage = () => {
         >
           CERRAR SESIÓN
         </Text>
-      </TouchableOpacity>
+      </Pressable>
     </View>
   );
 };

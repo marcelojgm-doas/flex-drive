@@ -2,12 +2,12 @@ import { LinearGradient } from "expo-linear-gradient";
 import type { ComponentProps, JSX, ReactNode } from "react";
 import {
   ActivityIndicator,
-  Image,
+  Pressable,
   Text,
   TextInput,
-  TouchableOpacity,
   View,
 } from "react-native";
+import { Image } from "expo-image";
 import { BankPicker } from "@/components/ui/bank-picker";
 import { Icon } from "@/components/ui/icon";
 
@@ -125,19 +125,18 @@ export const DriverFormImagePicker = ({
         text={label}
         icon={<Icon name="image-outline" size={16} color="#60a5fa" />}
       />
-      <TouchableOpacity
+      <Pressable
         onPress={onPress}
-        activeOpacity={0.8}
         className={`rounded-2xl border-2 border-dashed p-4 items-center justify-center ${
           error ? "border-red-500" : "border-info/30"
         }`}
-        style={{ minHeight: 120 }}
+        style={({ pressed }) => [{ minHeight: 120 }, { opacity: pressed ? 0.8 : 1 }]}
       >
         {value ? (
           <Image
             source={{ uri: value }}
             className="w-full h-32 rounded-xl"
-            resizeMode="cover"
+            contentFit="cover"
           />
         ) : (
           <View className="items-center gap-2">
@@ -152,7 +151,7 @@ export const DriverFormImagePicker = ({
             </Text>
           </View>
         )}
-      </TouchableOpacity>
+      </Pressable>
       {error && <DriverFormError err={error} />}
     </View>
   );
@@ -170,13 +169,12 @@ export const DriverFormDocumentPicker = ({
   error?: string;
 }) => {
   return (
-    <TouchableOpacity
+    <Pressable
       onPress={onPress}
-      activeOpacity={0.8}
       className={`rounded-2xl border-2 border-dashed p-4 items-center justify-center ${
         error ? "border-red-500" : "border-info/30"
       }`}
-      style={{ minHeight: 100 }}
+      style={({ pressed }) => [{ minHeight: 100 }, { opacity: pressed ? 0.8 : 1 }]}
     >
       {value ? (
         <View className="items-center gap-2">
@@ -215,7 +213,7 @@ export const DriverFormDocumentPicker = ({
           </Text>
         </View>
       )}
-    </TouchableOpacity>
+    </Pressable>
   );
 };
 
@@ -231,11 +229,11 @@ export const DriverFormButton = ({
   isLoading?: boolean;
 }) => {
   return (
-    <TouchableOpacity
+    <Pressable
       onPress={onPress}
       disabled={disabled || isLoading}
-      activeOpacity={0.85}
       className="rounded-2xl overflow-hidden shadow-lg shadow-info/20"
+      style={({ pressed }) => ({ opacity: pressed && !disabled && !isLoading ? 0.85 : 1 })}
     >
       <LinearGradient
         colors={["#3B82F6", "#1D4ED8"]}
@@ -260,7 +258,7 @@ export const DriverFormButton = ({
           </View>
         )}
       </LinearGradient>
-    </TouchableOpacity>
+    </Pressable>
   );
 };
 

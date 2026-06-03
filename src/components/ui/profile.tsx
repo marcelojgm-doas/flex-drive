@@ -1,14 +1,14 @@
 import { Link } from "expo-router";
-import { Text, TouchableOpacity, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import type { ProfileLinkProps } from "@/types/link";
 import { Icon } from "./icon";
 
 const ProfileLink = ({ label, icon, path }: ProfileLinkProps) => {
   return (
     <Link href={path} asChild>
-      <TouchableOpacity
-        activeOpacity={0.8}
+      <Pressable
         className="flex-row items-center justify-between p-5 rounded-full bg-neutral-800/50"
+        style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
       >
         <View className="flex-row items-center gap-3">
           <Icon size={18} name={icon} color="#f2ffb3" />
@@ -20,7 +20,7 @@ const ProfileLink = ({ label, icon, path }: ProfileLinkProps) => {
           </Text>
         </View>
         <Icon name="chevron-forward-outline" size={18} color="#52525b" />
-      </TouchableOpacity>
+      </Pressable>
     </Link>
   );
 };

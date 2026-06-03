@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { ActivityIndicator, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import type { Ride, RideStatus } from "@/types/ride";
 import { Icon } from "./icon";
@@ -53,10 +53,11 @@ export const ActiveTripOverlay = ({
       {role === "DRIVER" && (
         <View className="gap-2">
           {ride.status === "accepted" && (
-            <TouchableOpacity
+            <Pressable
               onPress={onArrived}
               disabled={isLoading}
               className="bg-blue-500/20 rounded-2xl py-3 items-center flex-row justify-center gap-2"
+              style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
             >
               {isLoading ? (
                 <ActivityIndicator size="small" color="#3b82f6" />
@@ -68,13 +69,14 @@ export const ActiveTripOverlay = ({
                   </Text>
                 </>
               )}
-            </TouchableOpacity>
+            </Pressable>
           )}
           {ride.status === "arrived" && (
-            <TouchableOpacity
+            <Pressable
               onPress={onStartTrip}
               disabled={isLoading}
               className="bg-purple-500/20 rounded-2xl py-3 items-center flex-row justify-center gap-2"
+              style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
             >
               {isLoading ? (
                 <ActivityIndicator size="small" color="#8b5cf6" />
@@ -86,13 +88,14 @@ export const ActiveTripOverlay = ({
                   </Text>
                 </>
               )}
-            </TouchableOpacity>
+            </Pressable>
           )}
           {ride.status === "in_progress" && (
-            <TouchableOpacity
+            <Pressable
               onPress={onCompleteTrip}
               disabled={isLoading}
               className="bg-green-500/20 rounded-2xl py-3 items-center flex-row justify-center gap-2"
+              style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
             >
               {isLoading ? (
                 <ActivityIndicator size="small" color="#22c55e" />
@@ -104,7 +107,7 @@ export const ActiveTripOverlay = ({
                   </Text>
                 </>
               )}
-            </TouchableOpacity>
+            </Pressable>
           )}
           {(ride.status === "requested" || ride.status === "completed") && (
             <View className="bg-neutral-700 rounded-2xl py-3 items-center">

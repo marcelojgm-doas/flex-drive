@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import {
   KeyboardAvoidingView,
   Platform,
+  Pressable,
   Text,
   TextInput,
-  TouchableOpacity,
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -84,9 +84,9 @@ const ChatScreen = () => {
   return (
     <View className="flex-1 bg-neutral-900" style={{ paddingTop: insets.top }}>
       <View className="flex-row items-center px-4 py-3 border-b border-neutral-800">
-        <TouchableOpacity onPress={() => router.back()} className="mr-3">
+        <Pressable onPress={() => router.back()} className="mr-3">
           <Icon name="chevron-back" size={24} color="#e6e6e6" />
-        </TouchableOpacity>
+        </Pressable>
         <View className="w-8 h-8 rounded-full bg-neutral-700 justify-center items-center mr-2">
           <Icon name="person" size={18} color="#e6e6e6" />
         </View>
@@ -123,12 +123,13 @@ const ChatScreen = () => {
             onSubmitEditing={handleSend}
             returnKeyType="send"
           />
-          <TouchableOpacity
+          <Pressable
             onPress={handleSend}
             className="w-10 h-10 rounded-full bg-primary-500 justify-center items-center"
+            style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
           >
             <Icon name="send" size={20} color="#0f0f10" />
-          </TouchableOpacity>
+          </Pressable>
         </View>
       </KeyboardAvoidingView>
     </View>

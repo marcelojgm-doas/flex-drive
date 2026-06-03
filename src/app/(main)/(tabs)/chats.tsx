@@ -1,7 +1,7 @@
 import { FlashList } from "@shopify/flash-list";
 import { useRouter } from "expo-router";
 import { useEffect } from "react";
-import { ActivityIndicator, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon } from "@/components/ui/icon";
 import { type Conversation, useChat } from "@/lib/hooks/useChat";
@@ -37,9 +37,10 @@ const ChatsPage = () => {
   };
 
   const renderConversation = ({ item }: { item: Conversation }) => (
-    <TouchableOpacity
+    <Pressable
       onPress={() => router.push(`/chats/${item.id}`)}
-      className="flex-row items-center p-4 border-b border-neutral-800"
+      className="flex-row items-center gap-4 bg-neutral-800/50 rounded-full px-5 py-4"
+      style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
     >
       <View className="w-12 h-12 rounded-full bg-neutral-700 justify-center items-center mr-3">
         <Icon name="person" size={24} color="#e6e6e6" />
@@ -55,7 +56,7 @@ const ChatsPage = () => {
       <Text className="text-neutral-500 text-xs">
         {item.last_message ? formatDate(item.last_message.created_at) : ""}
       </Text>
-    </TouchableOpacity>
+    </Pressable>
   );
 
   if (isLoadingConversations) {

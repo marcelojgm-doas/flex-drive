@@ -1,4 +1,5 @@
-import { Image, Text, View } from "react-native";
+import { Text, View } from "react-native";
+import { Image } from "expo-image";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BackButton } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
@@ -64,7 +65,7 @@ const PersonalInfoPage = () => {
           <Image
             source={{ uri: user.profile_picture }}
             className="w-24 h-24 rounded-full"
-            resizeMode="cover"
+            contentFit="cover"
           />
         ) : (
           <View className="w-24 h-24 rounded-full bg-primary items-center justify-center">

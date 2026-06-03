@@ -2,9 +2,9 @@ import { useEffect } from "react";
 import {
   ActivityIndicator,
   FlatList,
+  Pressable,
   RefreshControl,
   Text,
-  TouchableOpacity,
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -106,9 +106,10 @@ const ViajesPage = () => {
             />
           }
           renderItem={({ item }: { item: Ride }) => (
-            <TouchableOpacity
+            <Pressable
               onPress={() => router.push(`/rides/${item.id}`)}
-              className="bg-neutral-800 rounded-2xl p-4 mb-3 active:opacity-70"
+              className="bg-neutral-800 rounded-2xl p-4 mb-3"
+              style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
             >
               <View className="flex-row justify-between items-start mb-2">
                 <Text className="text-neutral-400 text-xs">
@@ -135,7 +136,7 @@ const ViajesPage = () => {
                   {item.pickup_longitude.toFixed(4)}
                 </Text>
               </View>
-            </TouchableOpacity>
+            </Pressable>
           )}
         />
       )}

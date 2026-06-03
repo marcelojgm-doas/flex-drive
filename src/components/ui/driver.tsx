@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, Alert, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Alert, Pressable, Text, View } from "react-native";
 import MapView, { Marker } from "react-native-maps";
 import { useDriverLocation } from "@/lib/hooks/useDriverLocation";
 import { useLocation } from "@/lib/hooks/useLocation";
@@ -160,9 +160,9 @@ const DriverMapScreen = ({ user }: { user: Profile | null }) => {
       )}
 
       {!isOnline && !hasActiveRide ? (
-        <TouchableOpacity
+        <Pressable
           onPress={toggleOnline}
-          style={{
+          style={({ pressed }) => [{
             position: "absolute",
             bottom: 30,
             alignSelf: "center",
@@ -171,17 +171,17 @@ const DriverMapScreen = ({ user }: { user: Profile | null }) => {
             borderRadius: 30,
             width: 200,
             alignItems: "center",
-          }}
+          }, { opacity: pressed ? 0.8 : 1 }]}
         >
           <Text style={{ color: "white", fontWeight: "bold" }}>
             ⚫ Desconectado
           </Text>
-        </TouchableOpacity>
+        </Pressable>
       ) : (
-        <TouchableOpacity
+        <Pressable
           onPress={toggleOnline}
           disabled={!!hasActiveRide}
-          style={{
+          style={({ pressed }) => [{
             position: "absolute",
             bottom: 30,
             alignSelf: "center",
@@ -191,7 +191,7 @@ const DriverMapScreen = ({ user }: { user: Profile | null }) => {
             width: 200,
             alignItems: "center",
             opacity: hasActiveRide ? 0.5 : 1,
-          }}
+          }, { opacity: pressed && !hasActiveRide ? 0.8 : 1 }]}
         >
           <Text style={{ color: "white", fontWeight: "bold" }}>
             {hasActiveRide
@@ -200,7 +200,7 @@ const DriverMapScreen = ({ user }: { user: Profile | null }) => {
                 ? "🟢 Estoy en línea"
                 : "⚫ Desconectado"}
           </Text>
-        </TouchableOpacity>
+        </Pressable>
       )}
     </View>
   );

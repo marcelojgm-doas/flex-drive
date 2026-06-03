@@ -5,10 +5,10 @@ import {
   ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
+  Pressable,
   ScrollView,
   Text,
   TextInput,
-  TouchableOpacity,
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -91,7 +91,7 @@ export const AuthFormError = ({ err }: { err?: string }) => {
 };
 
 type AuthFormProps = Pick<
-  ComponentProps<typeof TouchableOpacity>,
+  ComponentProps<typeof Pressable>,
   "onPress" | "disabled"
 > & {
   isLoading?: boolean;
@@ -107,11 +107,11 @@ export const AuthForm = ({
   return (
     <View className="gap-6">
       {children}
-      <TouchableOpacity
+      <Pressable
         onPress={onPress}
         disabled={disabled || isLoading}
-        activeOpacity={0.85}
         className="rounded-2xl overflow-hidden shadow-lg shadow-primary/20"
+        style={({ pressed }) => ({ opacity: pressed ? 0.85 : 1 })}
       >
         <LinearGradient
           colors={["#FFF48B", "#E1FF2A"]}
@@ -134,7 +134,7 @@ export const AuthForm = ({
             </Text>
           )}
         </LinearGradient>
-      </TouchableOpacity>
+      </Pressable>
     </View>
   );
 };
@@ -204,9 +204,9 @@ const AuthFormContainer = ({
 
             <View className="items-center gap-6">
               <Link href={linkHref} asChild>
-                <TouchableOpacity
-                  activeOpacity={0.8}
+                <Pressable
                   className="flex-row items-center gap-2 py-2 px-4 rounded-full bg-neutral-800/50"
+                  style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
                 >
                   <Text
                     style={{ fontFamily: "Inter-Medium" }}
@@ -225,7 +225,7 @@ const AuthFormContainer = ({
                     size={16}
                     color="#dfff00"
                   />
-                </TouchableOpacity>
+                </Pressable>
               </Link>
             </View>
           </View>

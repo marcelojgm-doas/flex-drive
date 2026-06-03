@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Modal, Text, TouchableOpacity, View } from "react-native";
+import { Modal, Pressable, Text, View } from "react-native";
 import { Icon } from "./icon";
 
 interface RatingModalProps {
@@ -31,29 +31,31 @@ export const RatingModal = ({ visible, onClose, onSubmit }: RatingModalProps) =>
 
           <View className="flex-row gap-3 mb-8">
             {[1, 2, 3, 4, 5].map((star) => (
-              <TouchableOpacity key={star} onPress={() => setSelectedRating(star)}>
+              <Pressable key={star} onPress={() => setSelectedRating(star)}>
                 <Icon
                   name={star <= selectedRating ? "star" : "star-outline"}
                   size={36}
                   color={star <= selectedRating ? "#dfff00" : "#555"}
                 />
-              </TouchableOpacity>
+              </Pressable>
             ))}
           </View>
 
           <View className="flex-row gap-4 w-full">
-            <TouchableOpacity
+            <Pressable
               onPress={onClose}
               className="flex-1 bg-neutral-700 rounded-2xl py-3 items-center"
+              style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
             >
               <Text className="text-neutral-300 font-semibold">Saltar</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
+            </Pressable>
+            <Pressable
               onPress={handleSubmit}
               disabled={selectedRating === 0}
               className={`flex-1 rounded-2xl py-3 items-center ${
                 selectedRating === 0 ? "bg-neutral-600" : "bg-[#dfff00]"
               }`}
+              style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
             >
               <Text
                 className={`font-bold ${
@@ -62,7 +64,7 @@ export const RatingModal = ({ visible, onClose, onSubmit }: RatingModalProps) =>
               >
                 Enviar
               </Text>
-            </TouchableOpacity>
+            </Pressable>
           </View>
         </View>
       </View>

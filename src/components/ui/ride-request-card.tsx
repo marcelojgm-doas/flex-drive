@@ -1,4 +1,4 @@
-import { ActivityIndicator, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import type { Ride } from "@/types/ride";
 import { Icon } from "./icon";
 
@@ -37,20 +37,22 @@ export const RideRequestCard = ({
         </View>
       ) : (
         <View className="flex-row gap-3">
-          <TouchableOpacity
+          <Pressable
             onPress={onReject}
             className="flex-1 bg-red-500/20 rounded-2xl py-3 items-center flex-row justify-center gap-2"
+            style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
           >
             <Icon name="close-outline" size={20} color="#ef4444" />
             <Text className="text-red-400 font-semibold">Rechazar</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
+          </Pressable>
+          <Pressable
             onPress={onAccept}
             className="flex-1 bg-green-500/20 rounded-2xl py-3 items-center flex-row justify-center gap-2"
+            style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
           >
             <Icon name="checkmark-outline" size={20} color="#22c55e" />
             <Text className="text-green-400 font-semibold">Aceptar</Text>
-          </TouchableOpacity>
+          </Pressable>
         </View>
       )}
     </View>

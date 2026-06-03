@@ -19,13 +19,13 @@ import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
-  Image,
+  Pressable,
   ScrollView,
   Text,
   TextInput,
-  TouchableOpacity,
   View,
 } from "react-native";
+import { Image } from "expo-image";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon } from "@/components/ui/icon";
 import { useDriverRequestsStore } from "@/lib/stores/driverRequests";
@@ -119,13 +119,14 @@ const DriverRequestDetail = () => {
       className="flex-1"
     >
       <ScrollView className="flex-1 px-6" showsVerticalScrollIndicator={false}>
-        <TouchableOpacity
+        <Pressable
           onPress={() => router.back()}
           className="flex-row items-center gap-2 mb-4"
+          style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
         >
           <Icon name="chevron-back-outline" size={24} />
           <Text className="text-neutral-50 text-lg">Volver</Text>
-        </TouchableOpacity>
+        </Pressable>
 
         <Text className="text-neutral-50 text-2xl font-bold mb-6">
           Detalle de Solicitud
@@ -134,7 +135,7 @@ const DriverRequestDetail = () => {
         <Image
           source={{ uri: currentRequest.license_image_url }}
           className="w-full h-64 rounded-2xl mb-6"
-          resizeMode="cover"
+          contentFit="cover"
         />
 
         <View className="bg-neutral-800 rounded-2xl p-4 mb-6">
@@ -189,21 +190,23 @@ const DriverRequestDetail = () => {
       </ScrollView>
 
       <View className="px-6 pb-6 gap-3">
-        <TouchableOpacity
+        <Pressable
           onPress={handleApprove}
           disabled={isActionLoading}
           className="bg-green-600 rounded-2xl p-4 items-center"
+          style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
         >
           <Text className="text-white font-bold text-lg">Aprobar</Text>
-        </TouchableOpacity>
+        </Pressable>
 
-        <TouchableOpacity
+        <Pressable
           onPress={handleReject}
           disabled={isActionLoading}
           className="bg-red-600 rounded-2xl p-4 items-center"
+          style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
         >
           <Text className="text-white font-bold text-lg">Rechazar</Text>
-        </TouchableOpacity>
+        </Pressable>
       </View>
     </View>
   );

@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import {
+  Pressable,
   StyleSheet,
   Text,
   View,
-  Image,
-  TouchableOpacity,
   ActivityIndicator,
 } from "react-native";
+import { Image } from "expo-image";
 import MapView, { Marker } from "react-native-maps";
 import { useRouter } from "expo-router";
 import { usePassengerLocation } from "@/lib/hooks/usePassengerLocation";
@@ -188,15 +188,15 @@ const PassengerMapScreen = () => {
                   <Text style={styles.driverName}>
                     {selectedDriver?.display_name || "Conductor"}
                   </Text>
-                  <TouchableOpacity onPress={closeDriverInfo}>
+                  <Pressable onPress={closeDriverInfo}>
                     <Icon name="close-circle-outline" size={28} color="#666" />
-                  </TouchableOpacity>
+                  </Pressable>
                 </View>
                 {driverInfo.license_image_url && (
                   <Image
                     source={{ uri: driverInfo.license_image_url }}
                     style={styles.carImage}
-                    resizeMode="cover"
+                    contentFit="cover"
                   />
                 )}
                 <View style={styles.carDetails}>
@@ -207,20 +207,22 @@ const PassengerMapScreen = () => {
                   <Text style={styles.carInfo}>🔢 {driverInfo.plate}</Text>
                 </View>
                 <View className="flex-row gap-3 mt-4">
-                  <TouchableOpacity
+                  <Pressable
                     onPress={handleChatPress}
                     disabled={isStartingChat}
                     className="flex-1 bg-neutral-200 rounded-xl py-3 items-center flex-row justify-center gap-2"
+                    style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
                   >
                     <Icon name="chatbubble-outline" size={20} color="#333" />
                     <Text className="text-neutral-800 font-semibold text-sm">
                       Chat
                     </Text>
-                  </TouchableOpacity>
-                  <TouchableOpacity
+                  </Pressable>
+                  <Pressable
                     onPress={handleRequestRide}
                     disabled={isRequesting}
                     className="flex-1 bg-[#dfff00] rounded-xl py-3 items-center flex-row justify-center gap-2"
+                    style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
                   >
                     {isRequesting ? (
                       <ActivityIndicator size="small" color="#0f0f10" />
@@ -232,7 +234,7 @@ const PassengerMapScreen = () => {
                         </Text>
                       </>
                     )}
-                  </TouchableOpacity>
+                  </Pressable>
                 </View>
               </>
             ) : (
