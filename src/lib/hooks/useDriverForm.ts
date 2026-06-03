@@ -124,7 +124,10 @@ const getPublicUrl = (path: string, fileName: string) => {
   return publicUrl;
 };
 
-const validateForm = (images: Record<string, ImagePicker.ImagePickerAsset | null>, document: unknown) => {
+const validateForm = (
+  images: Record<string, ImagePicker.ImagePickerAsset | null>,
+  document: unknown,
+) => {
   const validations = [
     {
       condition: !images.license?.base64,
@@ -162,6 +165,7 @@ export const useDriverForm = (form: any) => {
   const { user } = useUserStore();
 
   const handleSubmit = async (values: Record<string, string>) => {
+    console.log(values);
     if (!user) {
       Alert.alert("Error", "Usuario no autenticado");
       return;
@@ -174,7 +178,10 @@ export const useDriverForm = (form: any) => {
     try {
       const [licenseUrl, carPhotoUrl, selfieUrl, identityCardUrl, docsUrl] =
         await Promise.all([
-          uploadService.uploadBase64Image(images.license!, STORAGE_PATHS.LICENSE),
+          uploadService.uploadBase64Image(
+            images.license!,
+            STORAGE_PATHS.LICENSE,
+          ),
           uploadService.uploadBase64Image(
             images.carPhoto!,
             STORAGE_PATHS.CAR_PHOTO,

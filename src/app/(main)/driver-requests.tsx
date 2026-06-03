@@ -85,7 +85,7 @@ const DriverRequests = () => {
             >
               <Image
                 source={{ uri: item.license_image_url }}
-                className="w-16 h-16 rounded-xl"
+                className="size-16 rounded-xl"
                 resizeMode="cover"
               />
               <View className="flex-1">

@@ -77,9 +77,6 @@ export const useDriverRequestsStore = create<DriverRequestsStore>((set) => ({
       .update({ status: "approved", updated_at: new Date().toISOString() })
       .eq("id", id);
 
-    console.log(userId);
-    await supabase.from("profiles").update({ role: "DRIVER" }).eq("id", userId);
-
     if (error) {
       console.error("Error approving request:", error);
       Alert.alert("Error", "No se pudo aprobar la solicitud");

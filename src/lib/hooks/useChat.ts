@@ -1,7 +1,7 @@
-import { useEffect, useState, useCallback, useRef } from "react";
-import { supabase } from "../supabase";
 import type { RealtimeChannel } from "@supabase/supabase-js";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { useUserStore } from "../stores/user";
+import { supabase } from "../supabase";
 
 export interface Message {
   id: string;
@@ -89,17 +89,21 @@ export const useChat = () => {
       };
     });
 
-    for (const conv of formatted) {
-      const { data: msgData } = await supabase
-        .from("messages")
-        .select("content, created_at")
-        .eq("conversation_id", conv.id)
-        .order("created_at", { ascending: false })
-        .limit(1)
-        .single();
+    const lastMessages = await Promise.all(
+      formatted.map((conv) =>
+        supabase
+          .from("messages")
+          .select("content, created_at")
+          .eq("conversation_id", conv.id)
+          .order("created_at", { ascending: false })
+          .limit(1)
+          .single(),
+      ),
+    );
 
-      if (msgData) {
-        conv.last_message = msgData;
+    for (const [i, result] of lastMessages.entries()) {
+      if (result.data) {
+        formatted[i].last_message = result.data;
       }
     }
 
