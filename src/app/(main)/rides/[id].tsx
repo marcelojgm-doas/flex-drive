@@ -24,6 +24,18 @@ interface RideDetail extends Ride {
   rating?: number;
 }
 
+const formatDate = (dateString: string) => {
+  const date = new Date(dateString);
+  return date.toLocaleDateString("es-ES", {
+    weekday: "long",
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+};
+
 const statusColors: Record<string, string> = {
   completed: "#22c55e",
   cancelled: "#ef4444",
@@ -109,18 +121,6 @@ const ViajeDetailScreen = () => {
     setIsLoading(false);
   };
 
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    return date.toLocaleDateString("es-ES", {
-      weekday: "long",
-      day: "2-digit",
-      month: "long",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-  };
-
   if (isLoading) {
     return (
       <View
@@ -193,7 +193,7 @@ const ViajeDetailScreen = () => {
             {role === "PASSENGER" ? "Conductor" : "Pasajero"}
           </Text>
           <View className="flex-row items-center gap-3 mt-1">
-            <View className="w-10 h-10 rounded-full bg-neutral-700 items-center justify-center">
+            <View className="size-10 rounded-full bg-neutral-700 items-center justify-center">
               <Icon name="person-outline" size={20} color="#e6e6e6" />
             </View>
             <Text className="text-neutral-50 text-lg font-semibold">

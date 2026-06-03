@@ -13,6 +13,15 @@ import { Icon } from "@/components/ui/icon";
 import { useDriverRequestsStore } from "@/lib/stores/driverRequests";
 import { useUserStore } from "@/lib/stores/user";
 
+const formatDate = (dateString: string) => {
+  const date = new Date(dateString);
+  return date.toLocaleDateString("es-ES", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
+};
+
 const DriverRequests = () => {
   const { top, bottom } = useSafeAreaInsets();
   const router = useRouter();
@@ -23,15 +32,6 @@ const DriverRequests = () => {
   useEffect(() => {
     fetchPendingRequests();
   }, [fetchPendingRequests]);
-
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    return date.toLocaleDateString("es-ES", {
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric",
-    });
-  };
 
   if (role !== "ADMIN") {
     return (

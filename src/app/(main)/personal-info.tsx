@@ -64,11 +64,11 @@ const PersonalInfoPage = () => {
         {user?.profile_picture ? (
           <Image
             source={{ uri: user.profile_picture }}
-            className="w-24 h-24 rounded-full"
+            className="size-24 rounded-full"
             contentFit="cover"
           />
         ) : (
-          <View className="w-24 h-24 rounded-full bg-primary items-center justify-center">
+          <View className="size-24 rounded-full bg-primary items-center justify-center">
             <Text
               style={{ fontFamily: "SpaceGrotesk-Bold" }}
               className="text-neutral-950 text-4xl"

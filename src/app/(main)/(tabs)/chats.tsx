@@ -6,35 +6,34 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon } from "@/components/ui/icon";
 import { type Conversation, useChat } from "@/lib/hooks/useChat";
 
+const formatDate = (dateStr: string) => {
+  const date = new Date(dateStr);
+  const now = new Date();
+  const diff = now.getTime() - date.getTime();
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+  if (days === 0) {
+    return date.toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  } else if (days === 1) {
+    return "Ayer";
+  } else if (days < 7) {
+    return date.toLocaleDateString([], { weekday: "short" });
+  }
+  return date.toLocaleDateString([], { day: "numeric", month: "short" });
+};
+
 const ChatsPage = () => {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { conversations, isLoadingConversations, fetchConversations } =
     useChat();
-  console.log(conversations);
 
   useEffect(() => {
     fetchConversations();
   }, [fetchConversations]);
-
-  const formatDate = (dateStr: string) => {
-    const date = new Date(dateStr);
-    const now = new Date();
-    const diff = now.getTime() - date.getTime();
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-
-    if (days === 0) {
-      return date.toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
-      });
-    } else if (days === 1) {
-      return "Ayer";
-    } else if (days < 7) {
-      return date.toLocaleDateString([], { weekday: "short" });
-    }
-    return date.toLocaleDateString([], { day: "numeric", month: "short" });
-  };
 
   const renderConversation = ({ item }: { item: Conversation }) => (
     <Pressable
@@ -42,7 +41,7 @@ const ChatsPage = () => {
       className="flex-row items-center gap-4 bg-neutral-800/50 rounded-full px-5 py-4"
       style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
     >
-      <View className="w-12 h-12 rounded-full bg-neutral-700 justify-center items-center mr-3">
+      <View className="size-12 rounded-full bg-neutral-700 justify-center items-center mr-3">
         <Icon name="person" size={24} color="#e6e6e6" />
       </View>
       <View className="flex-1">

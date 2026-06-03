@@ -140,7 +140,7 @@ export const DriverFormImagePicker = ({
           />
         ) : (
           <View className="items-center gap-2">
-            <View className="w-10 h-10 rounded-full bg-info/20 items-center justify-center">
+            <View className="size-10 rounded-full bg-info/20 items-center justify-center">
               <Icon name="cloud-upload-outline" size={22} color="#60a5fa" />
             </View>
             <Text
@@ -178,7 +178,7 @@ export const DriverFormDocumentPicker = ({
     >
       {value ? (
         <View className="items-center gap-2">
-          <View className="w-10 h-10 rounded-full bg-info/20 items-center justify-center">
+          <View className="size-10 rounded-full bg-info/20 items-center justify-center">
             <Icon name="document-text-outline" size={22} color="#60a5fa" />
           </View>
           <Text
@@ -196,7 +196,7 @@ export const DriverFormDocumentPicker = ({
         </View>
       ) : (
         <View className="items-center gap-2">
-          <View className="w-10 h-10 rounded-full bg-info/20 items-center justify-center">
+          <View className="size-10 rounded-full bg-info/20 items-center justify-center">
             <Icon name="cloud-upload-outline" size={22} color="#60a5fa" />
           </View>
           <Text

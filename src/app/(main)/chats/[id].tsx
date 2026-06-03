@@ -87,7 +87,7 @@ const ChatScreen = () => {
         <Pressable onPress={() => router.back()} className="mr-3">
           <Icon name="chevron-back" size={24} color="#e6e6e6" />
         </Pressable>
-        <View className="w-8 h-8 rounded-full bg-neutral-700 justify-center items-center mr-2">
+        <View className="size-8 rounded-full bg-neutral-700 justify-center items-center mr-2">
           <Icon name="person" size={18} color="#e6e6e6" />
         </View>
         <Text className="text-lg font-semibold text-neutral-50">
@@ -125,7 +125,7 @@ const ChatScreen = () => {
           />
           <Pressable
             onPress={handleSend}
-            className="w-10 h-10 rounded-full bg-primary-500 justify-center items-center"
+            className="size-10 rounded-full bg-primary-500 justify-center items-center"
             style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
           >
             <Icon name="send" size={20} color="#0f0f10" />

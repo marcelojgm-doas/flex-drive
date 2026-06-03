@@ -6,6 +6,10 @@ import { useUserStore } from "@/lib/stores/user";
 import { supabase } from "@/lib/supabase";
 import type { ProfileLinkProps } from "@/types/link";
 
+const handleSignOut = async () => {
+  await supabase.auth.signOut();
+};
+
 const ProfilePage = () => {
   const accountSettings: ProfileLinkProps[] = [
     {
@@ -53,10 +57,6 @@ const ProfilePage = () => {
   }
 
   const { top, right, bottom, left } = useSafeAreaInsets();
-
-  const handleSignOut = async () => {
-    await supabase.auth.signOut();
-  };
 
   return (
     <View
