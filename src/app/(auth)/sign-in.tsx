@@ -1,4 +1,4 @@
-import SignInForm from "@/components/forms/SignInForm";
+import SignInForm from "@/components/forms/signInForm";
 import AuthFormContainer from "@/components/layout/authForm";
 
 const SignInScreen = () => {

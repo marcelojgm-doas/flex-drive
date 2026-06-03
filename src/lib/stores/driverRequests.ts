@@ -5,23 +5,21 @@ import { supabase } from "../supabase";
 interface DriverRequest {
   id: string;
   user_id: string;
+  identity_card: string;
   license_number: string;
-  license_expiry: string;
+  expiration_date: string;
   plate: string;
   brand: string;
   model: string;
   color: string;
-  license_image_url: string;
-  car_photo_url: string | null;
-  car_documents_url: string | null;
-  driver_selfie_url: string | null;
-  identity_card: string;
-  identity_card_url: string | null;
   payment_phone: string;
+  license_image: string;
+  car_image: string;
+  identity_image: string;
+  driver_selfie: string;
+  car_documents: string;
   bank_code: string;
-  bank_name: string;
-  status: "pending" | "approved" | "rejected";
-  admin_notes: string | null;
+  status: "PENDING" | "APPROVED" | "REJECTED";
   created_at: string;
   updated_at: string;
 }
@@ -33,7 +31,7 @@ interface DriverRequestsStore {
   fetchPendingRequests: () => Promise<void>;
   fetchRequestById: (id: string) => Promise<void>;
   approveRequest: (id: string, userId: string) => Promise<void>;
-  rejectRequest: (id: string, adminNotes?: string) => Promise<void>;
+  rejectRequest: (id: string) => Promise<void>;
 }
 
 export const useDriverRequestsStore = create<DriverRequestsStore>((set) => ({
@@ -45,7 +43,7 @@ export const useDriverRequestsStore = create<DriverRequestsStore>((set) => ({
     const { data, error } = await supabase
       .from("driver_requests")
       .select("*")
-      .eq("status", "pending")
+      .eq("status", "PENDING")
       .order("created_at", { ascending: false });
 
     if (error) {
@@ -74,7 +72,7 @@ export const useDriverRequestsStore = create<DriverRequestsStore>((set) => ({
     set({ isLoading: true });
     const { error } = await supabase
       .from("driver_requests")
-      .update({ status: "approved", updated_at: new Date().toISOString() })
+      .update({ status: "APPROVED", updated_at: new Date().toISOString() })
       .eq("id", id);
 
     if (error) {
@@ -95,13 +93,12 @@ export const useDriverRequestsStore = create<DriverRequestsStore>((set) => ({
 
     set({ isLoading: false });
   },
-  rejectRequest: async (id: string, adminNotes?: string) => {
+  rejectRequest: async (id: string) => {
     set({ isLoading: true });
     const { error } = await supabase
       .from("driver_requests")
       .update({
-        status: "rejected",
-        admin_notes: adminNotes || null,
+        status: "REJECTED",
         updated_at: new Date().toISOString(),
       })
       .eq("id", id);

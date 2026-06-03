@@ -85,7 +85,7 @@ const DriverRequests = () => {
               style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
             >
               <Image
-                source={{ uri: item.license_image_url }}
+                source={{ uri: item.license_image }}
                 className="size-16 rounded-xl"
                 contentFit="cover"
               />

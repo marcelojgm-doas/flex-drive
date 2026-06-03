@@ -1,19 +1,3 @@
-// import { useEffect, useState } from "react";
-// import {
-// 	Text,
-// 	View,
-// 	ScrollView,
-// 	TouchableOpacity,
-// 	ActivityIndicator,
-// 	Image,
-// 	TextInput,
-// 	Alert,
-// } from "react-native";
-// import { useSafeAreaInsets } from "react-native-safe-area-context";
-// import { useLocalSearchParams, useRouter } from "expo-router";
-// import { Icon } from "@/components/ui/icon";
-// import { useDriverRequestsStore } from "@/lib/stores/driverRequests";
-
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import {
@@ -92,7 +76,7 @@ const DriverRequestDetail = () => {
           text: "Rechazar",
           style: "destructive",
           onPress: async () => {
-            await rejectRequest(currentRequest.id, adminNotes || undefined);
+            await rejectRequest(currentRequest.id);
             Alert.alert("Éxito", "Solicitud rechazada correctamente", [
               { text: "OK", onPress: () => router.back() },
             ]);
@@ -133,7 +117,7 @@ const DriverRequestDetail = () => {
         </Text>
 
         <Image
-          source={{ uri: currentRequest.license_image_url }}
+          source={{ uri: currentRequest.license_image }}
           className="w-full h-64 rounded-2xl mb-6"
           contentFit="cover"
         />
@@ -161,7 +145,7 @@ const DriverRequestDetail = () => {
           <View className="bg-neutral-800 rounded-2xl p-4">
             <Text className="text-neutral-400 text-sm">Vencimiento</Text>
             <Text className="text-neutral-50 text-lg">
-              {formatDate(currentRequest.license_expiry)}
+              {formatDate(currentRequest.expiration_date)}
             </Text>
           </View>
 

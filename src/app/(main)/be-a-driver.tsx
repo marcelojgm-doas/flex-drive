@@ -6,7 +6,6 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import DriverForm from "@/components/forms/DriverForm";
 import { BackButton } from "@/components/ui/button";
 
 const BeADriver = () => {
@@ -47,7 +46,6 @@ const BeADriver = () => {
                 Completa los datos de tu vehículo
               </Text>
             </View>
-            <DriverForm />
           </View>
         </ScrollView>
       </KeyboardAvoidingView>

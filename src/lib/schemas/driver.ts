@@ -7,7 +7,7 @@ export const DriverSchema = object({
 	licenseNumber: string()
 		.trim()
 		.min(7, "El número de licencia debe tener como mínimo 7 carácteres"),
-	licenseExpiry: string()
+	expirationDate: string()
 		.trim()
 		.regex(/^\d{4}-\d{2}-\d{2}$/, "La fecha debe tener formato YYYY-MM-DD"),
 	plate: string().trim().min(6, "La placa debe tener como mínimo 6 carácteres"),

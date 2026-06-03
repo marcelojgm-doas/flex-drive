@@ -22,14 +22,13 @@ interface DriverRequest {
   id: string;
   user_id: string;
   license_number: string;
-  license_expiry: string;
+  expiration_date: string;
   plate: string;
   brand: string;
   model: string;
   color: string;
-  license_image_url: string;
-  status: "pending" | "approved" | "rejected";
-  admin_notes: string | null;
+  license_image: string;
+  status: "PENDING" | "APPROVED" | "REJECTED";
   created_at: string;
   updated_at: string;
 }
@@ -192,9 +191,9 @@ const PassengerMapScreen = () => {
                     <Icon name="close-circle-outline" size={28} color="#666" />
                   </Pressable>
                 </View>
-                {driverInfo.license_image_url && (
+                {driverInfo.license_image && (
                   <Image
-                    source={{ uri: driverInfo.license_image_url }}
+                    source={{ uri: driverInfo.license_image }}
                     style={styles.carImage}
                     contentFit="cover"
                   />
