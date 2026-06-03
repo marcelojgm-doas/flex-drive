@@ -15,6 +15,11 @@ interface DriverRequest {
   car_photo_url: string | null;
   car_documents_url: string | null;
   driver_selfie_url: string | null;
+  identity_card: string;
+  identity_card_url: string | null;
+  payment_phone: string;
+  bank_code: string;
+  bank_name: string;
   status: "pending" | "approved" | "rejected";
   admin_notes: string | null;
   created_at: string;

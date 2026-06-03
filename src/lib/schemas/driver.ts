@@ -20,4 +20,16 @@ export const DriverSchema = object({
 	carPhoto: string().trim().min(1, "La foto del coche es requerida"),
 	carDocuments: string().trim().min(1, "Los documentos del coche son requeridos"),
 	driverSelfie: string().trim().min(1, "La selfie del conductor es requerida"),
+	identityCard: string()
+		.trim()
+		.min(7, "La cédula debe tener mínimo 7 caracteres")
+		.max(9, "La cédula debe tener máximo 9 caracteres"),
+	identityCardImage: string().trim().min(1, "La foto de la cédula es requerida"),
+	paymentPhone: string()
+		.trim()
+		.regex(
+			/^04\d{2}-\d{7}$/,
+			"El número debe tener el formato 04XX-XXXXXXX (ejemplo: 0412-1234567)",
+		),
+	bank: string().trim().min(1, "Selecciona un banco"),
 });

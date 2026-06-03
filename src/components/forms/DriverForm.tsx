@@ -4,6 +4,7 @@ import { useDriverForm } from "@/lib/hooks/useDriverForm";
 import { DriverSchema } from "@/lib/schemas/driver";
 import { fieldValidator } from "@/lib/utils/auth";
 import {
+  DriverFormBankPicker,
   DriverFormButton,
   DriverFormContainer,
   DriverFormDivider,
@@ -15,6 +16,12 @@ import {
 } from "../layout/driverForm";
 
 const FORM_FIELDS = [
+  {
+    name: "identityCard",
+    label: "CÉDULA DE IDENTIDAD",
+    icon: "id-card-outline",
+    placeholder: "12345678",
+  },
   {
     name: "licenseNumber",
     label: "NÚMERO DE LICENCIA",
@@ -51,6 +58,12 @@ const FORM_FIELDS = [
     icon: "color-palette-outline",
     placeholder: "Negro",
   },
+  {
+    name: "paymentPhone",
+    label: "TELÉFONO PAGO MÓVIL",
+    icon: "phone-portrait-outline",
+    placeholder: "0412-1234567",
+  },
 ] as const;
 
 const IMAGE_FIELDS = [
@@ -60,6 +73,11 @@ const IMAGE_FIELDS = [
     imageType: "license" as const,
   },
   { name: "carPhoto", label: "FOTO DEL COCHE", imageType: "carPhoto" as const },
+  {
+    name: "identityCardImage",
+    label: "FOTO DE LA CÉDULA",
+    imageType: "identityCard" as const,
+  },
   {
     name: "driverSelfie",
     label: "SELFIE DEL CONDUCTOR",
@@ -89,16 +107,20 @@ const FormField = ({ field, label, icon, placeholder }: any) => (
 const DriverForm = () => {
   const form = useForm({
     defaultValues: {
+      identityCard: "",
       licenseNumber: "",
       licenseExpiry: "",
       plate: "",
       brand: "",
       model: "",
       color: "",
+      paymentPhone: "",
       licenseImage: "",
       carPhoto: "",
+      identityCardImage: "",
       driverSelfie: "",
       carDocuments: "",
+      bank: "",
     },
   });
 
@@ -146,24 +168,15 @@ const DriverForm = () => {
       ))}
 
       <form.Field
-        name="carDocuments"
-        validators={fieldValidator(DriverSchema.shape.carDocuments)}
+        name="bank"
+        validators={fieldValidator(DriverSchema.shape.bank)}
       >
         {(field) => (
-          <DriverFormDivider>
-            <DriverFormLabel
-              text="DOCUMENTOS DEL COCHE (PDF, &lt;500KB)"
-              icon={
-                <Icon name="document-text-outline" size={16} color="#60a5fa" />
-              }
-            />
-            <DriverFormDocumentPicker
-              value={field.state.value}
-              fileName={undefined}
-              onPress={pickDocument}
-              error={field.state.meta.errors[0]}
-            />
-          </DriverFormDivider>
+          <DriverFormBankPicker
+            value={field.state.value}
+            onChange={(code) => field.handleChange(code)}
+            error={field.state.meta.errors[0]}
+          />
         )}
       </form.Field>
 

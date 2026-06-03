@@ -8,10 +8,32 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { BankPicker } from "@/components/ui/bank-picker";
 import { Icon } from "@/components/ui/icon";
 
 export const DriverFormDivider = ({ children }: { children: ReactNode }) => {
   return <View className="gap-2">{children}</View>;
+};
+
+export const DriverFormBankPicker = ({
+  value,
+  onChange,
+  error,
+}: {
+  value: string;
+  onChange: (code: string) => void;
+  error?: string;
+}) => {
+  return (
+    <DriverFormDivider>
+      <DriverFormLabel
+        text="BANCO PARA PAGO MÓVIL"
+        icon={<Icon name="business-outline" size={16} color="#60a5fa" />}
+      />
+      <BankPicker value={value} onChange={onChange} />
+      {error && <DriverFormError err={error} />}
+    </DriverFormDivider>
+  );
 };
 
 export const DriverFormLabel = ({

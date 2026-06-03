@@ -1,5 +1,4 @@
-import { DarkTheme, ThemeProvider } from "@react-navigation/native";
-import { Stack } from "expo-router";
+import { DarkTheme, Stack, ThemeProvider } from "expo-router";
 import "../global.css";
 import { useEffect } from "react";
 import { ActivityIndicator, Text, View } from "react-native";

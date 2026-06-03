@@ -6,7 +6,6 @@
     "orientation": "portrait",
     "scheme": "flexdrive",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
     "icon": "./src/assets/images/icon.png",
     "ios": {
       "supportsTablet": true
@@ -15,7 +14,6 @@
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE"
       },
-      "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
       "permissions": [
         "android.permission.RECORD_AUDIO",
@@ -52,7 +50,11 @@
         }
       ],
       "expo-sqlite",
-      "expo-maps"
+      "expo-maps",
+      "expo-image",
+      "expo-splash-screen",
+      "expo-status-bar",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,

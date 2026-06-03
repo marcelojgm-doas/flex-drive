@@ -3,6 +3,7 @@ import * as ImagePicker from "expo-image-picker";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Alert } from "react-native";
+import { BANKS } from "@/components/ui/bank-picker";
 import { useUserStore } from "@/lib/stores/user";
 import { supabase } from "@/lib/supabase";
 
@@ -11,9 +12,10 @@ const STORAGE_PATHS = {
   CAR_PHOTO: "driver-documents/car-photos",
   DRIVER_SELFIE: "driver-documents/driver-selfies",
   CAR_DOCS: "driver-documents/car-docs",
+  IDENTITY_CARD: "driver-documents/identity-cards",
 } as const;
 
-const MAX_PDF_SIZE = 500 * 1024; // 500KB
+const MAX_PDF_SIZE = 500 * 1024;
 const IMAGE_QUALITY = 0.3;
 
 const useImagePicker = () => {
@@ -21,6 +23,7 @@ const useImagePicker = () => {
     license: null as ImagePicker.ImagePickerAsset | null,
     carPhoto: null as ImagePicker.ImagePickerAsset | null,
     driverSelfie: null as ImagePicker.ImagePickerAsset | null,
+    identityCard: null as ImagePicker.ImagePickerAsset | null,
   });
 
   const pickImage = async (
@@ -121,7 +124,7 @@ const getPublicUrl = (path: string, fileName: string) => {
   return publicUrl;
 };
 
-const validateForm = (images: any, document: any) => {
+const validateForm = (images: Record<string, ImagePicker.ImagePickerAsset | null>, document: unknown) => {
   const validations = [
     {
       condition: !images.license?.base64,
@@ -135,6 +138,10 @@ const validateForm = (images: any, document: any) => {
       condition: !images.driverSelfie?.base64,
       message: "Selecciona la selfie del conductor",
     },
+    {
+      condition: !images.identityCard?.base64,
+      message: "Selecciona la foto de la cédula",
+    },
     { condition: !document, message: "Selecciona los documentos del coche" },
   ];
 
@@ -147,7 +154,6 @@ const validateForm = (images: any, document: any) => {
   return true;
 };
 
-// Hook principal del formulario
 export const useDriverForm = (form: any) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { images, pickImage } = useImagePicker();
@@ -155,7 +161,7 @@ export const useDriverForm = (form: any) => {
   const router = useRouter();
   const { user } = useUserStore();
 
-  const handleSubmit = async (values: any) => {
+  const handleSubmit = async (values: Record<string, string>) => {
     if (!user) {
       Alert.alert("Error", "Usuario no autenticado");
       return;
@@ -166,23 +172,30 @@ export const useDriverForm = (form: any) => {
     setIsSubmitting(true);
 
     try {
-      const [licenseUrl, carPhotoUrl, selfieUrl, docsUrl] = await Promise.all([
-        uploadService.uploadBase64Image(images.license!, STORAGE_PATHS.LICENSE),
-        uploadService.uploadBase64Image(
-          images.carPhoto!,
-          STORAGE_PATHS.CAR_PHOTO,
-        ),
-        uploadService.uploadBase64Image(
-          images.driverSelfie!,
-          STORAGE_PATHS.DRIVER_SELFIE,
-        ),
-        uploadService.uploadDocument(
-          document!.uri,
-          document!.name || "document.pdf",
-          document!.mimeType || "application/pdf",
-          STORAGE_PATHS.CAR_DOCS,
-        ),
-      ]);
+      const [licenseUrl, carPhotoUrl, selfieUrl, identityCardUrl, docsUrl] =
+        await Promise.all([
+          uploadService.uploadBase64Image(images.license!, STORAGE_PATHS.LICENSE),
+          uploadService.uploadBase64Image(
+            images.carPhoto!,
+            STORAGE_PATHS.CAR_PHOTO,
+          ),
+          uploadService.uploadBase64Image(
+            images.driverSelfie!,
+            STORAGE_PATHS.DRIVER_SELFIE,
+          ),
+          uploadService.uploadBase64Image(
+            images.identityCard!,
+            STORAGE_PATHS.IDENTITY_CARD,
+          ),
+          uploadService.uploadDocument(
+            document!.uri,
+            document!.name || "document.pdf",
+            document!.mimeType || "application/pdf",
+            STORAGE_PATHS.CAR_DOCS,
+          ),
+        ]);
+
+      const selectedBank = BANKS.find((b) => b.code === values.bank);
 
       const { error: insertError } = await supabase
         .from("driver_requests")
@@ -198,6 +211,11 @@ export const useDriverForm = (form: any) => {
           car_photo_url: carPhotoUrl,
           driver_selfie_url: selfieUrl,
           car_documents_url: docsUrl,
+          identity_card: values.identityCard,
+          identity_card_url: identityCardUrl,
+          payment_phone: values.paymentPhone,
+          bank_code: values.bank,
+          bank_name: selectedBank?.name || "",
           status: "pending",
         });
 

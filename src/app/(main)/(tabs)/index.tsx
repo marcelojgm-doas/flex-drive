@@ -1,7 +1,6 @@
 import { useEffect } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { ActivityIndicator, Text, View } from "react-native";
 import DriverMapScreen from "@/components/ui/driver";
-import PassengerMapScreen from "@/components/ui/passenger";
 import { useUserStore } from "@/lib/stores/user";
 
 const MainPage = () => {
@@ -23,7 +22,7 @@ const MainPage = () => {
     return <DriverMapScreen user={user} />;
   }
 
-  return <PassengerMapScreen />;
+  return <Text className="text-white">HOLA</Text>;
 };
 
 export default MainPage;
