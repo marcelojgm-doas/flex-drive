@@ -18,6 +18,8 @@ export const useSignIn = () => {
 
   const handleSignIn = async (credentials: SignInCredentials) => {
     setIsSubmitting(true);
+    let success = false;
+
     try {
       const { email, password } = credentials;
       const {
@@ -30,24 +32,23 @@ export const useSignIn = () => {
 
       if (error) {
         Alert.alert("Error", error.message);
-        return false;
-      }
-
-      if (!session) {
+        success = false;
+      } else if (!session) {
         Alert.alert(
           "Verificación pendiente",
           "Por favor verifica tu correo electrónico antes de iniciar sesión",
         );
-        return false;
+        success = false;
+      } else {
+        success = true;
       }
-
-      return true;
     } catch {
       Alert.alert("Error", "Ocurrió un error al iniciar sesión");
-      return false;
-    } finally {
-      setIsSubmitting(false);
+      success = false;
     }
+
+    setIsSubmitting(false);
+    return success;
   };
 
   return {
@@ -62,6 +63,8 @@ export const useSignUp = () => {
 
   const handleSignUp = async (credentials: SignUpCredentials) => {
     setIsSubmitting(true);
+    let success = false;
+
     try {
       const { email, password, fullname, phoneNumber } = credentials;
 
@@ -81,10 +84,8 @@ export const useSignUp = () => {
 
       if (error) {
         Alert.alert("Error", error.message);
-        return false;
-      }
-
-      if (!session) {
+        success = false;
+      } else if (!session) {
         Alert.alert(
           "Verificación pendiente",
           "Por favor verifica tu correo electrónico antes de iniciar sesión",
@@ -95,16 +96,17 @@ export const useSignUp = () => {
             },
           ],
         );
-        return false;
+        success = false;
+      } else {
+        success = true;
       }
-
-      return true;
     } catch {
       Alert.alert("Error", "Ocurrió un error al crear la cuenta");
-      return false;
-    } finally {
-      setIsSubmitting(false);
+      success = false;
     }
+
+    setIsSubmitting(false);
+    return success;
   };
 
   return {
