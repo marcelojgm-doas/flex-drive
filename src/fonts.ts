@@ -14,7 +14,7 @@ import {
 } from "@expo-google-fonts/space-grotesk";
 import { useFonts } from "expo-font";
 
-export const customFonts = {
+const customFonts = {
   "SpaceGrotesk-Light": SpaceGrotesk_300Light,
   "SpaceGrotesk-Regular": SpaceGrotesk_400Regular,
   "SpaceGrotesk-Medium": SpaceGrotesk_500Medium,
