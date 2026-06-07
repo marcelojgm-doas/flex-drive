@@ -1,6 +1,5 @@
 import { Image } from "expo-image";
 import { Text, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BackButton } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { useAuthStore } from "@/lib/stores/auth";
@@ -12,7 +11,6 @@ const roleLabels: Record<string, string> = {
 };
 
 const PersonalInfoPage = () => {
-  const { top, bottom } = useSafeAreaInsets();
   const { user, role } = useAuthStore();
 
   const fields: { label: string; icon: string; value: string | undefined }[] = [
@@ -37,8 +35,8 @@ const PersonalInfoPage = () => {
   return (
     <View
       style={{
-        paddingTop: top + 40,
-        paddingBottom: bottom + 40,
+        paddingTop: 20,
+        paddingBottom: 20,
         paddingHorizontal: 28,
       }}
       className="flex-1 bg-neutral"

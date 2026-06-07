@@ -1,5 +1,4 @@
 import { Pressable, Text, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon } from "@/components/ui/icon";
 import ProfileLinksSection from "@/components/ui/profile";
 import { useAuthStore } from "@/lib/stores/auth";
@@ -29,13 +28,13 @@ const ProfilePage = () => {
     },
   ];
 
-  const rideActivity: ProfileLinkProps[] = [
-    {
-      label: "Historial de Viajes",
-      icon: "time-outline",
-      path: "/rides-history",
-    },
-  ];
+  // const rideActivity: ProfileLinkProps[] = [
+  //   {
+  //     label: "Historial de Viajes",
+  //     icon: "time-outline",
+  //     path: "/rides-history",
+  //   },
+  // ];
 
   const { role } = useAuthStore();
   const extraLinks: ProfileLinkProps[] = [];
@@ -56,15 +55,12 @@ const ProfilePage = () => {
     });
   }
 
-  const { top, right, bottom, left } = useSafeAreaInsets();
-
   return (
     <View
       style={{
-        paddingTop: top + 40,
-        paddingRight: right + 28,
-        paddingBottom: bottom + 40,
-        paddingLeft: left + 28,
+        paddingTop: 20,
+        paddingHorizontal: 28,
+        paddingBottom: 20,
       }}
       className="flex-1 bg-neutral"
     >
@@ -89,7 +85,7 @@ const ProfilePage = () => {
           sectionName="Ajustes de la cuenta"
           links={accountSettings}
         />
-        <ProfileLinksSection sectionName="Viajes" links={rideActivity} />
+        {/*<ProfileLinksSection sectionName="Viajes" links={rideActivity} />*/}
         {extraLinks.length > 0 && (
           <ProfileLinksSection sectionName="Extras" links={extraLinks} />
         )}

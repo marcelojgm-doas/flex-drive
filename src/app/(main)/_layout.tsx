@@ -6,7 +6,6 @@ const MainLayout = () => {
     { name: "personal-info", options: { headerShown: false } },
     { name: "settings", options: { headerShown: false } },
     { name: "be-a-driver", options: { headerShown: false } },
-    { name: "driver-requests", options: { headerShown: false } },
     { name: "help", options: { headerShown: false } },
     { name: "driver-requests/[id]", options: { headerShown: false } },
   ];

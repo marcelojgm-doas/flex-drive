@@ -5,13 +5,9 @@ import {
   Text,
   View,
 } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import DriverForm from "@/components/forms/driverForm";
 import { BackButton } from "@/components/ui/button";
 
 const BeADriver = () => {
-  const { top, bottom } = useSafeAreaInsets();
-
   return (
     <View className="flex-1 bg-neutral">
       <KeyboardAvoidingView
@@ -25,8 +21,8 @@ const BeADriver = () => {
         >
           <View
             style={{
-              paddingTop: top + 40,
-              paddingBottom: bottom + 40,
+              paddingTop: 20,
+              paddingBottom: 20,
               paddingHorizontal: 28,
             }}
             className="gap-8"
@@ -47,7 +43,6 @@ const BeADriver = () => {
                 Completa los datos de tu vehículo
               </Text>
             </View>
-            <DriverForm />
           </View>
         </ScrollView>
       </KeyboardAvoidingView>

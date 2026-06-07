@@ -11,7 +11,6 @@ import {
   TextInput,
   View,
 } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon } from "@/components/ui/icon";
 
 export const AuthFormDivider = ({ children }: { children: ReactNode }) => {
@@ -154,8 +153,6 @@ const AuthFormContainer = ({
   alternativeText: string;
   linkText: string;
 }) => {
-  const { top, bottom } = useSafeAreaInsets();
-
   return (
     <View className="flex-1 bg-neutral">
       <KeyboardAvoidingView
@@ -170,8 +167,8 @@ const AuthFormContainer = ({
         >
           <View
             style={{
-              paddingTop: top + 40,
-              paddingBottom: bottom + 40,
+              paddingTop: 20,
+              paddingBottom: 20,
               paddingHorizontal: 28,
               flex: 1,
               justifyContent: "center",
