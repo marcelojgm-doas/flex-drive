@@ -1,10 +1,9 @@
 import { useEffect } from "react";
 import { ActivityIndicator, Text, View } from "react-native";
-import DriverMapScreen from "@/components/ui/driver";
 import { useAuthStore } from "@/lib/stores/auth";
 
 const MainPage = () => {
-  const { user, role, isLoading, initialize } = useAuthStore();
+  const { isLoading, initialize } = useAuthStore();
 
   useEffect(() => {
     initialize();
@@ -17,11 +16,6 @@ const MainPage = () => {
       </View>
     );
   }
-
-  if (role === "DRIVER" || role === "ADMIN") {
-    return <DriverMapScreen user={user} />;
-  }
-
   return <Text className="text-white">HOLA</Text>;
 };
 
