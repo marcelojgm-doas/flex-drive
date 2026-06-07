@@ -19,3 +19,16 @@ export type SignUpFormField = BaseAuthFormField & {
   name: "fullname" | "email" | "phoneNumber" | "password" | "confirmPassword";
   keyboardType: "default" | "email-address" | "numeric";
 };
+
+export type DriverFormField = BaseAuthFormField & {
+  name:
+    | "identityCard"
+    | "licenseNumber"
+    | "expirationDate"
+    | "plate"
+    | "brand"
+    | "model"
+    | "color"
+    | "paymentPhone";
+  keyboardType: "default" | "numeric";
+};

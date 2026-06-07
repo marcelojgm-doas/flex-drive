@@ -1,9 +1,9 @@
-import { Text, View } from "react-native";
 import { Image } from "expo-image";
+import { Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BackButton } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { useUserStore } from "@/lib/stores/user";
+import { useAuthStore } from "@/lib/stores/auth";
 
 const roleLabels: Record<string, string> = {
   PASSENGER: "Pasajero",
@@ -13,7 +13,7 @@ const roleLabels: Record<string, string> = {
 
 const PersonalInfoPage = () => {
   const { top, bottom } = useSafeAreaInsets();
-  const { user, role } = useUserStore();
+  const { user, role } = useAuthStore();
 
   const fields: { label: string; icon: string; value: string | undefined }[] = [
     {

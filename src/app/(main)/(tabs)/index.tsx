@@ -1,10 +1,10 @@
 import { useEffect } from "react";
 import { ActivityIndicator, Text, View } from "react-native";
 import DriverMapScreen from "@/components/ui/driver";
-import { useUserStore } from "@/lib/stores/user";
+import { useAuthStore } from "@/lib/stores/auth";
 
 const MainPage = () => {
-  const { user, role, isLoading, initialize } = useUserStore();
+  const { user, role, isLoading, initialize } = useAuthStore();
 
   useEffect(() => {
     initialize();

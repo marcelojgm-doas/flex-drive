@@ -2,7 +2,7 @@ import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Icon } from "@/components/ui/icon";
 import ProfileLinksSection from "@/components/ui/profile";
-import { useUserStore } from "@/lib/stores/user";
+import { useAuthStore } from "@/lib/stores/auth";
 import { supabase } from "@/lib/supabase";
 import type { ProfileLinkProps } from "@/types/link";
 
@@ -37,7 +37,7 @@ const ProfilePage = () => {
     },
   ];
 
-  const { role } = useUserStore();
+  const { role } = useAuthStore();
   const extraLinks: ProfileLinkProps[] = [];
 
   if (role === "PASSENGER") {

@@ -103,7 +103,7 @@ export const AuthForm = ({
   onPress,
   disabled,
   isLoading,
-}: { text: string; children: ReactNode } & AuthFormProps) => {
+}: { text: string; children?: ReactNode } & AuthFormProps) => {
   return (
     <View className="gap-6">
       {children}
