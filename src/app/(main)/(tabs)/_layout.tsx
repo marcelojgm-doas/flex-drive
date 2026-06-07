@@ -10,16 +10,6 @@ const MainLayout = () => {
       iconName: "home-outline",
     },
     {
-      name: "rides",
-      title: "Viajes",
-      iconName: "car-sport-outline",
-    },
-    {
-      name: "chats",
-      title: "Chats",
-      iconName: "chatbubble-outline",
-    },
-    {
       name: "profile",
       title: "Perfil",
       iconName: "people-circle-outline",
@@ -43,7 +33,7 @@ const MainLayout = () => {
             options={{
               title,
               tabBarIcon: ({ color }) => (
-                <Icon name={iconName} size={24} color={color} />
+                <Icon name={iconName} size={24} color={color as string} />
               ),
             }}
           />
