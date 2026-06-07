@@ -42,6 +42,9 @@ export const useSignIn = () => {
       }
 
       return true;
+    } catch {
+      Alert.alert("Error", "Ocurrió un error al iniciar sesión");
+      return false;
     } finally {
       setIsSubmitting(false);
     }
@@ -96,6 +99,9 @@ export const useSignUp = () => {
       }
 
       return true;
+    } catch {
+      Alert.alert("Error", "Ocurrió un error al crear la cuenta");
+      return false;
     } finally {
       setIsSubmitting(false);
     }
