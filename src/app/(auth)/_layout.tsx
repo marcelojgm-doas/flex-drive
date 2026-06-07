@@ -1,4 +1,5 @@
 import { Stack } from "expo-router";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 const AuthLayout = () => {
   const routes = [
@@ -6,19 +7,21 @@ const AuthLayout = () => {
     { name: "sign-up", options: { headerShown: false } },
   ];
   return (
-    <Stack
-      screenOptions={{
-        headerShown: false,
-      }}
-    >
-      {routes.map((route) => (
-        <Stack.Screen
-          key={route.name}
-          name={route.name}
-          options={route.options}
-        />
-      ))}
-    </Stack>
+    <SafeAreaView style={{ flex: 1, backgroundColor: "#1c1c1e" }}>
+      <Stack
+        screenOptions={{
+          headerShown: false,
+        }}
+      >
+        {routes.map((route) => (
+          <Stack.Screen
+            key={route.name}
+            name={route.name}
+            options={route.options}
+          />
+        ))}
+      </Stack>
+    </SafeAreaView>
   );
 };
 

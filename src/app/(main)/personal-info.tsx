@@ -35,9 +35,8 @@ const PersonalInfoPage = () => {
   return (
     <View
       style={{
-        paddingTop: 20,
-        paddingBottom: 20,
-        paddingHorizontal: 28,
+        paddingVertical: 20,
+        paddingHorizontal: 30,
       }}
       className="flex-1 bg-neutral"
     >

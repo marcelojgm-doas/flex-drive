@@ -8,7 +8,7 @@ const ProfileLink = ({ label, icon, path }: ProfileLinkProps) => {
     <Link href={path} asChild>
       <Pressable
         className="flex-row items-center justify-between p-5 rounded-full bg-neutral-800/50"
-        style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
+        style={({ pressed }) => ({ opacity: pressed ? 0.92 : 1 })}
       >
         <View className="flex-row items-center gap-3">
           <Icon size={18} name={icon} color="#f2ffb3" />

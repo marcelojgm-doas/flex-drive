@@ -21,9 +21,8 @@ const BeADriver = () => {
         >
           <View
             style={{
-              paddingTop: 20,
-              paddingBottom: 20,
-              paddingHorizontal: 28,
+              paddingVertical: 20,
+              paddingHorizontal: 30,
             }}
             className="gap-8"
           >

@@ -1,4 +1,4 @@
-import { Pressable, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { Icon } from "@/components/ui/icon";
 import ProfileLinksSection from "@/components/ui/profile";
 import { useAuthStore } from "@/lib/stores/auth";
@@ -47,22 +47,23 @@ const ProfilePage = () => {
     });
   }
 
-  if (role === "ADMIN") {
-    extraLinks.push({
-      label: "Solicitudes para ser conductor",
-      icon: "car-sport",
-      path: "/driver-requests",
-    });
-  }
+  // if (role === "ADMIN") {
+  //   extraLinks.push({
+  //     label: "Solicitudes para ser conductor",
+  //     icon: "car-sport",
+  //     path: "/driver-requests",
+  //   });
+  // }
 
   return (
-    <View
+    <ScrollView
       style={{
-        paddingTop: 20,
-        paddingHorizontal: 28,
-        paddingBottom: 20,
+        flex: 1,
+        backgroundColor: "#1c1c1e",
+        paddingVertical: 20,
+        paddingHorizontal: 30,
       }}
-      className="flex-1 bg-neutral"
+      contentContainerStyle={{ flexGrow: 1 }}
     >
       <View className="mb-10">
         <View className="w-12 h-1 bg-primary rounded-full mb-4" />
@@ -94,7 +95,7 @@ const ProfilePage = () => {
       <Pressable
         onPress={handleSignOut}
         className="flex-row items-center justify-center gap-2 border border-error/40 rounded-full py-4 mt-auto"
-        style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
+        style={({ pressed }) => ({ opacity: pressed ? 0.92 : 1 })}
       >
         <Icon name="log-out-outline" size={18} color="#ef4444" />
         <Text
@@ -104,7 +105,7 @@ const ProfilePage = () => {
           CERRAR SESIÓN
         </Text>
       </Pressable>
-    </View>
+    </ScrollView>
   );
 };
 
