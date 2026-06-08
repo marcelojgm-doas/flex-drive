@@ -44,6 +44,7 @@
         }
       ],
       "expo-font",
+      "expo-secure-store",
       [
         "expo-location",
         {
@@ -55,7 +56,8 @@
       "expo-image",
       "expo-splash-screen",
       "expo-status-bar",
-      "expo-web-browser"
+      "expo-web-browser",
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true,

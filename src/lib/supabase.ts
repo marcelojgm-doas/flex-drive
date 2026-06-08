@@ -1,7 +1,7 @@
 import { AppState, Platform } from "react-native";
 import "react-native-url-polyfill/auto";
 import { createClient } from "@supabase/supabase-js";
-import "expo-sqlite/localStorage/install";
+import * as SessionStorage from "./sessionStorage";
 
 type SupabaseEnv = {
   EXPO_PUBLIC_SUPABASE_URL: string;
@@ -15,7 +15,7 @@ const supabasePublishableKey = (process.env as unknown as SupabaseEnv)
 
 export const supabase = createClient(supabaseUrl, supabasePublishableKey, {
   auth: {
-    storage: localStorage,
+    storage: SessionStorage,
     autoRefreshToken: true,
     persistSession: true,
     detectSessionInUrl: false,
