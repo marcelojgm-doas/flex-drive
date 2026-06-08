@@ -1,6 +1,5 @@
 import { AppState, Platform } from "react-native";
 import "react-native-url-polyfill/auto";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createClient } from "@supabase/supabase-js";
 import "expo-sqlite/localStorage/install";
 
@@ -16,7 +15,7 @@ const supabasePublishableKey = (process.env as unknown as SupabaseEnv)
 
 export const supabase = createClient(supabaseUrl, supabasePublishableKey, {
   auth: {
-    ...(Platform.OS !== "web" ? { storage: AsyncStorage } : {}),
+    storage: localStorage,
     autoRefreshToken: true,
     persistSession: true,
     detectSessionInUrl: false,
