@@ -18,13 +18,13 @@ const BeADriver = () => {
           contentContainerStyle={{ flexGrow: 1 }}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
+          bounces={false}
         >
           <View
             style={{
               paddingVertical: 20,
               paddingHorizontal: 30,
             }}
-            className="gap-8"
           >
             <BackButton />
             <View>
