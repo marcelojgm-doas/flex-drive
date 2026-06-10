@@ -1,7 +1,7 @@
 import type { IconName } from "./icon";
 
-export type TabProps = {
+export interface TabProps {
   name: string;
   title: string;
   iconName: IconName;
-};
+}

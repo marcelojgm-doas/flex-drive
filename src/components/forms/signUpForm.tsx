@@ -1,24 +1,22 @@
 import { useForm } from "@tanstack/react-form";
 import { useSignUp } from "@/lib/hooks/useAuthForm";
 import { SignUpSchema } from "@/lib/schemas/auth";
-import { fieldValidator } from "@/lib/utils/auth";
-import type { SignUpFormField } from "@/types/form";
+import type { FormField } from "@/types/form";
 import {
-  AuthForm,
-  AuthFormDivider,
-  AuthFormError,
-  AuthFormInput,
-  AuthFormLabel,
-} from "../layout/authForm";
+  Form,
+  FormDivider,
+  FormError,
+  FormInput,
+  FormLabel,
+} from "../layout/form";
 import { Icon } from "../ui/icon";
 
 const SignUpForm = () => {
   const { handleSignUp, isSubmitting } = useSignUp();
 
-  const fields: SignUpFormField[] = [
+  const fields: (FormField & { name: keyof typeof form.state.values })[] = [
     {
       name: "fullname",
-      validator: fieldValidator(SignUpSchema.shape.fullname),
       labelText: "NOMBRE COMPLETO",
       icon: "person-outline",
       keyboardType: "default",
@@ -26,7 +24,6 @@ const SignUpForm = () => {
     },
     {
       name: "email",
-      validator: fieldValidator(SignUpSchema.shape.email),
       labelText: "CORREO ELECTRÓNICO",
       icon: "mail-outline",
       keyboardType: "email-address",
@@ -34,7 +31,6 @@ const SignUpForm = () => {
     },
     {
       name: "phoneNumber",
-      validator: fieldValidator(SignUpSchema.shape.phoneNumber),
       labelText: "NÚMERO DE TELÉFONO",
       icon: "phone-portrait-outline",
       keyboardType: "numeric",
@@ -42,7 +38,6 @@ const SignUpForm = () => {
     },
     {
       name: "password",
-      validator: fieldValidator(SignUpSchema.shape.password),
       labelText: "CONTRASEÑA",
       icon: "key-outline",
       keyboardType: "default",
@@ -51,7 +46,6 @@ const SignUpForm = () => {
     },
     {
       name: "confirmPassword",
-      validator: fieldValidator(SignUpSchema.shape.confirmPassword),
       labelText: "CONFIRMAR CONTRASEÑA",
       icon: "key-outline",
       keyboardType: "default",
@@ -68,6 +62,9 @@ const SignUpForm = () => {
       password: "",
       confirmPassword: "",
     },
+    validators: {
+      onSubmit: SignUpSchema,
+    },
     onSubmit: async ({ value }) => {
       const success = await handleSignUp(value);
       if (success) {
@@ -77,21 +74,21 @@ const SignUpForm = () => {
   });
 
   return (
-    <AuthForm
+    <Form
       text="REGISTRARSE"
       onPress={form.handleSubmit}
       isLoading={isSubmitting}
       disabled={isSubmitting}
     >
       {fields.map((f) => (
-        <form.Field key={f.name} name={f.name} validators={f.validator}>
+        <form.Field key={f.name} name={f.name}>
           {(field) => (
-            <AuthFormDivider>
-              <AuthFormLabel
+            <FormDivider>
+              <FormLabel
                 text={f.labelText}
                 icon={<Icon name={f.icon} size={16} color="#a1a1aa" />}
               />
-              <AuthFormInput
+              <FormInput
                 value={field.state.value}
                 onChangeText={field.handleChange}
                 keyboardType={f.keyboardType}
@@ -99,13 +96,13 @@ const SignUpForm = () => {
                 secureTextEntry={f.secureTextEntry}
               />
               {field.state.meta.errors.map((err) => (
-                <AuthFormError key={err} err={err} />
+                <FormError key={err?.message} err={err?.message} />
               ))}
-            </AuthFormDivider>
+            </FormDivider>
           )}
         </form.Field>
       ))}
-    </AuthForm>
+    </Form>
   );
 };
 

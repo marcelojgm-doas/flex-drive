@@ -18,7 +18,13 @@ const BaseAuthSchema = object({
       /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,}$/,
       "La contraseña debe contener al menos una mayúscula, una minúscula, un número y un carácter especial (!@#$%^&*)",
     ),
-  confirmPassword: string().trim(),
+  confirmPassword: string()
+    .trim()
+    .min(8, "La contraseña debe tener como mínimo 8 caracteres")
+    .regex(
+      /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,}$/,
+      "La contraseña confirmada debe contener al menos una mayúscula, una minúscula, un número, un carácter especial (!@#$%^&*) y ser igual a la contraseña",
+    ),
 });
 
 export const SignInSchema = BaseAuthSchema.omit({

@@ -1,8 +1,15 @@
-import { Image } from "expo-image";
+import { File } from "expo-file-system";
+import {
+  launchImageLibraryAsync,
+  requestMediaLibraryPermissionsAsync,
+} from "expo-image-picker";
+import { useState } from "react";
 import { Text, View } from "react-native";
+import { Avatar } from "@/components/ui/avatar";
 import { BackButton } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { useAuthStore } from "@/lib/stores/auth";
+import { supabase } from "@/lib/supabase";
 
 const roleLabels: Record<string, string> = {
   PASSENGER: "Pasajero",
@@ -12,6 +19,66 @@ const roleLabels: Record<string, string> = {
 
 const PersonalInfoPage = () => {
   const { user, role } = useAuthStore();
+  const [uploading, setUploading] = useState(false);
+
+  const pickImage = async () => {
+    try {
+      const permission = await requestMediaLibraryPermissionsAsync();
+      if (!permission.granted) return;
+
+      const result = await launchImageLibraryAsync({
+        mediaTypes: ["images"],
+        allowsEditing: true,
+        aspect: [1, 1],
+        quality: 0.2,
+        base64: true,
+      });
+
+      if (result.canceled) return;
+
+      setUploading(true);
+
+      const file = result.assets[0];
+      const ext = (file.fileName ?? "photo.jpg").split(".").pop() || "jpg";
+      const filePath = `${user?.id}/profile-pic.${ext}`;
+
+      const bytes = new File(file.uri);
+      console.log(bytes);
+
+      const { error: uploadError } = await supabase.storage
+        .from("user-files")
+        .upload(filePath, bytes, {
+          contentType: file.mimeType || `image/${ext}`,
+          upsert: true,
+        });
+
+      if (uploadError) {
+        console.error("Error al subir imagen:", uploadError);
+        return;
+      }
+
+      const { data: urlData } = supabase.storage
+        .from("user-files")
+        .getPublicUrl(filePath);
+      const publicUrl = urlData.publicUrl;
+
+      const { error: updateError } = await supabase
+        .from("profiles")
+        .update({ profile_picture: publicUrl })
+        .eq("id", user?.id);
+
+      if (updateError) {
+        console.error("Error al actualizar perfil:", updateError);
+        return;
+      }
+
+      await useAuthStore.getState().refreshUser();
+    } catch (error) {
+      console.error("Error al seleccionar imagen:", error);
+    } finally {
+      setUploading(false);
+    }
+  };
 
   const fields: { label: string; icon: string; value: string | undefined }[] = [
     {
@@ -57,24 +124,13 @@ const PersonalInfoPage = () => {
         </Text>
       </View>
 
-      <View className="items-center mb-10">
-        {user?.profile_picture ? (
-          <Image
-            source={{ uri: user.profile_picture }}
-            className="size-24 rounded-full"
-            contentFit="cover"
-          />
-        ) : (
-          <View className="size-24 rounded-full bg-primary items-center justify-center">
-            <Text
-              style={{ fontFamily: "SpaceGrotesk-Bold" }}
-              className="text-neutral-950 text-4xl"
-            >
-              {(user?.display_name || "?").charAt(0).toUpperCase()}
-            </Text>
-          </View>
-        )}
-      </View>
+      <Avatar
+        uri={user?.profile_picture}
+        name={user?.display_name || "?"}
+        editable
+        onPickImage={pickImage}
+        uploading={uploading}
+      />
 
       <View className="gap-3">
         {fields.map((field) => (

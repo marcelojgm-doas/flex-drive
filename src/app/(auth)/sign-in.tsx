@@ -1,9 +1,9 @@
 import SignInForm from "@/components/forms/signInForm";
-import AuthFormContainer from "@/components/layout/authForm";
+import FormContainer from "@/components/layout/form";
 
 const SignInScreen = () => {
   return (
-    <AuthFormContainer
+    <FormContainer
       linkHref="/sign-up"
       alternativeText="¿No tienes una cuenta?"
       linkText="¡Regístrate!"
@@ -11,7 +11,7 @@ const SignInScreen = () => {
       subtitle="Ingresa tus credenciales para continuar viajando con nosotros"
     >
       <SignInForm />
-    </AuthFormContainer>
+    </FormContainer>
   );
 };
 

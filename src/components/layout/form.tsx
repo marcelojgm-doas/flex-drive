@@ -12,13 +12,11 @@ import {
   View,
 } from "react-native";
 import { Icon } from "@/components/ui/icon";
-import { SafeAreaView } from "react-native-safe-area-context";
-
-export const AuthFormDivider = ({ children }: { children: ReactNode }) => {
+export const FormDivider = ({ children }: { children: ReactNode }) => {
   return <View className="gap-2">{children}</View>;
 };
 
-export const AuthFormLabel = ({
+export const FormLabel = ({
   icon,
   text,
 }: {
@@ -38,21 +36,21 @@ export const AuthFormLabel = ({
   );
 };
 
-type AuthFormInputProps = Pick<
+type FormInputProps = Pick<
   ComponentProps<typeof TextInput>,
   "keyboardType" | "placeholder" | "secureTextEntry" | "value" | "onChangeText"
 > & {
   error?: boolean;
 };
 
-export const AuthFormInput = ({
+export const FormInput = ({
   keyboardType,
   placeholder,
   secureTextEntry,
   value,
   onChangeText,
   error,
-}: AuthFormInputProps) => {
+}: FormInputProps) => {
   return (
     <View>
       <TextInput
@@ -74,7 +72,7 @@ export const AuthFormInput = ({
   );
 };
 
-export const AuthFormError = ({ err }: { err?: string }) => {
+export const FormError = ({ err }: { err?: string }) => {
   if (!err) return null;
 
   return (
@@ -90,20 +88,20 @@ export const AuthFormError = ({ err }: { err?: string }) => {
   );
 };
 
-type AuthFormProps = Pick<
+type FormProps = Pick<
   ComponentProps<typeof Pressable>,
   "onPress" | "disabled"
 > & {
   isLoading?: boolean;
 };
 
-export const AuthForm = ({
+export const Form = ({
   text,
   children,
   onPress,
   disabled,
   isLoading,
-}: { text: string; children?: ReactNode } & AuthFormProps) => {
+}: { text: string; children?: ReactNode } & FormProps) => {
   return (
     <View className="gap-6">
       {children}
@@ -139,7 +137,7 @@ export const AuthForm = ({
   );
 };
 
-const AuthFormContainer = ({
+const FormContainer = ({
   title,
   subtitle,
   children,
@@ -232,4 +230,4 @@ const AuthFormContainer = ({
   );
 };
 
-export default AuthFormContainer;
+export default FormContainer;

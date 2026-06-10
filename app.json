@@ -43,8 +43,10 @@
           }
         }
       ],
-      "expo-font",
+      "expo-file-system",
+      "expo-document-picker",
       "expo-secure-store",
+      "expo-font",
       [
         "expo-location",
         {
