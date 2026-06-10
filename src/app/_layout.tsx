@@ -8,7 +8,9 @@ import { useAuthStore } from "@/lib/stores/auth";
 
 const RootLayout = () => {
   const { loaded, error } = useCustomFonts();
-  const { isLoading, isAuthenticated, initialize } = useAuthStore();
+  const isLoading = useAuthStore((state) => state.isLoading);
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const initialize = useAuthStore((state) => state.initialize);
 
   useEffect(() => {
     initialize();

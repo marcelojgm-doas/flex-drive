@@ -36,7 +36,7 @@ const ProfilePage = () => {
   //   },
   // ];
 
-  const { role } = useAuthStore();
+  const role = useAuthStore((state) => state.role);
   const extraLinks: ProfileLinkProps[] = [];
 
   if (role === "PASSENGER") {

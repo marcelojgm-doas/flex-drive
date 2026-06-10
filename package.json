@@ -17,7 +17,6 @@
     "@expo/vector-icons": "^15.1.1",
     "@supabase/supabase-js": "^2.105.4",
     "@tanstack/react-form": "^1.32.0",
-    "base64-arraybuffer": "^1.0.2",
     "expo": "~56.0.9",
     "expo-blur": "~56.0.3",
     "expo-constants": "~56.0.17",
