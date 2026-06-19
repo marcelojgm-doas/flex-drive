@@ -3,12 +3,9 @@ import {
   launchImageLibraryAsync,
   requestMediaLibraryPermissionsAsync,
 } from "expo-image-picker";
+import type { PickedFile } from "@/types/file";
 
-export interface PickedImage {
-  file: FileInfo;
-}
-
-export const pickImageFromGallery = async (): Promise<PickedImage | null> => {
+export const pickImageFromGallery = async (): Promise<PickedFile | null> => {
   const permission = await requestMediaLibraryPermissionsAsync();
   if (!permission.granted) return null;
 

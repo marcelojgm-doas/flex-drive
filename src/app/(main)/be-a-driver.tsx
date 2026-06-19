@@ -6,6 +6,7 @@ import {
   View,
 } from "react-native";
 import { BackButton } from "@/components/ui/button";
+import DriverForm from "@/components/forms/DriverForm";
 
 const BeADriver = () => {
   return (
@@ -27,7 +28,7 @@ const BeADriver = () => {
             }}
           >
             <BackButton />
-            <View>
+            <View className="mb-8">
               <View className="w-12 h-1 bg-primary rounded-full mb-4" />
               <Text
                 style={{ fontFamily: "SpaceGrotesk-Bold" }}
@@ -42,6 +43,8 @@ const BeADriver = () => {
                 Completa los datos de tu vehículo
               </Text>
             </View>
+
+            <DriverForm />
           </View>
         </ScrollView>
       </KeyboardAvoidingView>

@@ -47,13 +47,13 @@ const ProfilePage = () => {
     });
   }
 
-  // if (role === "ADMIN") {
-  //   extraLinks.push({
-  //     label: "Solicitudes para ser conductor",
-  //     icon: "car-sport",
-  //     path: "/driver-requests",
-  //   });
-  // }
+  if (role === "ADMIN") {
+    extraLinks.push({
+      label: "Solicitudes para ser conductor",
+      icon: "car-sport",
+      path: "/driver-requests",
+    });
+  }
 
   return (
     <ScrollView

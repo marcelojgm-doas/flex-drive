@@ -66,7 +66,12 @@ export const useSignUp = () => {
     let success = false;
 
     try {
-      const { email, password, fullname, phoneNumber } = credentials;
+      const {
+        email,
+        password,
+        fullname: display_name,
+        phoneNumber: phone,
+      } = credentials;
 
       const {
         data: { session },
@@ -76,8 +81,8 @@ export const useSignUp = () => {
         password,
         options: {
           data: {
-            display_name: fullname,
-            phone_number: phoneNumber,
+            display_name,
+            phone,
           },
         },
       });
