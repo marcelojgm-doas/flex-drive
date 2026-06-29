@@ -63,7 +63,7 @@ const PersonalInfoPage = () => {
     {
       label: "Teléfono",
       icon: "phone-portrait-outline",
-      value: user?.phone_number,
+      value: user?.phone,
     },
     {
       label: "Rol",
@@ -78,14 +78,12 @@ const PersonalInfoPage = () => {
         <BackButton />
         <View className="w-12 h-1 bg-primary rounded-full mb-4" />
         <Text
-          style={{ fontFamily: "SpaceGrotesk-Bold" }}
-          className="text-neutral-50 text-4xl tracking-tight"
+          className="text-neutral-50 text-4xl tracking-tight font-space-grotesk-bold"
         >
           Información Personal
         </Text>
         <Text
-          style={{ fontFamily: "Inter-Light" }}
-          className="text-neutral-300 text-xl font-light mt-1"
+          className="text-neutral-300 text-xl font-light mt-1 font-inter-light"
         >
           Tus datos de perfil
         </Text>
@@ -108,14 +106,12 @@ const PersonalInfoPage = () => {
             <Icon name={field.icon as never} size={18} color="#f2ffb3" />
             <View className="flex-1">
               <Text
-                style={{ fontFamily: "Inter-Medium" }}
-                className="text-neutral-400 text-xs uppercase tracking-wider"
+                className="text-neutral-400 text-xs uppercase tracking-wider font-inter-medium"
               >
                 {field.label}
               </Text>
               <Text
-                style={{ fontFamily: "Inter-SemiBold" }}
-                className="text-neutral-50 text-base mt-0.5"
+                className="text-neutral-50 text-base mt-0.5 font-inter-semi-bold"
               >
                 {field.value || "—"}
               </Text>

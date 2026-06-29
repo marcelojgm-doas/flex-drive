@@ -20,8 +20,7 @@ const RootLayout = () => {
     return (
       <View className="flex-1 gap-2 justify-center items-center bg-neutral">
         <Text
-          style={{ fontFamily: "SpaceGrotesk-Bold" }}
-          className="text-4xl text-neutral-50 tracking-widest"
+          className="text-4xl text-neutral-50 tracking-widest font-space-grotesk-bold"
         >
           Flex Drive
         </Text>

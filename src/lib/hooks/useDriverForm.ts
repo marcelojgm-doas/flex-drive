@@ -3,6 +3,7 @@ import { Alert } from "react-native";
 import { supabase } from "@/lib/supabase";
 import { pickDocumentFromFileSystem } from "@/lib/utils/documentPicker";
 import { pickImageFromGallery } from "@/lib/utils/imagePicker";
+import type { PickedFile } from "@/types/file";
 import { useUpload } from "./useUpload";
 import { useAuthStore } from "../stores/auth";
 
@@ -31,34 +32,54 @@ const FILE_CONFIG: Record<string, { fileName: string; mimeType: string }> = {
   carDocuments: { fileName: "car-documents.pdf", mimeType: "application/pdf" },
 };
 
-export const useBeADriver = () => {
+export const useBeADriver = (existingRequestId?: string) => {
   const user = useAuthStore((state) => state.user);
   const { uploadFile } = useUpload();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [uploadingFile, setUploadingFile] = useState<string | null>(null);
+  const [pendingFiles, setPendingFiles] = useState<Record<string, PickedFile>>(
+    {},
+  );
 
-  const uploadFileField = async (fieldName: string): Promise<string | null> => {
+  const pickFileField = async (fieldName: string): Promise<string | null> => {
     const config = FILE_CONFIG[fieldName];
-    console.log("PEO");
     if (!config) return null;
 
-    console.log(config);
-    const isImage = config.mimeType === "image/jpeg";
+    const isImage = config.mimeType.startsWith("image/");
     const picked = isImage
       ? await pickImageFromGallery()
       : await pickDocumentFromFileSystem();
-    console.log(picked);
     if (!picked) return null;
 
-    setUploadingFile(fieldName);
-    const url = await uploadFile(config.fileName, picked.file, config.mimeType);
-    console.log(url);
-    setUploadingFile(null);
-    return url;
+    setPendingFiles((prev) => ({ ...prev, [fieldName]: picked }));
+    return picked.file.uri ?? null;
   };
 
   const handleSubmit = async (values: DriverFormValues): Promise<boolean> => {
     setIsSubmitting(true);
+
+    const finalValues = { ...values };
+
+    for (const [fieldName, pickedFile] of Object.entries(pendingFiles)) {
+      const config = FILE_CONFIG[fieldName];
+      if (!config) continue;
+
+      const url = await uploadFile(
+        config.fileName,
+        pickedFile.file,
+        config.mimeType,
+      );
+
+      if (!url) {
+        Alert.alert("Error", `No se pudo subir el archivo: ${fieldName}`);
+        setIsSubmitting(false);
+        return false;
+      }
+
+      (finalValues as Record<string, string>)[fieldName] = url;
+    }
+
+    setPendingFiles({});
+
     const {
       bankCode: bank_code,
       licenseNumber: license_number,
@@ -74,27 +95,38 @@ export const useBeADriver = () => {
       identityImage: identity_image,
       licenseImage: license_image,
       paymentPhone: payment_phone,
-    } = values;
+    } = finalValues;
+
+    const payload = {
+      bank_code,
+      license_image,
+      license_number,
+      expiration_date,
+      brand,
+      car_documents,
+      car_image,
+      color,
+      model,
+      plate,
+      driver_selfie,
+      identity_card,
+      identity_image,
+      payment_phone,
+      status: "PENDING" as const,
+      ...(existingRequestId ? { admin_notes: null } : { user_id: user?.id }),
+    };
 
     try {
-      const { error } = await supabase.from("driver_requests").insert({
-        user_id: user?.id,
-        bank_code,
-        license_image,
-        license_number,
-        expiration_date,
-        brand,
-        car_documents,
-        car_image,
-        color,
-        model,
-        plate,
-        driver_selfie,
-        identity_card,
-        identity_image,
-        payment_phone,
-        status: "PENDING",
-      });
+      let error;
+
+      if (existingRequestId) {
+        ({ error } = await supabase
+          .from("driver_requests")
+          .update(payload)
+          .eq("id", existingRequestId));
+      } else {
+        ({ error } = await supabase.from("driver_requests").insert(payload));
+      }
 
       if (error) {
         console.log(error.message);
@@ -104,7 +136,9 @@ export const useBeADriver = () => {
 
       Alert.alert(
         "Solicitud enviada",
-        "Tu solicitud para ser conductor ha sido recibida. Te notificaremos cuando sea revisada.",
+        existingRequestId
+          ? "Tu solicitud ha sido re-enviada. Te notificaremos cuando sea revisada."
+          : "Tu solicitud para ser conductor ha sido recibida. Te notificaremos cuando sea revisada.",
       );
       return true;
     } catch {
@@ -118,7 +152,6 @@ export const useBeADriver = () => {
   return {
     handleSubmit,
     isSubmitting,
-    uploadFileField,
-    uploadingFile,
+    pickFileField,
   };
 };

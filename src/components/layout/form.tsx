@@ -1,8 +1,12 @@
 import { LinearGradient } from "expo-linear-gradient";
 import { type Href, Link } from "expo-router";
-import type { ComponentProps, JSX, ReactNode } from "react";
+import type {
+  ComponentProps,
+  Dispatch,
+  ReactNode,
+  SetStateAction,
+} from "react";
 import {
-  ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -12,6 +16,9 @@ import {
   View,
 } from "react-native";
 import { Icon } from "@/components/ui/icon";
+import type { IconName } from "@/types/icon";
+import { ActivityIndicator } from "./activityIndicator";
+
 export const FormDivider = ({ children }: { children: ReactNode }) => {
   return <View className="gap-2">{children}</View>;
 };
@@ -20,16 +27,13 @@ export const FormLabel = ({
   icon,
   text,
 }: {
-  icon?: JSX.Element;
+  icon?: IconName;
   text: string;
 }) => {
   return (
     <View className="flex-row items-center gap-2">
-      {icon}
-      <Text
-        style={{ fontFamily: "Inter-Medium" }}
-        className="text-neutral-400 text-xs uppercase tracking-wider"
-      >
+      {icon && <Icon name={icon} size={16} color="#a1a1aa" />}
+      <Text className="text-neutral-400 text-xs uppercase tracking-wider font-[Inter-Medium]">
         {text}
       </Text>
     </View>
@@ -41,6 +45,8 @@ type FormInputProps = Pick<
   "keyboardType" | "placeholder" | "secureTextEntry" | "value" | "onChangeText"
 > & {
   error?: boolean;
+  isSecure?: boolean;
+  setState: Dispatch<SetStateAction<boolean>>;
 };
 
 export const FormInput = ({
@@ -50,11 +56,13 @@ export const FormInput = ({
   value,
   onChangeText,
   error,
+  isSecure,
+  setState,
 }: FormInputProps) => {
   return (
-    <View>
+    <View className="flex-row items-center w-full relative">
       <TextInput
-        className={`w-full bg-neutral-800 text-neutral-50 p-4 rounded-2xl border ${
+        className={`w-full bg-neutral-800 text-neutral-50 p-4 rounded-2xl border text-base font-[Inter-Regular] ${
           error ? "border-red-500" : "border-neutral-700"
         } focus:border-primary transition-all duration-200`}
         keyboardType={keyboardType}
@@ -63,11 +71,19 @@ export const FormInput = ({
         secureTextEntry={secureTextEntry}
         value={value}
         onChangeText={onChangeText}
-        style={{
-          fontSize: 16,
-          fontFamily: "Inter-Regular",
-        }}
       />
+      {isSecure && (
+        <Pressable
+          className="flex flex-row items-center absolute right-0 pr-4"
+          onPress={() => setState((prevState) => !prevState)}
+        >
+          <Icon
+            name={secureTextEntry ? "eye" : "eye-off"}
+            size={24}
+            color="#fff"
+          />
+        </Pressable>
+      )}
     </View>
   );
 };
@@ -78,12 +94,7 @@ export const FormError = ({ err }: { err?: string }) => {
   return (
     <View className="flex-row items-center gap-1.5">
       <Icon name="alert-circle-outline" size={14} color="#ef4444" />
-      <Text
-        style={{ fontFamily: "Inter-Medium" }}
-        className="text-error text-xs"
-      >
-        {err}
-      </Text>
+      <Text className="text-error text-xs font-[Inter-Medium]">{err}</Text>
     </View>
   );
 };
@@ -108,7 +119,7 @@ export const Form = ({
       <Pressable
         onPress={onPress}
         disabled={disabled || isLoading}
-        className="rounded-2xl overflow-hidden shadow-lg shadow-primary/20"
+        className="rounded-2xl overflow-hidden"
         style={({ pressed }) => ({ opacity: pressed ? 0.85 : 1 })}
       >
         <LinearGradient
@@ -121,12 +132,12 @@ export const Form = ({
           }}
         >
           {isLoading ? (
-            <ActivityIndicator size="small" color="#0f0f10" />
+            <ActivityIndicator
+              size="small"
+              colorClassName="accent-neutral-950"
+            />
           ) : (
-            <Text
-              className="text-base tracking-wide"
-              style={{ color: "#0f0f10", fontFamily: "SpaceGrotesk-SemiBold" }}
-            >
+            <Text className="text-base tracking-wide text-neutral-950 font-[SpaceGrotesk-Bold]">
               {text}
               <Icon name="arrow-forward" color="#0f0f10" size={16} />
             </Text>
@@ -153,10 +164,10 @@ const FormContainer = ({
   linkText: string;
 }) => {
   return (
-    <View className="flex-1 bg-neutral">
+    <View className="flex-1 bg-background">
       <KeyboardAvoidingView
+        className="flex"
         behavior={Platform.OS === "ios" ? "padding" : "height"}
-        style={{ flex: 1 }}
       >
         <ScrollView
           contentContainerStyle={{ flexGrow: 1 }}
@@ -164,28 +175,14 @@ const FormContainer = ({
           showsVerticalScrollIndicator={false}
           bounces={false}
         >
-          <View
-            style={{
-              paddingVertical: 60,
-              paddingHorizontal: 30,
-              flex: 1,
-              justifyContent: "center",
-              gap: 32,
-            }}
-          >
+          <View className="flex-1 justify-center gap-8 px-8 py-16">
             <View>
               <View className="w-12 h-1 bg-primary rounded-full mb-4" />
               <View className="gap-2">
-                <Text
-                  style={{ fontFamily: "SpaceGrotesk-Bold" }}
-                  className="text-neutral-50 text-4xl tracking-tight"
-                >
+                <Text className="text-neutral-50 text-4xl tracking-tight font-[SpaceGrotesk-Bold]">
                   {title}
                 </Text>
-                <Text
-                  style={{ fontFamily: "Inter-Light" }}
-                  className="text-neutral-300 text-xl font-light"
-                >
+                <Text className="text-neutral-300 text-xl font-light font-[Inter-Light]">
                   {subtitle}
                 </Text>
               </View>
@@ -203,16 +200,10 @@ const FormContainer = ({
                   className="flex-row items-center gap-2 py-2 px-4 rounded-full bg-neutral-800/50"
                   style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
                 >
-                  <Text
-                    style={{ fontFamily: "Inter-Medium" }}
-                    className="text-neutral-400 text-sm"
-                  >
+                  <Text className="text-neutral-400 text-sm font-[Inter-Medium]">
                     {alternativeText}
                   </Text>
-                  <Text
-                    style={{ fontFamily: "Inter-SemiBold" }}
-                    className="text-primary text-sm"
-                  >
+                  <Text className="text-primary text-sm font-[Inter-SemiBold]">
                     {linkText}
                   </Text>
                   <Icon

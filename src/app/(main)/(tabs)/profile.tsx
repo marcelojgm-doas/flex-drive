@@ -68,14 +68,12 @@ const ProfilePage = () => {
       <View className="mb-10">
         <View className="w-12 h-1 bg-primary rounded-full mb-4" />
         <Text
-          style={{ fontFamily: "SpaceGrotesk-Bold" }}
-          className="text-neutral-50 text-4xl tracking-tight"
+          className="text-neutral-50 text-4xl tracking-tight font-space-grotesk-bold"
         >
           Perfil
         </Text>
         <Text
-          style={{ fontFamily: "Inter-Light" }}
-          className="text-neutral-300 text-xl font-light mt-1"
+          className="text-neutral-300 text-xl font-light mt-1 font-inter-light"
         >
           Tu cuenta
         </Text>
@@ -99,8 +97,7 @@ const ProfilePage = () => {
       >
         <Icon name="log-out-outline" size={18} color="#ef4444" />
         <Text
-          style={{ fontFamily: "Inter-SemiBold" }}
-          className="text-error text-sm"
+          className="text-error text-sm font-inter-semi-bold"
         >
           CERRAR SESIÓN
         </Text>

@@ -13,8 +13,7 @@ const ProfileLink = ({ label, icon, path }: ProfileLinkProps) => {
         <View className="flex-row items-center gap-3">
           <Icon size={18} name={icon} color="#f2ffb3" />
           <Text
-            style={{ fontFamily: "Inter-Medium" }}
-            className="text-neutral-200 text-base"
+            className="text-neutral-200 text-base font-inter-medium"
           >
             {label}
           </Text>
@@ -35,8 +34,7 @@ const ProfileLinksSection = ({
   return (
     <View className="gap-3">
       <Text
-        style={{ fontFamily: "Inter-Medium" }}
-        className="text-neutral-400 text-xs uppercase tracking-wider ml-1"
+        className="text-neutral-400 text-xs uppercase tracking-wider ml-1 font-inter-medium"
       >
         {sectionName}
       </Text>

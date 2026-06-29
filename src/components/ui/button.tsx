@@ -11,12 +11,7 @@ export const BackButton = () => {
       style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
     >
       <Icon name="chevron-back-outline" size={20} color="#a1a1aa" />
-      <Text
-        style={{ fontFamily: "Inter-Medium" }}
-        className="text-neutral-400 text-xl"
-      >
-        Volver
-      </Text>
+      <Text className="text-neutral-400 text-xl font-inter-medium">Volver</Text>
     </Pressable>
   );
 };

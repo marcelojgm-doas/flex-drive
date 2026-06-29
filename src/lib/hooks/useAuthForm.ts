@@ -13,6 +13,15 @@ type SignUpCredentials = SignInCredentials & {
   phoneNumber: string;
 };
 
+export const useShowPassword = () => {
+  const [isShowing, setIsShowing] = useState(true);
+
+  return {
+    isShowing,
+    setIsShowing,
+  };
+};
+
 export const useSignIn = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
 

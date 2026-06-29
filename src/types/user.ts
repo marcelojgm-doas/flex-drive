@@ -6,6 +6,6 @@ export interface Profile {
   driver_id?: string | null;
   created_at: Date;
   updated_at: Date;
-  phone_number: string;
+  phone: string;
   profile_picture: string;
 }

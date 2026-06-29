@@ -1,5 +1,5 @@
-import { Image } from "expo-image";
 import { Pressable, Text, View } from "react-native";
+import { Image } from "../layout/image";
 import { Icon } from "./icon";
 
 interface AvatarProps {
@@ -37,8 +37,8 @@ export const Avatar = ({
           className="bg-primary items-center justify-center"
         >
           <Text
-            style={{ fontFamily: "SpaceGrotesk-Bold", fontSize: size * 0.38 }}
-            className="text-neutral-950"
+            style={{ fontSize: size * 0.38 }}
+            className="text-neutral-950 font-space-grotesk-bold"
           >
             {initial}
           </Text>

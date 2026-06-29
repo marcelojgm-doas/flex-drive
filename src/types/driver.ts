@@ -16,6 +16,7 @@ export type DriverRequest = {
   driver_selfie: string;
   car_documents: string;
   status: "PENDING" | "APPROVED" | "REJECTED";
+  admin_notes?: string;
   created_at: string;
   profile: {
     display_name: string;

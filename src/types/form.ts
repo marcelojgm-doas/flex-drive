@@ -6,6 +6,7 @@ export type FormField = {
   labelText: string;
   icon: IconName;
   placeholder: string;
+  isSecure?: boolean;
   secureTextEntry?: boolean;
   keyboardType: ComponentProps<typeof TextInput>["keyboardType"];
 };

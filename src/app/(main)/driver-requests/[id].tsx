@@ -1,7 +1,16 @@
 import { Image } from "expo-image";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Linking, Pressable, ScrollView, Text, View } from "react-native";
+import {
+  ActivityIndicator,
+  Linking,
+  Modal,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 import { BANKS } from "@/constants/banks";
 import { BackButton } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
@@ -13,9 +22,24 @@ const statusConfig: Record<
   DriverRequest["status"],
   { label: string; bg: string; text: string; dot: string }
 > = {
-  PENDING: { label: "Pendiente", bg: "bg-warning/15", text: "text-warning", dot: "#f59e0b" },
-  APPROVED: { label: "Aprobado", bg: "bg-success/15", text: "text-success", dot: "#10b981" },
-  REJECTED: { label: "Rechazado", bg: "bg-error/15", text: "text-error", dot: "#ef4444" },
+  PENDING: {
+    label: "Pendiente",
+    bg: "bg-warning/15",
+    text: "text-warning",
+    dot: "#f59e0b",
+  },
+  APPROVED: {
+    label: "Aprobado",
+    bg: "bg-success/15",
+    text: "text-success",
+    dot: "#10b981",
+  },
+  REJECTED: {
+    label: "Rechazado",
+    bg: "bg-error/15",
+    text: "text-error",
+    dot: "#ef4444",
+  },
 };
 
 const InfoSection = ({
@@ -32,8 +56,7 @@ const InfoSection = ({
       <View className="w-0.5 h-5 bg-primary rounded-full" />
       <Icon name={icon as never} size={16} color="#dfff00" />
       <Text
-        style={{ fontFamily: "Inter-Medium" }}
-        className="text-neutral-400 text-xs uppercase tracking-wider"
+        className="text-neutral-400 text-xs uppercase tracking-wider font-inter-medium"
       >
         {title}
       </Text>
@@ -45,14 +68,12 @@ const InfoSection = ({
 const InfoRow = ({ label, value }: { label: string; value: string }) => (
   <View className="gap-1">
     <Text
-      style={{ fontFamily: "Inter-Medium" }}
-      className="text-neutral-400 text-xs uppercase tracking-wider"
+      className="text-neutral-400 text-xs uppercase tracking-wider font-inter-medium"
     >
       {label}
     </Text>
     <Text
-      style={{ fontFamily: "Inter-SemiBold" }}
-      className="text-neutral-50 text-base"
+      className="text-neutral-50 text-base font-inter-semi-bold"
     >
       {value}
     </Text>
@@ -86,8 +107,7 @@ const FileItem = ({
     )}
     <View className="flex-1">
       <Text
-        style={{ fontFamily: "Inter-Medium" }}
-        className="text-neutral-50 text-sm"
+        className="text-neutral-50 text-sm font-inter-medium"
         numberOfLines={1}
       >
         {label}
@@ -104,10 +124,12 @@ const DriverRequestDetail = () => {
   const [request, setRequest] = useState<DriverRequest | null>(null);
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState(false);
+  const [showRejectModal, setShowRejectModal] = useState(false);
+  const [rejectReason, setRejectReason] = useState("");
 
   useEffect(() => {
     if (role !== "ADMIN") {
-      router.replace("/(tabs)/profile");
+      router.replace("/(main)/(tabs)/profile");
       return;
     }
 
@@ -138,32 +160,49 @@ const DriverRequestDetail = () => {
   if (!request) {
     return (
       <View className="flex-1 bg-neutral items-center justify-center">
-        <Text
-          style={{ fontFamily: "Inter-Regular" }}
-          className="text-neutral-500 text-base"
-        >
-          Solicitud no encontrada
-        </Text>
+      <Text
+        className="text-neutral-500 text-base font-inter-regular"
+      >
+        Solicitud no encontrada
+      </Text>
       </View>
     );
   }
 
   const status = statusConfig[request.status];
   const bank = BANKS.find((b) => b.code === request.bank_code);
-  const initial = (request.profile?.display_name || "?").charAt(0).toUpperCase();
+  const initial = (request.profile?.display_name || "?")
+    .charAt(0)
+    .toUpperCase();
 
   const handleApprove = async () => {
     setActionLoading(true);
-    await supabase.from("driver_requests").update({ status: "APPROVED" }).eq("id", id);
-    await supabase.from("profiles").update({ role: "DRIVER" }).eq("id", request.user_id);
+    await supabase
+      .from("driver_requests")
+      .update({ status: "APPROVED" })
+      .eq("id", id);
+    await supabase
+      .from("profiles")
+      .update({ role: "DRIVER" })
+      .eq("id", request.user_id);
     setRequest({ ...request, status: "APPROVED" });
     setActionLoading(false);
   };
 
-  const handleReject = async () => {
+  const openRejectModal = () => {
+    setRejectReason("");
+    setShowRejectModal(true);
+  };
+
+  const handleConfirmReject = async () => {
     setActionLoading(true);
-    await supabase.from("driver_requests").update({ status: "REJECTED" }).eq("id", id);
-    setRequest({ ...request, status: "REJECTED" });
+    await supabase
+      .from("driver_requests")
+      .update({ status: "REJECTED", admin_notes: rejectReason })
+      .eq("id", id);
+    setRequest({ ...request, status: "REJECTED", admin_notes: rejectReason });
+    setShowRejectModal(false);
+    setRejectReason("");
     setActionLoading(false);
   };
 
@@ -176,14 +215,12 @@ const DriverRequestDetail = () => {
         <BackButton />
         <View className="w-12 h-1 bg-primary rounded-full mb-4" />
         <Text
-          style={{ fontFamily: "SpaceGrotesk-Bold" }}
-          className="text-neutral-50 text-4xl tracking-tight"
+          className="text-neutral-50 text-4xl tracking-tight font-space-grotesk-bold"
         >
           Detalle de Solicitud
         </Text>
         <Text
-          style={{ fontFamily: "Inter-Light" }}
-          className="text-neutral-300 text-xl font-light mt-1"
+          className="text-neutral-300 text-xl font-light mt-1 font-inter-light"
         >
           Revisa la información del solicitante
         </Text>
@@ -199,8 +236,7 @@ const DriverRequestDetail = () => {
             ) : (
               <View className="size-20 rounded-full bg-primary items-center justify-center">
                 <Text
-                  style={{ fontFamily: "SpaceGrotesk-Bold" }}
-                  className="text-neutral-950 text-3xl"
+                  className="text-neutral-950 text-3xl font-space-grotesk-bold"
                 >
                   {initial}
                 </Text>
@@ -208,20 +244,17 @@ const DriverRequestDetail = () => {
             )}
             <View className="items-center gap-1">
               <Text
-                style={{ fontFamily: "SpaceGrotesk-Bold" }}
-                className="text-neutral-50 text-2xl"
+                className="text-neutral-50 text-2xl font-space-grotesk-bold"
               >
                 {request.profile?.display_name || "Usuario"}
               </Text>
               <Text
-                style={{ fontFamily: "Inter-Regular" }}
-                className="text-neutral-400 text-sm"
+                className="text-neutral-400 text-sm font-inter-regular"
               >
                 {request.profile?.email}
               </Text>
               <Text
-                style={{ fontFamily: "Inter-Regular" }}
-                className="text-neutral-400 text-sm"
+                className="text-neutral-400 text-sm font-inter-regular"
               >
                 {request.profile?.phone_number}
               </Text>
@@ -232,7 +265,10 @@ const DriverRequestDetail = () => {
         <InfoSection icon="id-card-outline" title="DOCUMENTACIÓN">
           <InfoRow label="Cédula de Identidad" value={request.identity_card} />
           <InfoRow label="Número de Licencia" value={request.license_number} />
-          <InfoRow label="Fecha de Vencimiento" value={request.expiration_date} />
+          <InfoRow
+            label="Fecha de Vencimiento"
+            value={request.expiration_date}
+          />
         </InfoSection>
 
         <InfoSection icon="car-sport-outline" title="VEHÍCULO">
@@ -248,23 +284,56 @@ const DriverRequestDetail = () => {
         </InfoSection>
 
         <InfoSection icon="cloud-upload-outline" title="ARCHIVOS SUBIDOS">
-          <FileItem label="Foto de la Licencia" uri={request.license_image} isImage />
+          <FileItem
+            label="Foto de la Licencia"
+            uri={request.license_image}
+            isImage
+          />
           <FileItem label="Foto del Vehículo" uri={request.car_image} isImage />
-          <FileItem label="Foto de la Cédula" uri={request.identity_image} isImage />
-          <FileItem label="Selfie del Conductor" uri={request.driver_selfie} isImage />
-          <FileItem label="Documentos del Vehículo" uri={request.car_documents} isImage={false} />
+          <FileItem
+            label="Foto de la Cédula"
+            uri={request.identity_image}
+            isImage
+          />
+          <FileItem
+            label="Selfie del Conductor"
+            uri={request.driver_selfie}
+            isImage
+          />
+          <FileItem
+            label="Documentos del Vehículo"
+            uri={request.car_documents}
+            isImage={false}
+          />
         </InfoSection>
 
         <InfoSection icon="shield-checkmark-outline" title="ESTADO">
           <View className="flex-row items-center gap-2 mb-4">
-            <View className="size-2.5 rounded-full" style={{ backgroundColor: status.dot }} />
-            <Text
-              style={{ fontFamily: "Inter-SemiBold" }}
-              className={`${status.text} text-base`}
-            >
-              {status.label}
-            </Text>
-          </View>
+            <View
+              className="size-2.5 rounded-full"
+              style={{ backgroundColor: status.dot }}
+            />
+              <Text
+                className={`${status.text} text-base font-inter-semi-bold`}
+              >
+                {status.label}
+              </Text>
+            </View>
+
+            {request.admin_notes && (
+              <View className="bg-neutral-800/40 rounded-xl p-4 gap-2">
+                <Text
+                  className="text-neutral-400 text-xs uppercase tracking-wider font-inter-medium"
+                >
+                  Motivo del rechazo
+                </Text>
+                <Text
+                  className="text-neutral-50 text-sm font-inter-regular"
+                >
+                  {request.admin_notes}
+                </Text>
+              </View>
+            )}
 
           {request.status === "PENDING" && (
             <View className="flex-row gap-3">
@@ -279,14 +348,13 @@ const DriverRequestDetail = () => {
               >
                 <Icon name="checkmark-outline" size={16} color="#ffffff" />
                 <Text
-                  style={{ fontFamily: "SpaceGrotesk-SemiBold" }}
-                  className="text-white text-sm tracking-wide"
+                  className="text-white text-sm tracking-wide font-space-grotesk-semi-bold"
                 >
                   APROBAR
                 </Text>
               </Pressable>
               <Pressable
-                onPress={handleReject}
+                onPress={openRejectModal}
                 disabled={actionLoading}
                 className="flex-1 flex-row items-center justify-center gap-2 py-4 rounded-2xl"
                 style={{
@@ -296,8 +364,7 @@ const DriverRequestDetail = () => {
               >
                 <Icon name="close-outline" size={16} color="#ffffff" />
                 <Text
-                  style={{ fontFamily: "SpaceGrotesk-SemiBold" }}
-                  className="text-white text-sm tracking-wide"
+                  className="text-white text-sm tracking-wide font-space-grotesk-semi-bold"
                 >
                   RECHAZAR
                 </Text>
@@ -306,6 +373,62 @@ const DriverRequestDetail = () => {
           )}
         </InfoSection>
       </ScrollView>
+
+      <Modal
+        visible={showRejectModal}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setShowRejectModal(false)}
+      >
+        <View className="flex-1 bg-black/60 items-center justify-center px-6">
+          <View className="bg-neutral-900 rounded-2xl p-6 w-full max-w-md gap-4">
+            <Text
+              className="text-neutral-50 text-xl font-space-grotesk-bold"
+            >
+              Rechazar solicitud
+            </Text>
+            <Text
+              className="text-neutral-400 text-sm font-inter-regular"
+            >
+              Indica el motivo por el cual la solicitud está siendo rechazada
+            </Text>
+            <TextInput
+              value={rejectReason}
+              onChangeText={setRejectReason}
+              placeholder="Escribe el motivo..."
+              placeholderTextColor="#a1a1aa"
+              multiline
+              numberOfLines={4}
+              textAlignVertical="top"
+              className="bg-neutral-800 text-neutral-50 rounded-xl p-4 text-base font-inter-regular min-h-[100px]"
+            />
+            <View className="flex-row gap-3">
+              <Pressable
+                onPress={() => setShowRejectModal(false)}
+                className="flex-1 py-4 rounded-2xl bg-neutral-800 items-center justify-center"
+              >
+                <Text
+                  className="text-neutral-50 text-sm tracking-wide font-space-grotesk-semi-bold"
+                >
+                  Cancelar
+                </Text>
+              </Pressable>
+              <Pressable
+                onPress={handleConfirmReject}
+                disabled={!rejectReason.trim()}
+                className="flex-1 py-4 rounded-2xl bg-error items-center justify-center"
+                style={{ opacity: !rejectReason.trim() ? 0.5 : 1 }}
+              >
+                <Text
+                  className="text-white text-sm tracking-wide font-space-grotesk-semi-bold"
+                >
+                  RECHAZAR
+                </Text>
+              </Pressable>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 };

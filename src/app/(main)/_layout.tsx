@@ -1,5 +1,5 @@
 import { Stack } from "expo-router";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView } from "@/components/layout/safeAreaView";
 
 const MainLayout = () => {
   const routes = [
@@ -14,7 +14,7 @@ const MainLayout = () => {
   return (
     <SafeAreaView
       edges={["top", "right", "left"]}
-      style={{ flex: 1, backgroundColor: "#1c1c1e" }}
+      className="flex-1 bg-background"
     >
       <Stack screenOptions={{ headerShown: false }}>
         {routes.map((route) => (

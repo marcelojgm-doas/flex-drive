@@ -37,8 +37,7 @@ const RequestCard = ({ request }: { request: DriverRequest }) => {
       ) : (
         <View className="size-12 rounded-full bg-primary items-center justify-center">
           <Text
-            style={{ fontFamily: "SpaceGrotesk-Bold" }}
-            className="text-neutral-950 text-lg"
+            className="text-neutral-950 text-lg font-space-grotesk-bold"
           >
             {initial}
           </Text>
@@ -48,31 +47,27 @@ const RequestCard = ({ request }: { request: DriverRequest }) => {
       <View className="flex-1 gap-0.5">
         <View className="flex-row items-center gap-2">
           <Text
-            style={{ fontFamily: "Inter-SemiBold" }}
-            className="text-neutral-50 text-base flex-1"
+            className="text-neutral-50 text-base flex-1 font-inter-semi-bold"
             numberOfLines={1}
           >
             {request.profile?.display_name || "Usuario"}
           </Text>
           <View className={`px-2.5 py-0.5 rounded-full ${status.bg}`}>
             <Text
-              style={{ fontFamily: "Inter-Medium" }}
-              className={`${status.text} text-xs`}
+              className={`${status.text} text-xs font-inter-medium`}
             >
               {status.label}
             </Text>
           </View>
         </View>
         <Text
-          style={{ fontFamily: "Inter-Regular" }}
-          className="text-neutral-400 text-sm"
+          className="text-neutral-400 text-sm font-inter-regular"
           numberOfLines={1}
         >
           {request.profile?.email || ""}
         </Text>
         <Text
-          style={{ fontFamily: "Inter-Regular" }}
-          className="text-neutral-500 text-xs"
+          className="text-neutral-500 text-xs font-inter-regular"
         >
           Solicitado: {new Date(request.created_at).toLocaleDateString("es-ES")}
         </Text>
@@ -119,14 +114,12 @@ const DriverRequests = () => {
         <BackButton />
         <View className="w-12 h-1 bg-primary rounded-full mb-4" />
         <Text
-          style={{ fontFamily: "SpaceGrotesk-Bold" }}
-          className="text-neutral-50 text-4xl tracking-tight"
+          className="text-neutral-50 text-4xl tracking-tight font-space-grotesk-bold"
         >
           Solicitudes
         </Text>
         <Text
-          style={{ fontFamily: "Inter-Light" }}
-          className="text-neutral-300 text-xl font-light mt-1"
+          className="text-neutral-300 text-xl font-light mt-1 font-inter-light"
         >
           Gestiona las solicitudes de conductores
         </Text>
@@ -138,8 +131,7 @@ const DriverRequests = () => {
         ) : requests.length === 0 ? (
           <View className="flex-1 items-center justify-center pt-20">
             <Text
-              style={{ fontFamily: "Inter-Regular" }}
-              className="text-neutral-500 text-base"
+              className="text-neutral-500 text-base font-inter-regular"
             >
               No hay solicitudes
             </Text>

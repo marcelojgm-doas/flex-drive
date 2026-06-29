@@ -131,8 +131,7 @@ const FormSection = ({
       <View className="w-0.5 h-5 bg-primary rounded-full" />
       <Icon name={icon} size={16} color="#dfff00" />
       <Text
-        style={{ fontFamily: "Inter-Medium" }}
-        className="text-neutral-400 text-xs uppercase tracking-wider"
+        className="text-neutral-400 text-xs uppercase tracking-wider font-inter-medium"
       >
         {title}
       </Text>
@@ -141,9 +140,11 @@ const FormSection = ({
   </View>
 );
 
-const DriverForm = () => {
-  const { handleSubmit, isSubmitting, uploadFileField, uploadingFile } =
-    useBeADriver();
+const DriverForm = ({
+  existingRequestId,
+}: { existingRequestId?: string }) => {
+  const { handleSubmit, isSubmitting, pickFileField } =
+    useBeADriver(existingRequestId);
 
   const form = useForm({
     defaultValues: {
@@ -218,25 +219,22 @@ const DriverForm = () => {
               )}
               <View className="flex-1">
                 <Text
-                  style={{ fontFamily: "Inter-Medium" }}
-                  className="text-neutral-50 text-sm"
+                  className="text-neutral-50 text-sm font-inter-medium"
                   numberOfLines={1}
                 >
                   {f.labelText}
                 </Text>
                 <Text
-                  style={{ fontFamily: "Inter-Regular" }}
-                  className="text-neutral-500 text-xs mt-0.5"
+                  className="text-neutral-500 text-xs mt-0.5 font-inter-regular"
                 >
-                  Subido correctamente
+                  Archivo listo
                 </Text>
               </View>
               <Pressable
                 onPress={async () => {
-                  const url = await uploadFileField(f.name);
+                  const url = await pickFileField(f.name);
                   if (url) field.handleChange(url);
                 }}
-                disabled={uploadingFile === f.name}
               >
                 <Icon name="refresh-outline" size={18} color="#dfff00" />
               </Pressable>
@@ -244,30 +242,19 @@ const DriverForm = () => {
           ) : (
             <Pressable
               onPress={async () => {
-                console.log("HOLS");
-                console.log(field.state.value);
-                const url = await uploadFileField(f.name);
-                console.log(url);
+                const url = await pickFileField(f.name);
                 if (url) field.handleChange(url);
               }}
-              disabled={uploadingFile === f.name}
               className="flex-row items-center gap-3 p-4 rounded-xl border-2 border-dashed border-neutral-600"
             >
               <View className="size-10 rounded-full bg-neutral-700 items-center justify-center">
-                {uploadingFile === f.name ? (
-                  <View className="size-5 rounded-full border-2 border-primary border-t-transparent" />
-                ) : (
-                  <Icon name={f.icon} size={18} color="#a1a1aa" />
-                )}
+                <Icon name={f.icon} size={18} color="#a1a1aa" />
               </View>
               <View className="flex-1">
                 <Text
-                  style={{ fontFamily: "Inter-Medium" }}
-                  className="text-neutral-400 text-sm"
+                  className="text-neutral-400 text-sm font-inter-medium"
                 >
-                  {uploadingFile === f.name
-                    ? "Subiendo..."
-                    : "Tocar para seleccionar"}
+                  Tocar para seleccionar
                 </Text>
               </View>
               <Icon name="chevron-forward-outline" size={16} color="#52525b" />
@@ -364,11 +351,7 @@ const DriverForm = () => {
                 <View className="size-5 rounded-full border-2 border-neutral-950 border-t-transparent" />
               ) : (
                 <Text
-                  className="text-base tracking-wide"
-                  style={{
-                    color: "#0f0f10",
-                    fontFamily: "SpaceGrotesk-SemiBold",
-                  }}
+                  className="text-base tracking-wide text-neutral-950 font-space-grotesk-semi-bold"
                 >
                   ENVIAR SOLICITUD{"  "}
                   <Icon name="arrow-forward" color="#0f0f10" size={16} />

@@ -1,5 +1,5 @@
 import { useForm } from "@tanstack/react-form";
-import { useSignIn } from "@/lib/hooks/useAuthForm";
+import { useShowPassword, useSignIn } from "@/lib/hooks/useAuthForm";
 import { SignInSchema } from "@/lib/schemas/auth";
 import type { FormField } from "@/types/form";
 import {
@@ -9,9 +9,9 @@ import {
   FormInput,
   FormLabel,
 } from "../layout/form";
-import { Icon } from "../ui/icon";
 
 const SignInForm = () => {
+  const { isShowing, setIsShowing } = useShowPassword();
   const { handleSignIn, isSubmitting } = useSignIn();
   const form = useForm({
     defaultValues: {
@@ -40,7 +40,8 @@ const SignInForm = () => {
       icon: "key-outline",
       keyboardType: "default",
       placeholder: "••••••••",
-      secureTextEntry: true,
+      isSecure: true,
+      secureTextEntry: isShowing,
     },
   ];
 
@@ -55,16 +56,15 @@ const SignInForm = () => {
         <form.Field key={f.name} name={f.name}>
           {(field) => (
             <FormDivider>
-              <FormLabel
-                text={f.labelText}
-                icon={<Icon name={f.icon} size={16} color="#a1a1aa" />}
-              />
+              <FormLabel text={f.labelText} icon={f.icon} />
               <FormInput
                 value={field.state.value}
                 onChangeText={field.handleChange}
                 keyboardType={f.keyboardType}
                 placeholder={f.placeholder}
                 secureTextEntry={f.secureTextEntry}
+                isSecure={f.isSecure}
+                setState={setIsShowing}
               />
               {field.state.meta.errors.map((err) => (
                 <FormError key={err?.message} err={err?.message} />
