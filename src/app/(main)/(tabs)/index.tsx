@@ -1,26 +1,18 @@
-import { Picker } from "@expo/ui/community/picker";
-import { useState } from "react";
-import { Text, View } from "react-native";
+import { GoogleMaps, useLocationPermissions } from "expo-maps";
 
 const MainPage = () => {
-  const [language, setLanguage] = useState<string | null>(null);
+  const [status, requestPermission] = useLocationPermissions();
+  console.log(status, requestPermission)
   return (
-    <View className="flex-1 justify-center items-center">
-      <Text className="text-neutral-50">Hola</Text>
-      <Picker
-        selectedValue={language}
-        onValueChange={(value) => setLanguage(value)}
-        style={{
-          width: 100,
-        }}
-      >
-        <Picker.Item />
-        <Picker.Item label="JavaScript" value="js" />
-        <Picker.Item label="Objective C" value="objc" />
-        <Picker.Item label="Swift" value="swift" />
-      </Picker>
-      <Text className="text-neutral-50">Selected: {language}</Text>
-    </View>
+    <GoogleMaps.View
+      style={{ flex: 1 }}
+      markers={[
+        {
+          coordinates: { latitude: 37.78825, longitude: -122.4324 },
+          anchor: { x: 0.5, y: 0.5 },
+        },
+      ]}
+    />
   );
 };
 
