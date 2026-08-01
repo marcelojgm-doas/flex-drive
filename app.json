@@ -12,6 +12,11 @@
       "bundleIdentifier": "com.marcelojgm.flexdrive"
     },
     "android": {
+      "config": {
+        "googleMaps": {
+          "apiKey": "YOUR API KEY HERE"
+        }
+      },
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE"
       },
@@ -28,6 +33,13 @@
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
+      [
+        "expo-maps",
+        {
+          "requestLocationPermission": true,
+          "locationPermission": "Allow $(PRODUCT_NAME) to use your location"
+        }
+      ],
       "expo-router",
       [
         "expo-image-picker",
