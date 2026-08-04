@@ -130,9 +130,7 @@ const FormSection = ({
     <View className="flex-row items-center gap-3 mb-1">
       <View className="w-0.5 h-5 bg-primary rounded-full" />
       <Icon name={icon} size={16} color="#dfff00" />
-      <Text
-        className="text-neutral-400 text-xs uppercase tracking-wider font-inter-medium"
-      >
+      <Text className="text-neutral-400 text-xs uppercase tracking-wider font-inter-medium">
         {title}
       </Text>
     </View>
@@ -140,9 +138,7 @@ const FormSection = ({
   </View>
 );
 
-const DriverForm = ({
-  existingRequestId,
-}: { existingRequestId?: string }) => {
+const DriverForm = ({ existingRequestId }: { existingRequestId?: string }) => {
   const { handleSubmit, isSubmitting, pickFileField } =
     useBeADriver(existingRequestId);
 
@@ -178,10 +174,7 @@ const DriverForm = ({
     <form.Field key={f.name} name={f.name}>
       {(field) => (
         <FormDivider>
-          <FormLabel
-            text={f.labelText}
-            icon={<Icon name={f.icon} size={16} color="#a1a1aa" />}
-          />
+          <FormLabel text={f.labelText} icon={f.icon} />
           <FormInput
             value={field.state.value}
             onChangeText={field.handleChange}
@@ -200,10 +193,7 @@ const DriverForm = ({
     <form.Field key={f.name} name={f.name}>
       {(field) => (
         <FormDivider>
-          <FormLabel
-            text={f.labelText}
-            icon={<Icon name={f.icon} size={16} color="#a1a1aa" />}
-          />
+          <FormLabel text={f.labelText} icon={f.icon} />
           {field.state.value ? (
             <View className="flex-row items-center gap-3 p-3 rounded-xl bg-neutral-800 border border-neutral-700">
               {f.isImage ? (
@@ -224,9 +214,7 @@ const DriverForm = ({
                 >
                   {f.labelText}
                 </Text>
-                <Text
-                  className="text-neutral-500 text-xs mt-0.5 font-inter-regular"
-                >
+                <Text className="text-neutral-500 text-xs mt-0.5 font-inter-regular">
                   Archivo listo
                 </Text>
               </View>
@@ -251,9 +239,7 @@ const DriverForm = ({
                 <Icon name={f.icon} size={18} color="#a1a1aa" />
               </View>
               <View className="flex-1">
-                <Text
-                  className="text-neutral-400 text-sm font-inter-medium"
-                >
+                <Text className="text-neutral-400 text-sm font-inter-medium">
                   Tocar para seleccionar
                 </Text>
               </View>
@@ -269,100 +255,82 @@ const DriverForm = ({
   );
 
   return (
-    <View className="gap-6 pb-10">
-      <FormSection icon="person-outline" title="DATOS PERSONALES">
-        {renderTextField(textFields.find((f) => f.name === "identityCard")!)}
-      </FormSection>
+			<View className="gap-6 pb-10">
+				<FormSection icon="person-outline" title="DATOS PERSONALES">
+					{renderTextField(textFields[0])}
+				</FormSection>
 
-      <FormSection icon="car-sport-outline" title="DETALLES DEL VEHÍCULO">
-        {textFields
-          .filter((f) =>
-            [
-              "licenseNumber",
-              "expirationDate",
-              "plate",
-              "brand",
-              "model",
-              "color",
-            ].includes(f.name),
-          )
-          .map(renderTextField)}
-      </FormSection>
+				<FormSection icon="car-sport-outline" title="DETALLES DEL VEHÍCULO">
+					{textFields.slice(1, -1).map(renderTextField)}
+				</FormSection>
 
-      <FormSection icon="card-outline" title="DATOS DE PAGO">
-        {renderTextField(textFields.find((f) => f.name === "paymentPhone")!)}
+				<FormSection icon="card-outline" title="DATOS DE PAGO">
+					{renderTextField(textFields.slice(-1)[0])}
 
-        <form.Field name="bankCode">
-          {(field) => (
-            <FormDivider>
-              <FormLabel
-                text="BANCO"
-                icon={
-                  <Icon name="business-outline" size={16} color="#a1a1aa" />
-                }
-              />
-              <Picker
-                selectedValue={field.state.value || undefined}
-                onValueChange={(value: string) => field.handleChange(value)}
-                style={{
-                  backgroundColor: "#2a2a2e",
-                  borderRadius: 16,
-                }}
-              >
-                <Picker.Item label="Selecciona un banco..." value="" />
-                {BANKS.map((bank) => (
-                  <Picker.Item
-                    key={bank.code}
-                    label={bank.name}
-                    value={bank.code}
-                  />
-                ))}
-              </Picker>
-              {field.state.meta.errors.map((err) => (
-                <FormError key={err?.message} err={err?.message} />
-              ))}
-            </FormDivider>
-          )}
-        </form.Field>
-      </FormSection>
+					<form.Field name="bankCode">
+						{(field) => (
+							<FormDivider>
+								<FormLabel text="BANCO" icon="business-outline" />
+								<Picker
+									selectedValue={field.state.value || undefined}
+									onValueChange={(value: string) => field.handleChange(value)}
+									style={{
+										backgroundColor: "#2a2a2e",
+										borderRadius: 16,
+									}}
+								>
+									<Picker.Item label="Selecciona un banco..." value="" />
+									{BANKS.map((bank) => (
+										<Picker.Item
+											key={bank.code}
+											label={bank.name}
+											value={bank.code}
+										/>
+									))}
+								</Picker>
+								{field.state.meta.errors.map((err) => (
+									<FormError key={err?.message} err={err?.message} />
+								))}
+							</FormDivider>
+						)}
+					</form.Field>
+				</FormSection>
 
-      <FormSection icon="cloud-upload-outline" title="SUBIDAS DE ARCHIVOS">
-        {fileFields.map(renderFileField)}
-      </FormSection>
+				<FormSection icon="cloud-upload-outline" title="SUBIDAS DE ARCHIVOS">
+					{fileFields.map(renderFileField)}
+				</FormSection>
 
-      <form.Subscribe
-        selector={(state) => [state.canSubmit, state.isSubmitting]}
-      >
-        {([canSubmit]) => (
-          <Pressable
-            onPress={form.handleSubmit}
-            disabled={!canSubmit || isSubmitting}
-            className="rounded-2xl overflow-hidden shadow-lg shadow-primary/20"
-            style={({ pressed }) => ({ opacity: pressed ? 0.85 : 1 })}
-          >
-            <View
-              className="py-4 items-center"
-              style={{
-                opacity: !canSubmit || isSubmitting ? 0.7 : 1,
-                backgroundColor: "#E1FF2A",
-              }}
-            >
-              {isSubmitting ? (
-                <View className="size-5 rounded-full border-2 border-neutral-950 border-t-transparent" />
-              ) : (
-                <Text
-                  className="text-base tracking-wide text-neutral-950 font-space-grotesk-semi-bold"
-                >
-                  ENVIAR SOLICITUD{"  "}
-                  <Icon name="arrow-forward" color="#0f0f10" size={16} />
-                </Text>
-              )}
-            </View>
-          </Pressable>
-        )}
-      </form.Subscribe>
-    </View>
-  );
+				<form.Subscribe
+					selector={(state) => [state.canSubmit, state.isSubmitting]}
+				>
+					{([canSubmit]) => (
+						<Pressable
+							onPress={form.handleSubmit}
+							disabled={!canSubmit || isSubmitting}
+							className="rounded-2xl overflow-hidden shadow-lg shadow-primary/20"
+							style={({ pressed }) => ({ opacity: pressed ? 0.85 : 1 })}
+						>
+							<View
+								className="py-4 items-center"
+								style={{
+									opacity: !canSubmit || isSubmitting ? 0.7 : 1,
+									backgroundColor: "#E1FF2A",
+								}}
+							>
+								{isSubmitting ? (
+									<View className="size-5 rounded-full border-2 border-neutral-950 border-t-transparent" />
+								) : (
+									<Text className="text-base tracking-wide text-neutral-950 font-space-grotesk-semi-bold">
+										ENVIAR SOLICITUD{"  "}
+										<Icon name="arrow-forward" color="#0f0f10" size={16} />
+									</Text>
+								)}
+							</View>
+						</Pressable>
+					)}
+				</form.Subscribe>
+			</View>
+		);
 };
 
 export default DriverForm;

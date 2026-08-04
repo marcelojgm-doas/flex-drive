@@ -46,7 +46,7 @@ type FormInputProps = Pick<
 > & {
   error?: boolean;
   isSecure?: boolean;
-  setState: Dispatch<SetStateAction<boolean>>;
+  setState?: Dispatch<SetStateAction<boolean>>;
 };
 
 export const FormInput = ({

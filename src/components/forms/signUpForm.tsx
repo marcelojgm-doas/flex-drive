@@ -1,7 +1,7 @@
 import { useForm } from "@tanstack/react-form";
 import { useShowPassword, useSignUp } from "@/lib/hooks/useAuthForm";
 import { SignUpSchema } from "@/lib/schemas/auth";
-import type { FormField } from "@/types/form";
+import type { AuthFormField } from "@/types/form";
 import {
   Form,
   FormDivider,
@@ -14,7 +14,7 @@ const SignUpForm = () => {
   const { isShowing, setIsShowing } = useShowPassword();
   const { handleSignUp, isSubmitting } = useSignUp();
 
-  const fields: (FormField & { name: keyof typeof form.state.values })[] = [
+  const fields: (AuthFormField & { name: keyof typeof form.state.values })[] = [
     {
       name: "fullname",
       labelText: "NOMBRE COMPLETO",
