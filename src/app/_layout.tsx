@@ -7,59 +7,57 @@ import { useCustomFonts } from "@/fonts";
 import { useAuthStore } from "@/lib/stores/auth";
 
 const RootLayout = () => {
-  const { loaded, error } = useCustomFonts();
-  const isLoading = useAuthStore((state) => state.isLoading);
-  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
-  const initialize = useAuthStore((state) => state.initialize);
+	const { loaded, error } = useCustomFonts();
+	const isLoading = useAuthStore((state) => state.isLoading);
+	const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+	const initialize = useAuthStore((state) => state.initialize);
 
-  useEffect(() => {
-    initialize();
-  }, [initialize]);
+	useEffect(() => {
+		initialize();
+	}, [initialize]);
 
-  if (isLoading || (!loaded && !error)) {
-    return (
-      <View className="flex-1 gap-2 justify-center items-center bg-neutral">
-        <Text
-          className="text-4xl text-neutral-50 tracking-widest font-space-grotesk-bold"
-        >
-          Flex Drive
-        </Text>
-        <ActivityIndicator color="#dfff00" size={64} />
-      </View>
-    );
-  }
+	if (isLoading || (!loaded && !error)) {
+		return (
+			<View className="flex-1 gap-2 justify-center items-center bg-neutral">
+				<Text className="text-4xl text-neutral-50 tracking-widest font-space-grotesk-bold">
+					Flex Drive
+				</Text>
+				<ActivityIndicator color="#dfff00" size={64} />
+			</View>
+		);
+	}
 
-  const protectedRoutes = [{ name: "(main)", options: { headerShown: false } }];
+	const protectedRoutes = [{ name: "(main)", options: { headerShown: false } }];
 
-  const publicRoutes = [{ name: "(auth)", options: { headerShown: false } }];
+	const publicRoutes = [{ name: "(auth)", options: { headerShown: false } }];
 
-  return (
-    <ThemeProvider value={DarkTheme}>
-      <SafeAreaProvider>
-        <Stack>
-          <Stack.Protected guard={isAuthenticated}>
-            {protectedRoutes.map((route) => (
-              <Stack.Screen
-                key={route.name}
-                name={route.name}
-                options={route.options}
-              />
-            ))}
-          </Stack.Protected>
+	return (
+		<ThemeProvider value={DarkTheme}>
+			<SafeAreaProvider>
+				<Stack>
+					<Stack.Protected guard={isAuthenticated}>
+						{protectedRoutes.map((route) => (
+							<Stack.Screen
+								key={route.name}
+								name={route.name}
+								options={route.options}
+							/>
+						))}
+					</Stack.Protected>
 
-          <Stack.Protected guard={!isAuthenticated}>
-            {publicRoutes.map((route) => (
-              <Stack.Screen
-                key={route.name}
-                name={route.name}
-                options={route.options}
-              />
-            ))}
-          </Stack.Protected>
-        </Stack>
-      </SafeAreaProvider>
-    </ThemeProvider>
-  );
+					<Stack.Protected guard={!isAuthenticated}>
+						{publicRoutes.map((route) => (
+							<Stack.Screen
+								key={route.name}
+								name={route.name}
+								options={route.options}
+							/>
+						))}
+					</Stack.Protected>
+				</Stack>
+			</SafeAreaProvider>
+		</ThemeProvider>
+	);
 };
 
 export default RootLayout;

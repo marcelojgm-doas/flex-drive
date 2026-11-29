@@ -83,6 +83,7 @@ const DriverRequests = () => {
   const router = useRouter();
   const [requests, setRequests] = useState<DriverRequest[]>([]);
   const [loading, setLoading] = useState(true);
+  console.log(requests)
 
   useEffect(() => {
     if (role !== "ADMIN") {

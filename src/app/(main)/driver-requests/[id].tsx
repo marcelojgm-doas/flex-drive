@@ -176,17 +176,21 @@ const DriverRequestDetail = () => {
     .toUpperCase();
 
   const handleApprove = async () => {
-    setActionLoading(true);
-    await supabase
-      .from("driver_requests")
-      .update({ status: "APPROVED" })
-      .eq("id", id);
-    await supabase
-      .from("profiles")
-      .update({ role: "DRIVER" })
-      .eq("id", request.user_id);
-    setRequest({ ...request, status: "APPROVED" });
-    setActionLoading(false);
+      setActionLoading(true);
+
+      const { data, error } = await supabase.rpc("approve_driver_request", {
+          request_id_input: id  // Pasar el ID de la solicitud
+      });
+
+      if (error) {
+          console.error("Error al aprobar:", error);
+          // Manejar el error
+      } else {
+          console.log("Resultado:", data); // Mensaje de éxito
+          setRequest({ ...request, status: "APPROVED" });
+      }
+
+      setActionLoading(false);
   };
 
   const openRejectModal = () => {

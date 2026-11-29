@@ -45,21 +45,34 @@
   --color-tertiary-950: #645600;
 
   /* ===== NEUTRAL - Escala de grises moderna ===== */
-  --color-neutral: #1c1c1e; /* Fondo principal (cambiado de #0f0f10) */
-  --color-neutral-50: #ffffff; /* Blanco puro */
-  --color-neutral-100: #f5f5f7; /* Blanco grisáceo */
-  --color-neutral-200: #e5e5ea; /* Gris muy claro */
-  --color-neutral-300: #d4d4d8; /* Gris claro */
-  --color-neutral-400: #a1a1aa; /* Gris medio */
-  --color-neutral-500: #71717a; /* Gris medio-oscuro */
-  --color-neutral-600: #52525b; /* Gris oscuro */
-  --color-neutral-700: #3f3f46; /* Gris más oscuro */
-  --color-neutral-800: #2a2a2e; /* Fondo de inputs y cards */
-  --color-neutral-900: #1c1c1e; /* Fondo principal */
-  --color-neutral-950: #0f0f10; /* Fondo más oscuro */
+  --color-neutral: #1c1c1e;
+  /* Fondo principal (cambiado de #0f0f10) */
+  --color-neutral-50: #ffffff;
+  /* Blanco puro */
+  --color-neutral-100: #f5f5f7;
+  /* Blanco grisáceo */
+  --color-neutral-200: #e5e5ea;
+  /* Gris muy claro */
+  --color-neutral-300: #d4d4d8;
+  /* Gris claro */
+  --color-neutral-400: #a1a1aa;
+  /* Gris medio */
+  --color-neutral-500: #71717a;
+  /* Gris medio-oscuro */
+  --color-neutral-600: #52525b;
+  /* Gris oscuro */
+  --color-neutral-700: #3f3f46;
+  /* Gris más oscuro */
+  --color-neutral-800: #2a2a2e;
+  /* Fondo de inputs y cards */
+  --color-neutral-900: #1c1c1e;
+  /* Fondo principal */
+  --color-neutral-950: #0f0f10;
+  /* Fondo más oscuro */
 
   /* ===== FEEDBACK & ESTADOS ===== */
-  --color-success: #10b981; /* Verde éxito */
+  --color-success: #10b981;
+  /* Verde éxito */
   --color-success-50: #d1fae5;
   --color-success-100: #a7f3d0;
   --color-success-200: #6ee7b7;
@@ -72,7 +85,8 @@
   --color-success-900: #022c22;
   --color-success-950: #01130e;
 
-  --color-warning: #f59e0b; /* Naranja warning */
+  --color-warning: #f59e0b;
+  /* Naranja warning */
   --color-warning-50: #fef3c7;
   --color-warning-100: #fde68a;
   --color-warning-200: #fcd34d;
@@ -85,7 +99,8 @@
   --color-warning-900: #451a03;
   --color-warning-950: #220c01;
 
-  --color-error: #ef4444; /* Rojo error */
+  --color-error: #ef4444;
+  /* Rojo error */
   --color-error-50: #fef2f2;
   --color-error-100: #fee2e2;
   --color-error-200: #fecaca;
@@ -98,7 +113,8 @@
   --color-error-900: #7f1d1d;
   --color-error-950: #450a0a;
 
-  --color-info: #3b82f6; /* Azul info */
+  --color-info: #3b82f6;
+  /* Azul info */
   --color-info-50: #eff6ff;
   --color-info-100: #dbeafe;
   --color-info-200: #bfdbfe;
@@ -112,23 +128,38 @@
   --color-info-950: #172554;
 
   /* ===== ALIAS PARA FACILIDAD ===== */
-  --color-background: var(--color-neutral-900); /* #1c1c1e */
-  --color-background-subtle: var(--color-neutral-800); /* #2a2a2e */
-  --color-background-elevated: var(--color-neutral-700); /* #3f3f46 */
+  --color-background: var(--color-neutral-900);
+  /* #1c1c1e */
+  --color-background-subtle: var(--color-neutral-800);
+  /* #2a2a2e */
+  --color-background-elevated: var(--color-neutral-700);
+  /* #3f3f46 */
 
-  --color-text-primary: var(--color-neutral-50); /* #ffffff */
-  --color-text-secondary: var(--color-neutral-400); /* #a1a1aa */
-  --color-text-tertiary: var(--color-neutral-500); /* #71717a */
-  --color-text-disabled: var(--color-neutral-600); /* #52525b */
+  --color-text-primary: var(--color-neutral-50);
+  /* #ffffff */
+  --color-text-secondary: var(--color-neutral-400);
+  /* #a1a1aa */
+  --color-text-tertiary: var(--color-neutral-500);
+  /* #71717a */
+  --color-text-disabled: var(--color-neutral-600);
+  /* #52525b */
 
-  --color-border: var(--color-neutral-700); /* #3f3f46 */
-  --color-border-light: var(--color-neutral-800); /* #2a2a2e */
-  --color-border-focus: var(--color-primary); /* #dfff00 */
+  --color-border: var(--color-neutral-700);
+  /* #3f3f46 */
+  --color-border-light: var(--color-neutral-800);
+  /* #2a2a2e */
+  --color-border-focus: var(--color-primary);
+  /* #dfff00 */
 
-  --color-input-background: var(--color-neutral-800); /* #2a2a2e */
-  --color-input-placeholder: var(--color-neutral-500); /* #71717a */
+  --color-input-background: var(--color-neutral-800);
+  /* #2a2a2e */
+  --color-input-placeholder: var(--color-neutral-500);
+  /* #71717a */
 
-  --color-tab-active: var(--color-primary); /* #dfff00 */
-  --color-tab-inactive: var(--color-neutral-500); /* #71717a */
-  --color-tab-background: var(--color-neutral-900); /* #1c1c1e */
+  --color-tab-active: var(--color-primary);
+  /* #dfff00 */
+  --color-tab-inactive: var(--color-neutral-500);
+  /* #71717a */
+  --color-tab-background: var(--color-neutral-900);
+  /* #1c1c1e */
 }

@@ -11,6 +11,7 @@ export const useUpload = () => {
     mimeType: string,
   ): Promise<string | null> => {
     if (!user) return null;
+    console.log("HHHHH")
 
     const filePath = `${user.id}/${fileName}`;
 
@@ -29,6 +30,7 @@ export const useUpload = () => {
     const { data: urlData } = supabase.storage
       .from("user-files")
       .getPublicUrl(filePath);
+    console.log(urlData)
 
     return `${urlData.publicUrl}?t=${Date.now()}`;
   };
